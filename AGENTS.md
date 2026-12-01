@@ -1,0 +1,45 @@
+# AGENTS.md
+
+## システムの目的
+AWS SAA (SAA-C03) 合格のための日本語学習システム。教材・問題・解説・学習管理をローカルで完結。
+
+## 技術構成
+HTML/CSS/JS + Python標準ライブラリ (http.server)。IndexedDBで学習履歴保存。外部API・外部サイト依存なし。
+
+## ディレクトリ構成
+docs/, app/, content/, launcher/, scripts/, tests/, reports/
+
+## 実装ルール
+- 教材・問題はJSONデータとして管理 (HTML埋め込み禁止)
+- ID重複禁止、関連ID存在確認
+- 出典情報を必ず付与
+- 未レビュー内容を検証済みにしない
+- 小中学生でも理解できる日本語
+
+## コンテンツ作成ルール
+- AWS公式情報に基づく
+- 試験範囲対応表 (docs/EXAM_COVERAGE.md) と照合
+- 各問題に正解・全選択肢解説・関連教材・関連サービス・関連用語・出典・確認日・レビュー状態
+
+## 品質レビュー方針
+技術的正確性、初心者向け説明、網羅性、問題正確性、出典妥当性。状態: draft/researched/reviewed/verified/needs_revision
+
+## Git運用
+- コミットは小さな単位で
+- 重要な節目でpush
+- 作業開始前にpull
+- 未コミット変更を破棄しない
+
+## 再開手順
+1. git pull
+2. AGENTS.md, README.md, PROJECT_STATUS.md, TODO.md, HANDOVER.md, DEVELOPMENT_LOG.md を読む
+3. コード・ドキュメント確認
+4. 未完了作業把握
+5. 作業再開
+
+## 禁止事項
+- 会話履歴への依存
+- 未確認情報の確定
+- 未完成の完成報告
+- 既存環境の破壊
+- 追加料金・有料API
