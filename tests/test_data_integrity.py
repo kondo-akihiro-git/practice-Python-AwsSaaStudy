@@ -1,0 +1,105 @@
+"""データ整合性テスト: 検証スクリプトを実コンテンツに適用し、サーバーAPIも確認する。"""
+import json
+import subprocess
+import sys
+import threading
+import unittest
+import urllib.request
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "launcher"))
+import validate_content as vc  # noqa: E402
+import server  # noqa: E402
+
+
+class ContentIntegrity(unittest.TestCase):
+    def test_validate_content_passes(self):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "validate_content.py"), "--partial"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout[-3000:])
+
+    def test_no_unearned_verified_status(self):
+        items, _ = vc.load_all()
+        for kind, lst in items.items():
+            for it in lst:
+                if it.get("review_status") in ("researched", "reviewed", "verified"):
+                    self.assertTrue(it.get("last_verified"), it["id"])
+                    self.assertTrue(it.get("sources"), it["id"])
+
+    def test_exam_guide_matches_official_facts(self):
+        g = json.loads((ROOT / "content/exam/exam_guide.json").read_text(encoding="utf-8"))
+        self.assertEqual(sum(d["weight"] for d in g["domains"]), 100)
+        self.assertEqual(len(g["tasks"]), 14)
+        self.assertEqual(g["scored_questions"] + g["unscored_questions"], g["total_questions"])
+
+    def test_question_bank_size_and_distribution(self):
+        items, _ = vc.load_all()
+        questions = items["question"]
+        self.assertGreaterEqual(len(questions), 300)
+        guide = json.loads((ROOT / "content/exam/exam_guide.json").read_text(encoding="utf-8"))
+        by_domain = {}
+        for q in questions:
+            by_domain[q["domain"]] = by_domain.get(q["domain"], 0) + 1
+        for d in guide["domains"]:
+            share = by_domain.get(d["id"], 0) / len(questions) * 100
+            self.assertLessEqual(abs(share - d["weight"]), 3, f"domain {d['id']} share {share:.1f}% vs {d['weight']}%")
+
+    def test_no_duplicate_question_text(self):
+        items, _ = vc.load_all()
+        texts = [q["question"] for q in items["question"]]
+        self.assertEqual(len(texts), len(set(texts)))
+
+    def test_question_sources_are_official_aws(self):
+        items, _ = vc.load_all()
+        for q in items["question"]:
+            for s in q["sources"]:
+                self.assertTrue(s["url"].startswith(("https://docs.aws.amazon.com/", "https://aws.amazon.com/")), f"{q['id']}: {s['url']}")
+
+    def test_launcher_scripts_are_executable(self):
+        for name in ("start.sh", "stop.sh", "install_desktop.sh"):
+            path = ROOT / "launcher" / name
+            self.assertTrue(path.is_file(), name)
+            self.assertTrue(path.stat().st_mode & 0o111, f"{name} に実行権限がありません")
+
+
+class ServerApi(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+        cls.port = cls.httpd.server_address[1]
+        threading.Thread(target=cls.httpd.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown()
+
+    def get(self, path, host=None):
+        req = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}")
+        if host:
+            req.add_header("Host", host)
+        return urllib.request.urlopen(req, timeout=10)
+
+    def test_health_and_index(self):
+        self.assertIn(b"aws-saa-study-system", self.get("/api/health").read())
+        self.assertIn("AWS SAA", self.get("/").read().decode())
+
+    def test_content_api(self):
+        d = json.loads(self.get("/api/content").read())
+        for k in ("lessons", "services", "terms", "comparisons", "architectures", "questions", "exam_guide"):
+            self.assertIn(k, d)
+
+    def test_path_traversal_blocked(self):
+        with self.assertRaises(urllib.error.HTTPError) as cm:
+            self.get("/..%2f..%2fetc/passwd")
+        self.assertIn(cm.exception.code, (403, 404))
+
+    def test_foreign_host_rejected(self):
+        with self.assertRaises(urllib.error.HTTPError) as cm:
+            self.get("/api/health", host="evil.example.com")
+        self.assertEqual(cm.exception.code, 403)
+
+
+if __name__ == "__main__":
+    unittest.main()

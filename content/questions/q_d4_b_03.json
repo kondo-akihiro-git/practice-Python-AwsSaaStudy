@@ -1,0 +1,550 @@
+[
+ {
+  "id": "q-d4-051",
+  "domain": 4,
+  "task": "4.4",
+  "category": "VPC Endpoint",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "オンプレミスのサーバーが、Direct Connect 経由で S3 に、インターネットを経由せずプライベートに接続したいと考えています。S3 のゲートウェイ型エンドポイントはオンプレミスから使えない、という制約があります。セキュリティ要件を満たしたうえで、必要な機能だけをコスト面でも妥当に実現する方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "NAT Gateway を作り、オンプレミスからの通信を中継する"
+   },
+   {
+    "id": "B",
+    "text": "S3 用のインターフェイス型エンドポイントを VPC に作り、オンプレミスからそのエンドポイントの IP に接続する"
+   },
+   {
+    "id": "C",
+    "text": "S3 バケットを公開して、オンプレミスから通常のインターネット経由で接続する"
+   },
+   {
+    "id": "D",
+    "text": "S3 用のゲートウェイ型エンドポイントを作り、オンプレミスからのルートを向ける"
+   }
+  ],
+  "correct_answers": [
+   "B"
+  ],
+  "explanation": "ゲートウェイ型エンドポイントは、VPC 内からの通信向けで、オンプレミスや他の VPC からは使えません。オンプレミスから S3 へのプライベート接続には、インターフェイス型エンドポイント（PrivateLink）を使います。時間料金とデータ処理料金は発生しますが、要件を満たす最小限の方法です。\n\n同じ VPC 内の S3 アクセスだけならゲートウェイ型が無料でお得、という使い分けを押さえましょう。",
+  "choice_explanations": {
+   "A": "NAT Gateway はプライベートサブネットからの外向き通信用で、この用途ではありません。",
+   "B": "正解。オンプレミスからのプライベート接続という条件を満たします。",
+   "C": "公開するとインターネット経由になり、プライベート接続とセキュリティの要件に反します。",
+   "D": "ゲートウェイ型はオンプレミスからは使えないため、要件を満たせません。"
+  },
+  "key_conditions": [
+   "オンプレミスから S3 へプライベート接続",
+   "インターネットを経由しない",
+   "ゲートウェイ型は使えない"
+  ],
+  "related_lessons": [
+   "les-d4-nat-cost",
+   "les-d4-data-transfer-costs"
+  ],
+  "related_services": [
+   "svc-vpc-endpoints",
+   "svc-privatelink",
+   "svc-direct-connect",
+   "svc-s3"
+  ],
+  "related_terms": [
+   "trm-private-link-term",
+   "trm-endpoint"
+  ],
+  "sources": [
+   {
+    "title": "Amazon VPC pricing",
+    "url": "https://aws.amazon.com/vpc/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   },
+   {
+    "title": "AWS Direct Connect pricing",
+    "url": "https://aws.amazon.com/directconnect/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-052",
+  "domain": 4,
+  "task": "4.4",
+  "category": "Data Transfer",
+  "difficulty": "intermediate",
+  "question_type": "multiple",
+  "question": "2 つの AZ に配置した Web 層とアプリ層の間で、大量の通信が発生しています。現在は、各 Web サーバーが両方の AZ のアプリサーバーへランダムに通信するため、AZ 間のデータ転送料金が増えています。可用性（2 つの AZ で動かす）は維持する必要があります。コストを下げるために有効な方法を2つ選択してください。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "通信を暗号化して AZ 間料金を無料にする"
+   },
+   {
+    "id": "B",
+    "text": "各 AZ 内に両層を配置し、可能な限り同じ AZ 内のサーバーと通信させる"
+   },
+   {
+    "id": "C",
+    "text": "すべての通信をインターネット経由にする"
+   },
+   {
+    "id": "D",
+    "text": "すべてのサーバーを 1 つの AZ に集約する"
+   },
+   {
+    "id": "E",
+    "text": "AZ 内を優先するようにルーティングを設計し、障害時のみ別 AZ を使う"
+   }
+  ],
+  "correct_answers": [
+   "B",
+   "E"
+  ],
+  "explanation": "同じ AZ 内の通信は、一般に AZ 間の転送料金がかかりません。AZ 内を優先して通信し、障害時だけ他の AZ を使えば、可用性を保ちつつ AZ 間転送料金を減らせます。\n\n1 つの AZ に集約すると、AZ 障害に弱くなり、可用性の要件に反します。",
+  "choice_explanations": {
+   "A": "暗号化で料金は変わりません。",
+   "B": "正解。AZ 内通信を増やせば AZ 間転送が減ります。",
+   "C": "インターネット経由のほうが、データ転送料金が高くなる場合があり、セキュリティ面でも不適切です。",
+   "D": "AZ 障害に耐えられず、可用性の条件に反します。",
+   "E": "正解。可用性を残したまま、通常時の AZ 間転送を減らせます。"
+  },
+  "key_conditions": [
+   "2 つの AZ で可用性を維持",
+   "AZ 間の転送料金を下げたい"
+  ],
+  "related_lessons": [
+   "les-d4-data-transfer-costs"
+  ],
+  "related_services": [
+   "svc-vpc",
+   "svc-elb"
+  ],
+  "related_terms": [
+   "trm-availability-zone",
+   "trm-data-transfer-cost"
+  ],
+  "sources": [
+   {
+    "title": "Amazon EC2 On-Demand pricing (Data Transfer)",
+    "url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-053",
+  "domain": 4,
+  "task": "4.4",
+  "category": "Data Transfer",
+  "difficulty": "advanced",
+  "question_type": "multiple",
+  "question": "東京リージョンの EC2 が、バージニア北部リージョンの S3 バケットにある 10 TB のデータセットを毎日全量読み込み、分析しています。リージョン間のデータ転送料金が大きくなっています。分析結果の鮮度は 1 日 1 回で十分です。コストを下げるために有効な方法を2つ選択してください。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "分析用の EC2 を、データがあるバージニア北部リージョンで動かす"
+   },
+   {
+    "id": "B",
+    "text": "S3 Transfer Acceleration を有効にして、毎日全量を読み込み続ける"
+   },
+   {
+    "id": "C",
+    "text": "毎日全量を、別のリージョンの EC2 経由で中継する"
+   },
+   {
+    "id": "D",
+    "text": "データを東京リージョンにレプリケーションして保持し、毎日の差分だけを転送する"
+   },
+   {
+    "id": "E",
+    "text": "転送するデータをテープに入れて郵送する"
+   }
+  ],
+  "correct_answers": [
+   "A",
+   "D"
+  ],
+  "explanation": "リージョン間のデータ転送は有料なので、計算（EC2）をデータの近くに移すか、データを使う側のリージョンに置いて、転送量そのものを減らします。差分だけの転送なら、全量を毎日転送するより大幅に減ります。\n\nTransfer Acceleration は速度向上が目的で、追加の料金がかかります。転送量自体は減りません。",
+  "choice_explanations": {
+   "A": "正解。リージョン間の読み取り転送を避けられます。",
+   "B": "高速化の機能で、追加料金がかかり、コスト削減になりません。",
+   "C": "さらに転送が増え、料金が増えます。",
+   "D": "正解。初回以外は差分だけの転送で済みます。",
+   "E": "毎日の運用としては非現実的で、条件にも合いません。"
+  },
+  "key_conditions": [
+   "リージョン間の大量転送",
+   "結果は 1 日 1 回で十分",
+   "コストを下げたい"
+  ],
+  "related_lessons": [
+   "les-d4-data-transfer-costs"
+  ],
+  "related_services": [
+   "svc-s3",
+   "svc-ec2"
+  ],
+  "related_terms": [
+   "trm-data-transfer-cost",
+   "trm-region"
+  ],
+  "sources": [
+   {
+    "title": "Amazon S3 pricing",
+    "url": "https://aws.amazon.com/s3/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   },
+   {
+    "title": "Amazon EC2 On-Demand pricing (Data Transfer)",
+    "url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-054",
+  "domain": 4,
+  "task": "4.4",
+  "category": "VPN",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "オンプレミスの拠点から AWS の VPC へ接続します。通信量は小さく、月に数 GB 程度です。短期間（数日以内）で用意したく、通信はインターネット経由でも、暗号化されていれば問題ありません。コストを最も抑えたいと考えています。最も適切な接続方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "Transit Gateway を設置して 2 本の VPN を張る"
+   },
+   {
+    "id": "B",
+    "text": "Direct Connect とそれをバックアップする VPN の両方を構成する"
+   },
+   {
+    "id": "C",
+    "text": "Direct Connect の専用線を新規に契約する"
+   },
+   {
+    "id": "D",
+    "text": "AWS Site-to-Site VPN を使う"
+   }
+  ],
+  "correct_answers": [
+   "D"
+  ],
+  "explanation": "通信量が少なく、すぐに必要で、インターネット経由でも暗号化されていればよいなら、Site-to-Site VPN が低コストで、数分〜数時間で用意できます。\n\nDirect Connect は、安定した遅延・大きな帯域・大量転送がある長期利用に向きます。回線の準備にも時間がかかります。",
+  "choice_explanations": {
+   "A": "追加の Transit Gateway 費用がかかり、単純な 1 拠点には不要です。",
+   "B": "最も高コストで、条件には過剰です。",
+   "C": "回線の準備に時間がかかり、費用も高く、少量の通信には過剰です。",
+   "D": "正解。短期間で用意でき、低コストで暗号化もできます。"
+  },
+  "key_conditions": [
+   "月数 GB の少量",
+   "数日以内に必要",
+   "インターネット経由で暗号化ならよい",
+   "コスト最小"
+  ],
+  "related_lessons": [
+   "les-d4-connectivity-cdn-cost"
+  ],
+  "related_services": [
+   "svc-site-to-site-vpn",
+   "svc-direct-connect"
+  ],
+  "related_terms": [
+   "trm-vpn",
+   "trm-direct-connect-term"
+  ],
+  "sources": [
+   {
+    "title": "AWS VPN pricing",
+    "url": "https://aws.amazon.com/vpn/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   },
+   {
+    "title": "AWS Direct Connect pricing",
+    "url": "https://aws.amazon.com/directconnect/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-055",
+  "domain": 4,
+  "task": "4.4",
+  "category": "Direct Connect",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "あるデータセンターは、AWS から毎月数十 TB のデータをオンプレミスへ転送しています。この通信は今後数年間続き、安定した低遅延が必要です。インターネット経由や VPN での転送料金とばらつきが課題になっています。準備に数週間かかってもかまいません。長期のコストと品質を最適にする方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "インターネット経由のまま、転送を深夜に限定する"
+   },
+   {
+    "id": "B",
+    "text": "毎月 Snowball でデータを運ぶ"
+   },
+   {
+    "id": "C",
+    "text": "AWS Direct Connect で専用接続を使う"
+   },
+   {
+    "id": "D",
+    "text": "Site-to-Site VPN を複数本張って帯域を確保する"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "大量で継続的な転送、安定した遅延、長期利用なら、Direct Connect が適します。ポート料金はかかりますが、データ転送（アウト）の単価がインターネット経由より低く、大量転送ではトータルで安くなることが多いです。品質も安定します。\n\n短期・少量なら VPN が向く、という逆の条件も押さえましょう。",
+  "choice_explanations": {
+   "A": "時間帯を変えても料金と品質のばらつきは根本的に解決しません。",
+   "B": "毎月の継続転送には、運用の手間が大きく、遅延要件にも合いません。",
+   "C": "正解。大量・長期・安定した品質という条件に最も合います。",
+   "D": "インターネット経由なので遅延のばらつきがあり、転送料金の課題も解決しません。"
+  },
+  "key_conditions": [
+   "毎月数十 TB の継続転送",
+   "安定した低遅延が必要",
+   "数年の長期利用",
+   "準備に数週間かかってもよい"
+  ],
+  "related_lessons": [
+   "les-d4-connectivity-cdn-cost"
+  ],
+  "related_services": [
+   "svc-direct-connect",
+   "svc-site-to-site-vpn"
+  ],
+  "related_terms": [
+   "trm-direct-connect-term",
+   "trm-egress"
+  ],
+  "sources": [
+   {
+    "title": "AWS Direct Connect pricing",
+    "url": "https://aws.amazon.com/directconnect/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   },
+   {
+    "title": "AWS VPN pricing",
+    "url": "https://aws.amazon.com/vpn/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-056",
+  "domain": 4,
+  "task": "4.4",
+  "category": "VPC Peering",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "3 つの VPC (A, B, C) があります。A と B の間だけが毎日大量のデータをやり取りし、C はそのどれとも通信しません。VPC 間のルーティングを推移的につなぐ必要はなく、運用も単純です。VPC 間接続のコストを最小にしたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "A と B の間にインターネット経由の VPN を作る"
+   },
+   {
+    "id": "B",
+    "text": "Transit Gateway を作り、3 つの VPC すべてをアタッチする"
+   },
+   {
+    "id": "C",
+    "text": "A と B の間に VPC ピアリングを作る"
+   },
+   {
+    "id": "D",
+    "text": "A と B の間に Direct Connect の専用線を引く"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "2 つの VPC をつなぐだけなら、VPC ピアリングが最も安く済みます。接続自体の時間料金はなく、同じリージョンの転送料金も低く抑えられます。Transit Gateway はアタッチメントごとの時間料金とデータ処理料金がかかります。\n\n多数の VPC やオンプレミスとハブ＆スポークで接続するなら、Transit Gateway の運用上の利点が大きくなります。",
+  "choice_explanations": {
+   "A": "VPC 同士に VPN を張るのは不要で、費用も手間もかかります。",
+   "B": "C は通信しないので、アタッチメントとデータ処理の料金がかかるだけで割高です。",
+   "C": "正解。必要な 2 つの VPC だけを安くつなげます。",
+   "D": "VPC 同士の接続に Direct Connect は使いません。"
+  },
+  "key_conditions": [
+   "接続したいのは A と B だけ",
+   "推移的なルーティングは不要",
+   "コスト最小"
+  ],
+  "related_lessons": [
+   "les-d4-connectivity-cdn-cost"
+  ],
+  "related_services": [
+   "svc-vpc-peering",
+   "svc-transit-gateway"
+  ],
+  "related_terms": [
+   "trm-peering",
+   "trm-transit-hub"
+  ],
+  "sources": [
+   {
+    "title": "AWS Transit Gateway pricing",
+    "url": "https://aws.amazon.com/transit-gateway/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   },
+   {
+    "title": "Amazon VPC pricing",
+    "url": "https://aws.amazon.com/vpc/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-057",
+  "domain": 4,
+  "task": "4.4",
+  "category": "Transit Gateway",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "ある会社は、今後 30 個以上の VPC とオンプレミスの拠点を相互に接続する計画です。VPC は今後も増え、ルーティングの管理工数を最小にする必要があります。接続の追加コストよりも、運用の手間とミスの削減を重視します。最も適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "VPC を 1 つに統合して、AZ を増やす"
+   },
+   {
+    "id": "B",
+    "text": "Transit Gateway を中心に、すべての VPC とオンプレミスをハブ＆スポークでつなぐ"
+   },
+   {
+    "id": "C",
+    "text": "すべての VPC 間に VPN を張る"
+   },
+   {
+    "id": "D",
+    "text": "VPC ごとに必要なだけ VPC ピアリングを張る"
+   }
+  ],
+  "correct_answers": [
+   "B"
+  ],
+  "explanation": "多数の VPC とオンプレミスを接続し、今後も増えるなら、ハブ＆スポークの Transit Gateway が運用に向きます。アタッチメントの時間料金とデータ処理料金はかかりますが、条件で「運用の手間削減を重視」とされています。\n\nピアリングは数が増えると接続数が急増し、推移的なルーティングもできません。",
+  "choice_explanations": {
+   "A": "AZ の追加は VPC 間の接続の問題とは関係がありません。",
+   "B": "正解。増える接続を一元管理でき、運用重視の条件に合います。",
+   "C": "全メッシュの VPN は設定と管理が膨大になります。",
+   "D": "数が増えると管理が大変で、推移的ルーティングもできず、要件に合いません。"
+  },
+  "key_conditions": [
+   "30 個以上の VPC とオンプレミス",
+   "今後も増える",
+   "運用の手間を重視"
+  ],
+  "related_lessons": [
+   "les-d4-connectivity-cdn-cost"
+  ],
+  "related_services": [
+   "svc-transit-gateway",
+   "svc-vpc-peering"
+  ],
+  "related_terms": [
+   "trm-transit-hub",
+   "trm-peering"
+  ],
+  "sources": [
+   {
+    "title": "AWS Transit Gateway pricing",
+    "url": "https://aws.amazon.com/transit-gateway/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-058",
+  "domain": 4,
+  "task": "4.4",
+  "category": "CloudFront",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "ユーザーが北米とヨーロッパにしかいないサービスで、CloudFront を使っています。アジアや南米などのエッジロケーションは使われません。配信コストを少しでも下げたいと考えています。最も適切な設定はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "価格クラスを、北米・ヨーロッパに限定したものに変更する"
+   },
+   {
+    "id": "B",
+    "text": "すべてのエッジロケーションを使う価格クラスのままにする"
+   },
+   {
+    "id": "C",
+    "text": "CloudFront を使わず、オリジンを直接公開する"
+   },
+   {
+    "id": "D",
+    "text": "キャッシュ時間（TTL）を 0 にする"
+   }
+  ],
+  "correct_answers": [
+   "A"
+  ],
+  "explanation": "CloudFront の価格クラスで、利用するエッジロケーションの範囲を限定すると、配信単価が高い地域を避けて、コストを下げられます。ユーザーが特定の地域に限られるなら有効です。ただし、対象外の地域のユーザーは遅くなる場合があります。\n\n最新の価格クラスの内容は公式ドキュメントで確認しましょう。",
+  "choice_explanations": {
+   "A": "正解。ユーザーのいる地域に限定でき、コストを抑えられます。",
+   "B": "最も高い範囲を使い続けるので、コスト削減になりません。",
+   "C": "CDN をやめると、オリジンのデータ転送料金や負荷が増え、遅延も悪化します。",
+   "D": "キャッシュしなくなり、オリジンへの転送と負荷が増えます。"
+  },
+  "key_conditions": [
+   "ユーザーは北米とヨーロッパのみ",
+   "配信コストを下げたい"
+  ],
+  "related_lessons": [
+   "les-d4-connectivity-cdn-cost"
+  ],
+  "related_services": [
+   "svc-cloudfront"
+  ],
+  "related_terms": [
+   "trm-cdn",
+   "trm-edge-location"
+  ],
+  "sources": [
+   {
+    "title": "Amazon CloudFront pricing",
+    "url": "https://aws.amazon.com/cloudfront/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ }
+]

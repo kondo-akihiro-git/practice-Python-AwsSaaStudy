@@ -1,0 +1,586 @@
+[
+ {
+  "id": "q-d1-091",
+  "domain": 1,
+  "task": "1.3",
+  "category": "S3 Object Lock",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "S3 のオブジェクトを、一定期間は誰も（誤っても）削除・上書きできないようにしたい。WORM（Write Once Read Many）モデルを実現する機能はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "S3 の Requester Pays"
+   },
+   {
+    "id": "B",
+    "text": "S3 Transfer Acceleration"
+   },
+   {
+    "id": "C",
+    "text": "S3 Object Lock"
+   },
+   {
+    "id": "D",
+    "text": "S3 ライフサイクルルール"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "WORM は Object Lock です。Object Lock を使うにはバージョニングが前提になります。\n\n判断の条件: 削除・上書きを防止、WORM。",
+  "choice_explanations": {
+   "A": "リクエスト料金の支払者を指定する機能です。",
+   "B": "アップロードを高速化する機能です。",
+   "C": "保持期間やリーガルホールドを設定し、オブジェクトの削除・上書きを防止します。",
+   "D": "オブジェクトを別のクラスに移したり、期限で削除する機能で、削除の防止機能ではありません。"
+  },
+  "key_conditions": [
+   "削除・上書きを防止",
+   "WORM"
+  ],
+  "related_lessons": [
+   "les-d1-data-governance"
+  ],
+  "related_services": [
+   "svc-s3"
+  ],
+  "related_terms": [
+   "trm-versioning"
+  ],
+  "sources": [
+   {
+    "title": "Amazon S3 ドキュメント",
+    "url": "https://docs.aws.amazon.com/s3/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-092",
+  "domain": 1,
+  "task": "1.3",
+  "category": "S3 Object Lock",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "金融規制で、取引記録を 7 年間、S3 に変更不可で保存する必要があります。要件は、(1) 保存期間中は、アカウントのルートユーザーを含め誰も削除や保持期間の短縮ができない、(2) 監査人に対して技術的に保証できる、です。最も適切な設定はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "バケットポリシーで Delete を拒否する"
+   },
+   {
+    "id": "B",
+    "text": "S3 Object Lock のガバナンスモードを使う"
+   },
+   {
+    "id": "C",
+    "text": "バージョニングのみ有効にする"
+   },
+   {
+    "id": "D",
+    "text": "S3 Object Lock のコンプライアンスモードで 7 年の保持期間を設定する"
+   }
+  ],
+  "correct_answers": [
+   "D"
+  ],
+  "explanation": "「ルートユーザーも不可」は、コンプライアンスモードのキーワードです。ガバナンスモードは、権限のある管理者が解除できる点が違います。\n\n判断の条件: 7 年間、ルートユーザーも削除不可、監査人に保証。",
+  "choice_explanations": {
+   "A": "ポリシーを変更できる権限を持つ人が削除でき、技術的な保証としては不十分です。",
+   "B": "特別な権限を持つユーザーは保護を解除できるため (1) に反します。",
+   "C": "バージョンの削除ができてしまうため、WORM にはなりません。",
+   "D": "コンプライアンスモードでは、保持期間中はルートユーザーを含む誰も削除や保持期間の短縮ができません。"
+  },
+  "key_conditions": [
+   "7 年間",
+   "ルートユーザーも削除不可",
+   "監査人に保証"
+  ],
+  "related_lessons": [
+   "les-d1-data-governance",
+   "les-d1-resource-policies"
+  ],
+  "related_services": [
+   "svc-s3",
+   "svc-s3-glacier"
+  ],
+  "related_terms": [
+   "trm-versioning",
+   "trm-compliance"
+  ],
+  "sources": [
+   {
+    "title": "Amazon S3 ドキュメント",
+    "url": "https://docs.aws.amazon.com/s3/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "Amazon S3 Glacier ドキュメント",
+    "url": "https://docs.aws.amazon.com/amazonglacier/latest/dev/introduction.html",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-093",
+  "domain": 1,
+  "task": "1.3",
+  "category": "S3 バージョニング/ライフサイクル",
+  "difficulty": "intermediate",
+  "question_type": "multiple",
+  "question": "S3 バケットで、(1) 誤った上書き・削除から以前の状態に戻せるようにしたい、(2) 古いバージョンが増え続けてコストが増えるのを避けたい。適切な設定を 2つ選択してください。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "ライフサイクルルールで、非現行バージョンを一定期間後に低コストのクラスへ移行または削除する"
+   },
+   {
+    "id": "B",
+    "text": "ライフサイクルルールで、現行バージョンもすべて 1 日後に削除する"
+   },
+   {
+    "id": "C",
+    "text": "バージョニングを無効にして、毎回別のバケットにコピーする"
+   },
+   {
+    "id": "D",
+    "text": "すべてのオブジェクトにパブリックアクセスを許可する"
+   },
+   {
+    "id": "E",
+    "text": "バケットのバージョニングを有効にする"
+   }
+  ],
+  "correct_answers": [
+   "A",
+   "E"
+  ],
+  "explanation": "バージョニングは復元用、ライフサイクルはコスト管理用です。条件を分けて組み合わせます。\n\n判断の条件: 2 つ選択、誤削除から復元、古いバージョンのコスト抑制。",
+  "choice_explanations": {
+   "A": "古いバージョンの蓄積によるコストを抑えます。",
+   "B": "必要なデータまで消えてしまいます。",
+   "C": "運用が複雑で、コストも増えるおそれがあります。",
+   "D": "セキュリティ上の問題があり、要件とも無関係です。",
+   "E": "上書きや削除をしても、以前のバージョンを残して復元できます。"
+  },
+  "key_conditions": [
+   "2 つ選択",
+   "誤削除から復元",
+   "古いバージョンのコスト抑制"
+  ],
+  "related_lessons": [
+   "les-d1-data-governance"
+  ],
+  "related_services": [
+   "svc-s3",
+   "svc-s3-glacier"
+  ],
+  "related_terms": [
+   "trm-versioning",
+   "trm-lifecycle-policy"
+  ],
+  "sources": [
+   {
+    "title": "Amazon S3 ドキュメント",
+    "url": "https://docs.aws.amazon.com/s3/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "Amazon S3 Glacier ドキュメント",
+    "url": "https://docs.aws.amazon.com/amazonglacier/latest/dev/introduction.html",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-094",
+  "domain": 1,
+  "task": "1.3",
+  "category": "AWS Backup",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "EBS、RDS、DynamoDB、EFS など複数のサービスのバックアップを、1 か所でポリシーを決めて自動化・一元管理したい。最も適切なサービスはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "AWS Backup"
+   },
+   {
+    "id": "B",
+    "text": "AWS Artifact"
+   },
+   {
+    "id": "C",
+    "text": "AWS Config"
+   },
+   {
+    "id": "D",
+    "text": "Amazon GuardDuty"
+   }
+  ],
+  "correct_answers": [
+   "A"
+  ],
+  "explanation": "複数サービスのバックアップを一元管理するなら AWS Backup です。\n\n判断の条件: 複数サービス、一元管理、自動化。",
+  "choice_explanations": {
+   "A": "複数の AWS サービスのバックアップを、バックアッププランで一元的にスケジュール・保持管理できます。",
+   "B": "コンプライアンス文書の入手先です。",
+   "C": "リソース設定を記録・評価するサービスで、データのバックアップ機能は持ちません。",
+   "D": "脅威検出サービスで、バックアップは行いません。"
+  },
+  "key_conditions": [
+   "複数サービス",
+   "一元管理",
+   "自動化"
+  ],
+  "related_lessons": [
+   "les-d1-data-governance"
+  ],
+  "related_services": [
+   "svc-backup"
+  ],
+  "related_terms": [
+   "trm-snapshot"
+  ],
+  "sources": [
+   {
+    "title": "AWS Backup ドキュメント",
+    "url": "https://docs.aws.amazon.com/aws-backup/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-095",
+  "domain": 1,
+  "task": "1.3",
+  "category": "AWS Backup",
+  "difficulty": "intermediate",
+  "question_type": "multiple",
+  "question": "ランサムウェア対策として、本番アカウントのバックアップが侵害されても復元できるようにしたい。要件は、(1) 別アカウントにバックアップのコピーを持つ、(2) 保持期間中は削除や変更を防ぐ、(3) 一元管理する、です。適切な設定を 2つ選択してください。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "AWS Backup のクロスアカウントコピーで、別のバックアップ専用アカウントのボールトにコピーする"
+   },
+   {
+    "id": "B",
+    "text": "AWS Backup Vault Lock をバックアップボールトに設定する"
+   },
+   {
+    "id": "C",
+    "text": "バックアップは同じアカウントの同じボールトのみに保存する"
+   },
+   {
+    "id": "D",
+    "text": "バックアップの保持期間を無制限にしてパブリック公開する"
+   },
+   {
+    "id": "E",
+    "text": "本番アカウントのスナップショットを手作業で個別に管理する"
+   }
+  ],
+  "correct_answers": [
+   "A",
+   "B"
+  ],
+  "explanation": "別アカウントへのコピーと、ボールトのロックの組み合わせが、バックアップの保護の定番です。\n\n判断の条件: 2 つ選択、別アカウントにコピー、保持期間中は削除不可。",
+  "choice_explanations": {
+   "A": "本番アカウントが侵害されても、別アカウントのバックアップが残ります。",
+   "B": "保持期間中のバックアップの削除や保持期間の変更を防ぐ（WORM のような保護）ことができます。",
+   "C": "アカウントの侵害時に失われるリスクがあり (1) に反します。",
+   "D": "セキュリティ上の問題があり、要件に合いません。",
+   "E": "一元管理 (3) に反します。"
+  },
+  "key_conditions": [
+   "2 つ選択",
+   "別アカウントにコピー",
+   "保持期間中は削除不可"
+  ],
+  "related_lessons": [
+   "les-d1-data-governance",
+   "les-d1-multi-account"
+  ],
+  "related_services": [
+   "svc-backup",
+   "svc-organizations"
+  ],
+  "related_terms": [
+   "trm-snapshot"
+  ],
+  "sources": [
+   {
+    "title": "AWS Backup ドキュメント",
+    "url": "https://docs.aws.amazon.com/aws-backup/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-096",
+  "domain": 1,
+  "task": "1.3",
+  "category": "データ分類",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "データを「公開」「社内限定」「機密」のように分類（データ分類）する主な目的として、最も適切なものはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "データの読み取り速度を上げるため"
+   },
+   {
+    "id": "B",
+    "text": "すべてのデータに同じ最高レベルの保護を自動で適用するため"
+   },
+   {
+    "id": "C",
+    "text": "データの重要度に応じて、暗号化・アクセス制御・保持期間などの保護レベルを決めるため"
+   },
+   {
+    "id": "D",
+    "text": "ストレージの容量を増やすため"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "分類は、保護の程度を決める出発点です。機密データの発見には Macie を使うこともあります。\n\n判断の条件: 保護レベルの決定。",
+  "choice_explanations": {
+   "A": "分類は性能向上の機能ではありません。",
+   "B": "分類の目的は、重要度に応じた対策の使い分けです。",
+   "C": "分類を基準に、必要な保護を過不足なく適用できます。",
+   "D": "分類で容量は増えません。"
+  },
+  "key_conditions": [
+   "保護レベルの決定"
+  ],
+  "related_lessons": [
+   "les-d1-data-governance"
+  ],
+  "related_services": [
+   "svc-macie"
+  ],
+  "related_terms": [
+   "trm-data-classification"
+  ],
+  "sources": [
+   {
+    "title": "Amazon Macie ドキュメント",
+    "url": "https://docs.aws.amazon.com/macie/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-097",
+  "domain": 1,
+  "task": "1.3",
+  "category": "Artifact",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "監査人から、AWS のデータセンターに関する第三者監査レポート（SOC レポートや ISO の認証など）の提出を求められました。最も適切な入手先はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "AWS Config"
+   },
+   {
+    "id": "B",
+    "text": "AWS CloudTrail"
+   },
+   {
+    "id": "C",
+    "text": "AWS Artifact"
+   },
+   {
+    "id": "D",
+    "text": "Amazon Inspector"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "AWS 側の責任範囲の認証・レポートは Artifact、自分のリソースの準拠状況は Config、と区別します。\n\n判断の条件: AWS の監査レポート、コンプライアンス文書。",
+  "choice_explanations": {
+   "A": "自分のアカウントのリソース設定の記録・評価用です。AWS 自体の監査レポートはありません。",
+   "B": "自分のアカウントの API 操作の履歴です。",
+   "C": "AWS のコンプライアンスレポートや契約文書をダウンロード・確認できるポータルです。",
+   "D": "脆弱性スキャン用です。"
+  },
+  "key_conditions": [
+   "AWS の監査レポート",
+   "コンプライアンス文書"
+  ],
+  "related_lessons": [
+   "les-d1-data-governance"
+  ],
+  "related_services": [
+   "svc-artifact-audit-manager"
+  ],
+  "related_terms": [
+   "trm-compliance"
+  ],
+  "sources": [
+   {
+    "title": "AWS Artifact ドキュメント",
+    "url": "https://docs.aws.amazon.com/artifact/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-098",
+  "domain": 1,
+  "task": "1.3",
+  "category": "AWS Config",
+  "difficulty": "intermediate",
+  "question_type": "multiple",
+  "question": "「S3 バケットは暗号化されていなければならない」「セキュリティグループで 0.0.0.0/0 からの SSH を許可してはいけない」というルールに、リソースの設定が準拠しているかを継続的に評価し、違反したら自動で是正したい。適切な機能を 2つ選択してください。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "Amazon Macie を有効にする"
+   },
+   {
+    "id": "B",
+    "text": "AWS Config ルールでリソース設定を評価する"
+   },
+   {
+    "id": "C",
+    "text": "Config の自動修復（Systems Manager Automation）を使って非準拠リソースを是正する"
+   },
+   {
+    "id": "D",
+    "text": "AWS Artifact を使う"
+   },
+   {
+    "id": "E",
+    "text": "CloudTrail のログのみを確認する"
+   }
+  ],
+  "correct_answers": [
+   "B",
+   "C"
+  ],
+  "explanation": "設定の準拠評価と自動是正は AWS Config です。CloudTrail は「誰が何をしたか」、Config は「どんな設定か」を表します。\n\n判断の条件: 2 つ選択、設定の継続評価、自動是正。",
+  "choice_explanations": {
+   "A": "S3 の機密データ検出用で、設定の準拠評価は対象外です。",
+   "B": "Config は設定を記録し、ルールに照らして準拠・非準拠を判定します。",
+   "C": "非準拠のリソースに対して、修復アクションを自動で実行できます。",
+   "D": "ドキュメントの入手先で、リソースの評価は行いません。",
+   "E": "API の履歴は分かりますが、設定の準拠状況の継続評価や自動是正が主目的ではありません。"
+  },
+  "key_conditions": [
+   "2 つ選択",
+   "設定の継続評価",
+   "自動是正"
+  ],
+  "related_lessons": [
+   "les-d1-data-governance"
+  ],
+  "related_services": [
+   "svc-config",
+   "svc-systems-manager"
+  ],
+  "related_terms": [
+   "trm-compliance"
+  ],
+  "sources": [
+   {
+    "title": "AWS Config ドキュメント",
+    "url": "https://docs.aws.amazon.com/config/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-099",
+  "domain": 1,
+  "task": "1.3",
+  "category": "CloudHSM",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "ある会社は、規制により「暗号鍵を、自社だけが管理できる専用のハードウェアセキュリティモジュール（HSM）で保管する」必要があります。要件は、(1) 他のお客様と共有しない専用ハードウェア、(2) 鍵に対して AWS が操作できない、(3) AWS 上のアプリから標準的な暗号化 API で利用できる、です。最も適切なサービスはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "AWS CloudHSM"
+   },
+   {
+    "id": "B",
+    "text": "AWS KMS の AWS マネージドキー"
+   },
+   {
+    "id": "C",
+    "text": "S3 の SSE-S3"
+   },
+   {
+    "id": "D",
+    "text": "ACM のパブリック証明書"
+   }
+  ],
+  "correct_answers": [
+   "A"
+  ],
+  "explanation": "専用 HSM、鍵を自社だけが管理する、規制対応が条件なら CloudHSM です。KMS はマネージドで手軽、CloudHSM は管理の自由度と専有性が強みです。KMS のカスタムキーストアで CloudHSM を使う選択肢もあります。",
+  "choice_explanations": {
+   "A": "専用の HSM をお客様が管理し、鍵の管理権限はお客様側にあります。標準的な API（PKCS#11 など）で利用できます。",
+   "B": "AWS が管理するため (2) に反します。",
+   "C": "S3 が鍵を管理するため要件に合いません。",
+   "D": "証明書の管理サービスで、HSM ではありません。"
+  },
+  "key_conditions": [
+   "専用ハードウェア",
+   "AWS は鍵を操作できない",
+   "規制対応"
+  ],
+  "related_lessons": [
+   "les-d1-kms-encryption"
+  ],
+  "related_services": [
+   "svc-kms"
+  ],
+  "related_terms": [
+   "trm-hsm",
+   "trm-key-management"
+  ],
+  "sources": [
+   {
+    "title": "AWS Key Management Service ドキュメント",
+    "url": "https://docs.aws.amazon.com/kms/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ }
+]

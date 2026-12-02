@@ -1,0 +1,570 @@
+[
+  {
+    "id": "trm-shared-responsibility-term",
+    "term": "Shared Responsibility Model",
+    "reading": "シェアード レスポンシビリティ モデル",
+    "translation": "責任共有モデル",
+    "simple_explanation": "AWS と利用者が、守る範囲を分担するという考え方です。",
+    "detailed_explanation": "責任共有モデルでは、AWS が「クラウド自体のセキュリティ」（データセンター、ハードウェア、ホスト OS、仮想化基盤など）を担い、利用者が「クラウド内のセキュリティ」（データ、IAM、OS やアプリの設定、ネットワーク設定、暗号化の選択）を担います。サービスの種類で分担は変わります。EC2 では OS のパッチ適用は利用者の責任ですが、RDS では OS のパッチ適用は AWS の責任、データベースの設定やデータは利用者の責任です。Lambda のようなマネージドサービスほど、AWS の担当範囲が広くなります。",
+    "examples": [
+      "EC2 の OS アップデートは利用者の責任",
+      "データセンターの物理的な警備は AWS の責任"
+    ],
+    "related_services": [
+      "svc-iam",
+      "svc-artifact-audit-manager",
+      "svc-ec2",
+      "svc-rds"
+    ],
+    "related_terms": [
+      "trm-compliance",
+      "trm-encryption",
+      "trm-well-architected-pillar"
+    ],
+    "sources": [
+      {
+        "title": "AWS IAM とは",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "IAM のセキュリティのベストプラクティス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "type": "docs",
+        "note": "ベストプラクティス"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-oltp",
+    "term": "OLTP (Online Transaction Processing)",
+    "reading": "オーエルティーピー",
+    "translation": "オンライン トランザクション処理",
+    "simple_explanation": "注文や予約のように、たくさんの小さな読み書きを素早く正確に行う処理です。",
+    "detailed_explanation": "OLTP は、日々の業務で発生する短いトランザクション（登録、更新、参照）を多数、低遅延で処理する用途です。データの整合性（ACID）が重視されます。AWS では RDS、Aurora、DynamoDB などが向きます。分析のための大規模集計（OLAP）とは区別され、OLAP には Redshift を使います。OLTP の DB に重い集計クエリをぶつけると本来の処理に影響するため、リードレプリカや別の分析基盤に分けます。",
+    "examples": [
+      "ECサイトの注文登録を Aurora で処理する",
+      "在庫の更新を DynamoDB で処理する"
+    ],
+    "related_services": [
+      "svc-rds",
+      "svc-aurora",
+      "svc-dynamodb"
+    ],
+    "related_terms": [
+      "trm-olap",
+      "trm-acid",
+      "trm-rdbms",
+      "trm-read-replica"
+    ],
+    "sources": [
+      {
+        "title": "Amazon RDS ドキュメント",
+        "url": "https://docs.aws.amazon.com/rds/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon RDS サービスページ",
+        "url": "https://aws.amazon.com/rds/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-olap",
+    "term": "OLAP (Online Analytical Processing)",
+    "reading": "オーエルエーピー",
+    "translation": "オンライン分析処理",
+    "simple_explanation": "大量のデータを集めて、売上の傾向などをじっくり調べる処理です。",
+    "detailed_explanation": "OLAP は、大量の履歴データを多角的に集計・分析する用途です。処理は少数の重いクエリで、読み取りが中心です。AWS では、データウェアハウスの Amazon Redshift が代表的で、列指向ストレージと並列処理で高速に集計します。S3 上のデータを直接分析する Athena も使えます。OLTP と分けて構成するのが基本です。",
+    "examples": [
+      "数年分の売上を Redshift で集計してダッシュボードに表示する",
+      "S3 のログを Athena で分析する"
+    ],
+    "related_services": [
+      "svc-redshift",
+      "svc-athena",
+      "svc-quicksight"
+    ],
+    "related_terms": [
+      "trm-oltp",
+      "trm-columnar-storage",
+      "trm-data-lake"
+    ],
+    "sources": [
+      {
+        "title": "What is Amazon Redshift?",
+        "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
+        "type": "docs",
+        "note": "公式管理ガイド"
+      },
+      {
+        "title": "Amazon Redshift",
+        "url": "https://aws.amazon.com/redshift/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-heterogeneous-migration",
+    "term": "Heterogeneous Migration",
+    "reading": "ヘテロジニアス マイグレーション",
+    "translation": "異種データベース移行",
+    "simple_explanation": "種類の違うデータベースへ、データを引っ越しすることです。",
+    "detailed_explanation": "異種移行は、移行元と移行先で DB エンジンが異なる移行です（例: Oracle から Aurora PostgreSQL）。スキーマやストアドプロシージャの変換が必要です。AWS Schema Conversion Tool（SCT）で変換し、AWS DMS でデータを移行します。同種移行より工数がかかるため、SCT の評価レポートで難易度を確認します。ライセンス費用の削減などが動機になります。",
+    "examples": [
+      "Oracle から Aurora PostgreSQL へ、SCT と DMS で移行する",
+      "SQL Server から MySQL へ移行する"
+    ],
+    "related_services": [
+      "svc-dms",
+      "svc-aurora",
+      "svc-rds",
+      "svc-migration-hub"
+    ],
+    "related_terms": [
+      "trm-homogeneous-migration",
+      "trm-rdbms",
+      "trm-replication"
+    ],
+    "sources": [
+      {
+        "title": "AWS Database Migration Service ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "type": "docs",
+        "note": "サービス概要"
+      },
+      {
+        "title": "AWS Schema Conversion Tool ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+        "type": "docs",
+        "note": "SCT 概要"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-homogeneous-migration",
+    "term": "Homogeneous Migration",
+    "reading": "ホモジニアス マイグレーション",
+    "translation": "同種データベース移行",
+    "simple_explanation": "同じ種類のデータベースへ、データを引っ越しすることです。",
+    "detailed_explanation": "同種移行は、移行元と移行先の DB エンジンが同じ移行です（例: オンプレミスの MySQL から RDS for MySQL）。スキーマ変換が不要で、DMS やエンジン標準のツール（ダンプ、レプリケーション）で比較的簡単に移せます。DMS の継続的レプリケーションで、ダウンタイムを短くして切り替えられます。",
+    "examples": [
+      "オンプレミスの PostgreSQL を RDS for PostgreSQL へ移行する",
+      "DMS の継続レプリケーションで切り替えの停止時間を短くする"
+    ],
+    "related_services": [
+      "svc-dms",
+      "svc-rds",
+      "svc-aurora"
+    ],
+    "related_terms": [
+      "trm-heterogeneous-migration",
+      "trm-replication",
+      "trm-rdbms"
+    ],
+    "sources": [
+      {
+        "title": "AWS Database Migration Service ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "type": "docs",
+        "note": "サービス概要"
+      },
+      {
+        "title": "AWS Schema Conversion Tool ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+        "type": "docs",
+        "note": "SCT 概要"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-iops-provisioned",
+    "term": "Provisioned IOPS",
+    "reading": "プロビジョンド アイオップス",
+    "translation": "プロビジョンド IOPS",
+    "simple_explanation": "ディスクの読み書き速度を、お金を払って決めた数値で確保する方法です。",
+    "detailed_explanation": "プロビジョンド IOPS は、ストレージに必要な IOPS を指定して性能を確保するオプションです。EBS の io1/io2 ボリュームでは、IOPS を指定して安定した高性能を得られ、レイテンシーに敏感な大規模 DB に向きます。gp3 も IOPS を別に指定できます。RDS でも同様に指定できます。一般的な用途は汎用 SSD（gp3）で十分で、高価なプロビジョンド IOPS は本当に必要なときに選びます。上限値は最新のドキュメントで確認します。",
+    "examples": [
+      "高負荷なデータベースに io2 を使う",
+      "gp3 の IOPS を追加で指定する"
+    ],
+    "related_services": [
+      "svc-ebs",
+      "svc-rds",
+      "svc-aurora"
+    ],
+    "related_terms": [
+      "trm-iops",
+      "trm-burst",
+      "trm-throughput",
+      "trm-block-storage"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EBS ドキュメント",
+        "url": "https://docs.aws.amazon.com/ebs/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon EBS サービスページ",
+        "url": "https://aws.amazon.com/ebs/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-burst",
+    "term": "Burst",
+    "reading": "バースト",
+    "translation": "バースト（一時的な性能の上乗せ）",
+    "simple_explanation": "ふだんの性能より、短い間だけ一気に力を出せる仕組みです。",
+    "detailed_explanation": "バーストは、普段は低いベースライン性能で動き、必要なときに一時的に高い性能を出せる機能です。クレジットを使う方式が多く、貯めたクレジットを消費して超過分を賄います。クレジットが尽きるとベースラインまで下がります。例として、T 系の EC2 インスタンスの CPU クレジットや、gp2 ボリュームの I/O クレジットがあります。EFS にはバーストスループットモードがあります。継続的に高負荷なら、バースト型でなく固定性能の選択肢が適切です。",
+    "examples": [
+      "普段は低負荷の Web サーバーに T 系インスタンスを使う",
+      "常時高負荷になった場合は M 系や固定性能に変更する"
+    ],
+    "related_services": [
+      "svc-ec2",
+      "svc-ebs",
+      "svc-efs"
+    ],
+    "related_terms": [
+      "trm-iops-provisioned",
+      "trm-throughput",
+      "trm-throttling"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 ドキュメント",
+        "url": "https://docs.aws.amazon.com/ec2/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon EC2 サービスページ",
+        "url": "https://aws.amazon.com/ec2/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-multipart-upload",
+    "term": "Multipart Upload",
+    "reading": "マルチパート アップロード",
+    "translation": "マルチパートアップロード",
+    "simple_explanation": "大きなファイルを小分けにして、並行して送る方法です。",
+    "detailed_explanation": "マルチパートアップロードは、S3 の大きなオブジェクトを複数のパートに分けて、並列にアップロードする機能です。速度が上がり、失敗したパートだけ再送できます。大きいファイル（100 MB 超で推奨）で使い、非常に大きいオブジェクトでは必須です。完了しないパートは容量を消費するため、ライフサイクルルールで未完了のアップロードを自動削除するのが推奨です。Transfer Acceleration と併用できます。サイズなどの上限は公式ドキュメントで確認します。",
+    "examples": [
+      "数 GB の動画を並列にアップロードする",
+      "ライフサイクルルールで未完了のアップロードを削除する"
+    ],
+    "related_services": [
+      "svc-s3"
+    ],
+    "related_terms": [
+      "trm-transfer-acceleration",
+      "trm-lifecycle-policy",
+      "trm-object-storage"
+    ],
+    "sources": [
+      {
+        "title": "Amazon S3 ドキュメント",
+        "url": "https://docs.aws.amazon.com/s3/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon S3 サービスページ",
+        "url": "https://aws.amazon.com/s3/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-transfer-acceleration",
+    "term": "S3 Transfer Acceleration",
+    "reading": "トランスファー アクセラレーション",
+    "translation": "S3 転送高速化",
+    "simple_explanation": "遠くの人が S3 に送るデータを、近くの入口から AWS の高速な回線に乗せて速くする機能です。",
+    "detailed_explanation": "S3 Transfer Acceleration は、利用者に近い CloudFront のエッジロケーション経由で S3 にアップロードし、そこから AWS のネットワークを使って転送する機能です。バケットで有効化し、専用のエンドポイントを使います。遠いリージョンのバケットへ世界中から大きなファイルを送る場合に効果的です。料金や課金条件は最新の公式情報で確認します。マルチパートアップロードと組み合わせられます。",
+    "examples": [
+      "海外拠点から東京リージョンのバケットへ大容量データを送る",
+      "専用エンドポイントでアップロードを高速化する"
+    ],
+    "related_services": [
+      "svc-s3",
+      "svc-cloudfront",
+      "svc-datasync"
+    ],
+    "related_terms": [
+      "trm-multipart-upload",
+      "trm-edge-location",
+      "trm-latency"
+    ],
+    "sources": [
+      {
+        "title": "Amazon S3 ドキュメント",
+        "url": "https://docs.aws.amazon.com/s3/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon S3 サービスページ",
+        "url": "https://aws.amazon.com/s3/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-requester-pays",
+    "term": "Requester Pays",
+    "reading": "リクエスター ペイズ",
+    "translation": "リクエスタ支払い",
+    "simple_explanation": "データを取り出す人が、その転送費用を払う設定です。",
+    "detailed_explanation": "S3 のリクエスタ支払いバケットでは、リクエストとデータ転送の料金をバケットの所有者でなく、リクエストした側が負担します。ストレージ料金は所有者が払います。大きな公開データセットを共有するときに、所有者の転送費用を抑えられます。リクエスタは AWS 認証が必要で、匿名アクセスはできません。リクエストにこの設定を了承するヘッダーを付けます。",
+    "examples": [
+      "研究データを共有し、ダウンロード費用は利用者に負担してもらう",
+      "他アカウントがバケットのデータを取得する"
+    ],
+    "related_services": [
+      "svc-s3",
+      "svc-cost-explorer"
+    ],
+    "related_terms": [
+      "trm-data-transfer-cost",
+      "trm-egress",
+      "trm-cross-account-access"
+    ],
+    "sources": [
+      {
+        "title": "Amazon S3 ドキュメント",
+        "url": "https://docs.aws.amazon.com/s3/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon S3 サービスページ",
+        "url": "https://aws.amazon.com/s3/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-hibernation",
+    "term": "Hibernation",
+    "reading": "ハイバネーション",
+    "translation": "休止状態（ハイバネート）",
+    "simple_explanation": "メモリの中身を保存して止め、次に起動したとき続きから使える機能です。",
+    "detailed_explanation": "EC2 のハイバネーションは、インスタンスのメモリ（RAM）の内容をルートの EBS ボリュームに保存して停止し、再開時に復元する機能です。起動時間の長いアプリケーションを素早く元の状態に戻したいときに便利です。停止中はインスタンス料金がかからず、EBS などの料金は発生します。ルートボリュームの暗号化が必要で、対応するインスタンスタイプと OS、RAM のサイズなどの条件があります。条件は最新のドキュメントで確認します。",
+    "examples": [
+      "初期化に時間がかかる開発環境を、休止して元の状態で再開する",
+      "夜間は止めて費用を節約する"
+    ],
+    "related_services": [
+      "svc-ec2",
+      "svc-ebs"
+    ],
+    "related_terms": [
+      "trm-ephemeral-storage",
+      "trm-stateful",
+      "trm-encryption-at-rest"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 ドキュメント",
+        "url": "https://docs.aws.amazon.com/ec2/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon EC2 サービスページ",
+        "url": "https://aws.amazon.com/ec2/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-placement-group",
+    "term": "Placement Group",
+    "reading": "プレイスメント グループ",
+    "translation": "プレイスメントグループ（配置グループ）",
+    "simple_explanation": "サーバーを物理的にどこに置くかを決めて、速さや安全性を高める設定です。",
+    "detailed_explanation": "プレイスメントグループは、EC2 インスタンスの物理的な配置方針を指定します。クラスターは、1 つの AZ 内で近くに配置して低遅延・高スループットを得ます（HPC など）。パーティションは、ラック単位で分けて大規模分散システムの障害の影響を限定します（Hadoop、Kafka など）。スプレッドは、少数のインスタンスを別々のハードウェアに分けて、同時障害を防ぎます。性能重視ならクラスター、耐障害性重視ならスプレッドやパーティションを選びます。",
+    "examples": [
+      "密結合な HPC ワークロードにクラスターを使う",
+      "重要な少数のインスタンスをスプレッドで分散する"
+    ],
+    "related_services": [
+      "svc-ec2"
+    ],
+    "related_terms": [
+      "trm-availability-zone",
+      "trm-throughput",
+      "trm-latency",
+      "trm-fault-tolerance"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 ドキュメント",
+        "url": "https://docs.aws.amazon.com/ec2/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon EC2 サービスページ",
+        "url": "https://aws.amazon.com/ec2/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-tenancy",
+    "term": "Tenancy",
+    "reading": "テナンシー",
+    "translation": "テナンシー（ハードウェアの占有方式）",
+    "simple_explanation": "サーバーを他の人と共有するか、自分専用にするかの選び方です。",
+    "detailed_explanation": "テナンシーは、EC2 インスタンスが動くハードウェアを他のアカウントと共有するかどうかを示します。既定の共有テナンシー、専有インスタンス（Dedicated Instances、ハードウェアがアカウント専用）、専有ホスト（Dedicated Hosts、物理サーバー全体を専有し、ソケット単位のライセンスなどに利用）があります。BYOL ライセンスやコンプライアンス要件で専有が求められる場合に選び、通常は共有で十分です。料金は共有より高くなります。",
+    "examples": [
+      "コア数に紐づくライセンスのため Dedicated Hosts を使う",
+      "規制対応のため専有インスタンスを使う"
+    ],
+    "related_services": [
+      "svc-ec2",
+      "svc-outposts"
+    ],
+    "related_terms": [
+      "trm-compliance",
+      "trm-placement-group"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 ドキュメント",
+        "url": "https://docs.aws.amazon.com/ec2/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon EC2 サービスページ",
+        "url": "https://aws.amazon.com/ec2/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-elastic-ip",
+    "term": "Elastic IP",
+    "reading": "エラスティック アイピー",
+    "translation": "Elastic IP（固定のパブリック IP）",
+    "simple_explanation": "サーバーを作り直しても変わらない、固定のインターネット用の住所です。",
+    "detailed_explanation": "Elastic IP は、アカウントに割り当てる固定のパブリック IPv4 アドレスで、EC2 インスタンスや ENI、NAT ゲートウェイに関連付けられます。インスタンスを停止・起動しても IP が変わらず、障害時に別のインスタンスへ付け替えられます。パブリック IPv4 アドレスには料金がかかり、使用していない Elastic IP にも課金されます。通常は固定 IP が不要な構成（ELB と DNS 名の利用）を優先します。料金は最新の公式ページで確認します。",
+    "examples": [
+      "取引先に許可してもらうため、送信元 IP を固定する",
+      "NAT ゲートウェイに Elastic IP を割り当てる"
+    ],
+    "related_services": [
+      "svc-ec2",
+      "svc-nat-gateway",
+      "svc-vpc"
+    ],
+    "related_terms": [
+      "trm-ip-address",
+      "trm-nat",
+      "trm-dns"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 ドキュメント",
+        "url": "https://docs.aws.amazon.com/ec2/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon EC2 サービスページ",
+        "url": "https://aws.amazon.com/ec2/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-bastion-host",
+    "term": "Bastion Host",
+    "reading": "バスティオン ホスト",
+    "translation": "踏み台サーバー",
+    "simple_explanation": "外から中のサーバーに入るための、見張り付きの入口用サーバーです。",
+    "detailed_explanation": "踏み台サーバーは、プライベートサブネットのサーバーへ管理者がアクセスする際に、パブリックサブネットに置いて中継する EC2 です。SSH や RDP で接続します。セキュリティグループで許可元 IP を絞る必要があり、運用負荷も増えます。現在は、Systems Manager Session Manager を使うと、踏み台や SSH ポートの開放が不要で、操作ログも残せます。試験では、運用負荷を最小にしたい、ポートを開けたくないという条件で Session Manager が選ばれます。",
+    "examples": [
+      "Session Manager でプライベート EC2 に安全に接続する",
+      "踏み台の SSH を会社の IP のみに限定する"
+    ],
+    "related_services": [
+      "svc-systems-manager",
+      "svc-ec2",
+      "svc-security-groups-nacl"
+    ],
+    "related_terms": [
+      "trm-subnet",
+      "trm-firewall",
+      "trm-principle-of-least-privilege",
+      "trm-audit-log"
+    ],
+    "sources": [
+      {
+        "title": "AWS Systems Manager ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html",
+        "type": "docs",
+        "note": "サービス概要"
+      },
+      {
+        "title": "AWS Systems Manager",
+        "url": "https://aws.amazon.com/systems-manager/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  }
+]

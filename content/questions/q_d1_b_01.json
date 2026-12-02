@@ -1,0 +1,667 @@
+[
+ {
+  "id": "q-d1-051",
+  "domain": 1,
+  "task": "1.2",
+  "category": "GuardDuty",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "あるチームは、AWS アカウント内で「普段と違う API 呼び出し」や「暗号資産のマイニングが疑われる通信」を、エージェントを入れずに自動で検出したいと考えています。最も適切なサービスはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "Amazon GuardDuty"
+   },
+   {
+    "id": "B",
+    "text": "Amazon Inspector"
+   },
+   {
+    "id": "C",
+    "text": "Amazon Macie"
+   },
+   {
+    "id": "D",
+    "text": "AWS Artifact"
+   }
+  ],
+  "correct_answers": [
+   "A"
+  ],
+  "explanation": "GuardDuty は AWS が管理する脅威検出サービスです。有効化するだけで、ログ類を自動で分析します。「不審な動き・侵害の兆候を検出」と書かれていたら GuardDuty を選びます。",
+  "choice_explanations": {
+   "A": "CloudTrail・VPC フローログ・DNS ログなどを分析し、不審な動きを脅威として検出します。エージェントのインストールは不要です。",
+   "B": "EC2 やコンテナイメージなどの脆弱性をスキャンするサービスです。実行中の不審な振る舞いの検出とは目的が違います。",
+   "C": "S3 内の機密データ（個人情報など）を見つけるサービスで、不審な API 呼び出しの検出が目的ではありません。",
+   "D": "AWS のコンプライアンスレポートをダウンロードするサービスで、脅威検出機能はありません。"
+  },
+  "key_conditions": [
+   "エージェント不要",
+   "不審な API 呼び出し・マイニング通信の検出"
+  ],
+  "related_lessons": [
+   "les-d1-threat-detection"
+  ],
+  "related_services": [
+   "svc-guardduty"
+  ],
+  "related_terms": [
+   "trm-audit-log"
+  ],
+  "sources": [
+   {
+    "title": "Amazon GuardDuty ドキュメント",
+    "url": "https://docs.aws.amazon.com/guardduty/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-052",
+  "domain": 1,
+  "task": "1.2",
+  "category": "Macie",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "S3 バケットに保存された大量のファイルの中から、氏名やクレジットカード番号などの機密データを自動で見つけて場所を知りたい。最も適切なサービスはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "AWS Config"
+   },
+   {
+    "id": "B",
+    "text": "Amazon Detective"
+   },
+   {
+    "id": "C",
+    "text": "Amazon Macie"
+   },
+   {
+    "id": "D",
+    "text": "Amazon GuardDuty"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "S3 内の機密データの発見・分類は Macie の役割です。「S3」「個人情報（PII）」「機密データの検出」が揃ったら Macie です。\n\n判断の条件: S3 内のデータ、機密データの発見。",
+  "choice_explanations": {
+   "A": "リソースの設定を記録・評価するサービスです。ファイルの中身は見ません。",
+   "B": "セキュリティ調査（原因分析）を助けるサービスで、データの分類は行いません。",
+   "C": "機械学習とパターンマッチで S3 内の機密データを検出し、場所と種類を報告します。",
+   "D": "アカウントや通信の脅威を検出するサービスで、ファイルの中身から機密データを探すものではありません。"
+  },
+  "key_conditions": [
+   "S3 内のデータ",
+   "機密データの発見"
+  ],
+  "related_lessons": [
+   "les-d1-threat-detection"
+  ],
+  "related_services": [
+   "svc-macie",
+   "svc-s3"
+  ],
+  "related_terms": [
+   "trm-data-classification"
+  ],
+  "sources": [
+   {
+    "title": "Amazon Macie ドキュメント",
+    "url": "https://docs.aws.amazon.com/macie/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "Amazon S3 ドキュメント",
+    "url": "https://docs.aws.amazon.com/s3/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-053",
+  "domain": 1,
+  "task": "1.2",
+  "category": "Inspector",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "EC2 インスタンスにインストールされたソフトウェアの既知の脆弱性（CVE）を継続的にスキャンして一覧にしたい。最も適切なサービスはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "Amazon Inspector"
+   },
+   {
+    "id": "B",
+    "text": "Amazon Macie"
+   },
+   {
+    "id": "C",
+    "text": "Amazon GuardDuty"
+   },
+   {
+    "id": "D",
+    "text": "AWS Shield"
+   }
+  ],
+  "correct_answers": [
+   "A"
+  ],
+  "explanation": "「脆弱性（CVE）をスキャン」は Inspector です。GuardDuty は「いま起きている脅威」、Inspector は「攻撃される前に直すべき弱点」と覚えます。",
+  "choice_explanations": {
+   "A": "EC2、ECR のコンテナイメージ、Lambda 関数などの脆弱性を自動でスキャンし、重大度付きで報告します。",
+   "B": "S3 の機密データ検出用で、EC2 の脆弱性は対象外です。",
+   "C": "実際に起きている不審な活動を検出するサービスで、ソフトウェアの脆弱性スキャンが主目的ではありません。",
+   "D": "DDoS 攻撃からの保護サービスです。脆弱性スキャンは行いません。"
+  },
+  "key_conditions": [
+   "脆弱性スキャン",
+   "EC2 のソフトウェア"
+  ],
+  "related_lessons": [
+   "les-d1-threat-detection"
+  ],
+  "related_services": [
+   "svc-inspector"
+  ],
+  "related_terms": [],
+  "sources": [
+   {
+    "title": "Amazon Inspector ドキュメント",
+    "url": "https://docs.aws.amazon.com/inspector/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-054",
+  "domain": 1,
+  "task": "1.2",
+  "category": "Security Hub",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "セキュリティ担当は、GuardDuty・Inspector・Macie が出す検出結果（Findings）を 1 か所に集約して優先度を付けて確認し、さらに CIS などの基準に対する設定チェックも行いたい。最も適切なサービスはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "AWS CloudTrail"
+   },
+   {
+    "id": "B",
+    "text": "Amazon Inspector"
+   },
+   {
+    "id": "C",
+    "text": "AWS Security Hub"
+   },
+   {
+    "id": "D",
+    "text": "Amazon Detective"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "Security Hub は「集約＋基準チェック」の窓口です。検出する側（GuardDuty など）と、集約する側（Security Hub）を区別します。\n\n判断の条件: 複数サービスの結果を集約、セキュリティ基準に対する設定チェック。",
+  "choice_explanations": {
+   "A": "API 呼び出しを記録するサービスです。他サービスの検出結果の集約はしません。",
+   "B": "脆弱性を検出する側のサービスで、他サービスの結果を集約する役割ではありません。",
+   "C": "複数のセキュリティサービスの検出結果を集約し、セキュリティ基準に照らした設定チェック（CSPM）も提供します。",
+   "D": "検出結果の原因調査に使います。集約ダッシュボードや基準チェックの役割ではありません。"
+  },
+  "key_conditions": [
+   "複数サービスの結果を集約",
+   "セキュリティ基準に対する設定チェック"
+  ],
+  "related_lessons": [
+   "les-d1-threat-detection"
+  ],
+  "related_services": [
+   "svc-security-hub",
+   "svc-guardduty",
+   "svc-inspector",
+   "svc-macie"
+  ],
+  "related_terms": [],
+  "sources": [
+   {
+    "title": "AWS Security Hub ドキュメント",
+    "url": "https://docs.aws.amazon.com/securityhub/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "Amazon GuardDuty ドキュメント",
+    "url": "https://docs.aws.amazon.com/guardduty/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "Amazon Inspector ドキュメント",
+    "url": "https://docs.aws.amazon.com/inspector/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "Amazon Macie ドキュメント",
+    "url": "https://docs.aws.amazon.com/macie/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-055",
+  "domain": 1,
+  "task": "1.2",
+  "category": "Detective",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "GuardDuty が「ある IAM ロールが不審な場所から使われた」という検出結果を出しました。担当者は、そのロールが過去に何をしたか、どのリソースに関係するかを時系列で掘り下げて根本原因を調べたい。最も適切なサービスはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "AWS Artifact"
+   },
+   {
+    "id": "B",
+    "text": "Amazon Macie"
+   },
+   {
+    "id": "C",
+    "text": "AWS Security Hub"
+   },
+   {
+    "id": "D",
+    "text": "Amazon Detective"
+   }
+  ],
+  "correct_answers": [
+   "D"
+  ],
+  "explanation": "「検出する」は GuardDuty、「調べて原因を探る」は Detective です。検出済みの結果の原因分析が条件なので Detective を選びます。\n\n判断の条件: 検出後の原因調査、時系列・関連リソースの可視化。",
+  "choice_explanations": {
+   "A": "コンプライアンス文書の入手先で、調査機能はありません。",
+   "B": "S3 の機密データ検出用で、ロールの活動調査には使いません。",
+   "C": "結果を集約・優先度付けするサービスです。深掘り調査用の関係グラフは主役ではありません。",
+   "D": "CloudTrail や VPC フローログなどからグラフを作り、検出結果の関連する活動を可視化して原因調査を助けます。"
+  },
+  "key_conditions": [
+   "検出後の原因調査",
+   "時系列・関連リソースの可視化"
+  ],
+  "related_lessons": [
+   "les-d1-threat-detection"
+  ],
+  "related_services": [
+   "svc-detective",
+   "svc-guardduty"
+  ],
+  "related_terms": [],
+  "sources": [
+   {
+    "title": "Amazon Detective ドキュメント",
+    "url": "https://docs.aws.amazon.com/detective/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "Amazon GuardDuty ドキュメント",
+    "url": "https://docs.aws.amazon.com/guardduty/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-056",
+  "domain": 1,
+  "task": "1.2",
+  "category": "GuardDuty",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "Organizations で管理する 40 個のアカウントすべてで GuardDuty を有効にし、検出結果を 1 つのセキュリティアカウントで見たい。新しいアカウントが増えても自動で有効になるようにしたい。運用負荷を最小にする方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "各アカウントの EC2 に GuardDuty エージェントを導入する"
+   },
+   {
+    "id": "B",
+    "text": "Macie を有効にすれば GuardDuty の機能も含まれる"
+   },
+   {
+    "id": "C",
+    "text": "各アカウントで手作業で GuardDuty を有効にし、結果を CSV で月次に集める"
+   },
+   {
+    "id": "D",
+    "text": "GuardDuty の委任管理者アカウントを設定し、組織の新規アカウントを自動で有効にする設定を使う"
+   }
+  ],
+  "correct_answers": [
+   "D"
+  ],
+  "explanation": "複数アカウントの一括有効化は、Organizations 連携＋委任管理者が定石です。条件の「新規アカウントも自動」「運用負荷最小」に合います。\n\n判断の条件: 40 アカウント、新規アカウントも自動で有効、運用負荷最小。",
+  "choice_explanations": {
+   "A": "GuardDuty は基本的にエージェント不要で、アカウント有効化の問題の解決にもなりません。",
+   "B": "Macie と GuardDuty は別サービスです。",
+   "C": "アカウントが増えるたびに手作業が発生し、集約も遅くなるため運用負荷が高いです。",
+   "D": "Organizations 連携の委任管理者を使うと、メンバーアカウントの有効化と結果の集約を一括管理できます。"
+  },
+  "key_conditions": [
+   "40 アカウント",
+   "新規アカウントも自動で有効",
+   "運用負荷最小"
+  ],
+  "related_lessons": [
+   "les-d1-threat-detection",
+   "les-d1-multi-account"
+  ],
+  "related_services": [
+   "svc-guardduty",
+   "svc-organizations"
+  ],
+  "related_terms": [],
+  "sources": [
+   {
+    "title": "Amazon GuardDuty ドキュメント",
+    "url": "https://docs.aws.amazon.com/guardduty/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-057",
+  "domain": 1,
+  "task": "1.2",
+  "category": "Inspector",
+  "difficulty": "intermediate",
+  "question_type": "multiple",
+  "question": "ECR にプッシュしたコンテナイメージに既知の脆弱性がないかをプッシュ時に自動で確認し、さらに本番で動く EC2 も継続的にスキャンしたい。次のうち正しい組み合わせを 2つ選択してください。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "EC2 は Inspector による継続的スキャンの対象にできる（SSM エージェントが必要な方式がある）"
+   },
+   {
+    "id": "B",
+    "text": "Macie を有効にしてコンテナイメージの脆弱性を検出する"
+   },
+   {
+    "id": "C",
+    "text": "GuardDuty を有効にすれば CVE 一覧が自動で作成される"
+   },
+   {
+    "id": "D",
+    "text": "AWS Artifact のレポートでイメージの脆弱性を確認する"
+   },
+   {
+    "id": "E",
+    "text": "Amazon Inspector を有効にし、ECR のイメージスキャンを使う"
+   }
+  ],
+  "correct_answers": [
+   "A",
+   "E"
+  ],
+  "explanation": "コンテナイメージと EC2 の脆弱性管理は Inspector です。脅威検出（GuardDuty）や機密データ検出（Macie）と混同しないことがポイントです。",
+  "choice_explanations": {
+   "A": "Inspector は EC2 を継続的にスキャンします。エージェントベースのスキャンでは SSM エージェントを使います。",
+   "B": "Macie は S3 の機密データ向けで、脆弱性スキャンは行いません。",
+   "C": "GuardDuty は脅威検出であり、CVE の網羅的な一覧作成が目的ではありません。",
+   "D": "Artifact は AWS のコンプライアンス文書の入手先です。",
+   "E": "Inspector は ECR のコンテナイメージの脆弱性をスキャンできます。"
+  },
+  "key_conditions": [
+   "2 つ選択",
+   "ECR と EC2 の脆弱性スキャン"
+  ],
+  "related_lessons": [
+   "les-d1-threat-detection"
+  ],
+  "related_services": [
+   "svc-inspector",
+   "svc-ecr"
+  ],
+  "related_terms": [],
+  "sources": [
+   {
+    "title": "Amazon Inspector ドキュメント",
+    "url": "https://docs.aws.amazon.com/inspector/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-058",
+  "domain": 1,
+  "task": "1.2",
+  "category": "GuardDuty",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "ある会社では、S3 バケットのデータが不審な IP からダウンロードされた疑いがあります。要件は、(1) 疑わしい活動をアカウント全体で自動検出する、(2) 検出をトリガーに自動で担当者へ通知する、(3) 既存のアプリや EC2 には変更を加えない、の 3 つです。最も適切な構成はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "全 EC2 にホスト型 IDS を手作業で導入し、ログを S3 に集める"
+   },
+   {
+    "id": "B",
+    "text": "GuardDuty を有効にし、検出結果を EventBridge ルール経由で SNS に通知する"
+   },
+   {
+    "id": "C",
+    "text": "Macie だけを有効にして通知を設定する"
+   },
+   {
+    "id": "D",
+    "text": "Inspector を有効にしてネットワーク到達性スキャンを毎日手動で実行する"
+   }
+  ],
+  "correct_answers": [
+   "B"
+  ],
+  "explanation": "条件は「自動検出」「自動通知」「既存変更なし」です。GuardDuty（検出）＋ EventBridge（イベント連携）＋ SNS（通知）が最もシンプルです。\n\n判断の条件: アカウント全体の自動検出、自動通知、既存リソースの変更なし。",
+  "choice_explanations": {
+   "A": "既存リソースに変更を加えるため (3) に反し、運用負荷も大きい構成です。",
+   "B": "GuardDuty の検出結果は EventBridge に送られるため、SNS 通知などの自動化ができます。既存リソースの変更も不要です。",
+   "C": "Macie は機密データの検出が中心で、不審な IP からのアクセス検出（脅威検出）が主目的ではありません。",
+   "D": "脆弱性管理が目的で、不審なダウンロードを自動検出する要件には合いません。"
+  },
+  "key_conditions": [
+   "アカウント全体の自動検出",
+   "自動通知",
+   "既存リソースの変更なし"
+  ],
+  "related_lessons": [
+   "les-d1-threat-detection"
+  ],
+  "related_services": [
+   "svc-guardduty",
+   "svc-s3"
+  ],
+  "related_terms": [],
+  "sources": [
+   {
+    "title": "Amazon GuardDuty ドキュメント",
+    "url": "https://docs.aws.amazon.com/guardduty/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "Amazon S3 ドキュメント",
+    "url": "https://docs.aws.amazon.com/s3/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-059",
+  "domain": 1,
+  "task": "1.2",
+  "category": "Macie",
+  "difficulty": "advanced",
+  "question_type": "multiple",
+  "question": "S3 に数百のバケットがある会社で、「個人情報が暗号化されず公開状態で置かれていないか」を継続的に確認したい。検出結果は Security Hub に集約し、本番アカウントのデータは変更しない。次のうち適切なものを 2つ選択してください。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "全オブジェクトを手作業でダウンロードして目視で確認する"
+   },
+   {
+    "id": "B",
+    "text": "Macie を有効にして S3 の機密データ検出ジョブ（自動検出）を使う"
+   },
+   {
+    "id": "C",
+    "text": "Inspector で S3 バケットの機密データをスキャンする"
+   },
+   {
+    "id": "D",
+    "text": "GuardDuty のみで S3 のファイル内容を解析して個人情報を探す"
+   },
+   {
+    "id": "E",
+    "text": "Macie の検出結果を Security Hub に連携して集約する"
+   }
+  ],
+  "correct_answers": [
+   "B",
+   "E"
+  ],
+  "explanation": "S3 の機密データ検出は Macie、結果の集約は Security Hub です。サービスの役割を分けて選びます。\n\n判断の条件: 2 つ選択、S3 の個人情報検出、Security Hub に集約。",
+  "choice_explanations": {
+   "A": "大規模環境では非現実的で、継続的な確認にもなりません。",
+   "B": "Macie が S3 の機密データを検出し、バケットのセキュリティ状況も評価します。",
+   "C": "Inspector は脆弱性スキャン用で、S3 の機密データ検出は Macie の役割です。",
+   "D": "GuardDuty はファイルの中身の分類を行いません。",
+   "E": "Macie の Findings は Security Hub に送って他の結果と一緒に管理できます。"
+  },
+  "key_conditions": [
+   "2 つ選択",
+   "S3 の個人情報検出",
+   "Security Hub に集約"
+  ],
+  "related_lessons": [
+   "les-d1-threat-detection"
+  ],
+  "related_services": [
+   "svc-macie",
+   "svc-security-hub",
+   "svc-s3"
+  ],
+  "related_terms": [
+   "trm-data-classification"
+  ],
+  "sources": [
+   {
+    "title": "Amazon Macie ドキュメント",
+    "url": "https://docs.aws.amazon.com/macie/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "AWS Security Hub ドキュメント",
+    "url": "https://docs.aws.amazon.com/securityhub/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "Amazon S3 ドキュメント",
+    "url": "https://docs.aws.amazon.com/s3/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-060",
+  "domain": 1,
+  "task": "1.2",
+  "category": "Security Hub",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "経営層に「AWS 上の設定がセキュリティ基準にどれだけ合っているか」を継続的に示したい。条件は、(1) 全アカウント・全リージョンの状況を 1 画面で見る、(2) 検出された問題を重大度で並べる、(3) 独自の収集スクリプトは作らない、です。最も適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "CloudTrail のログを Athena で毎日集計するスクリプトを作る"
+   },
+   {
+    "id": "B",
+    "text": "Detective を有効にして全アカウントのグラフを見る"
+   },
+   {
+    "id": "C",
+    "text": "Security Hub を有効にして Organizations と連携し、集約リージョンを設定する"
+   },
+   {
+    "id": "D",
+    "text": "各アカウントで AWS Config の画面を個別に確認する"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "「複数アカウント・複数リージョンの集約」「基準チェック」「スクリプトなし」から Security Hub が最適です。\n\n判断の条件: 全アカウント・全リージョン、重大度で整理、独自スクリプトなし。",
+  "choice_explanations": {
+   "A": "独自の収集・集計が必要になり (3) に反します。",
+   "B": "Detective は調査用で、基準に対する準拠状況の可視化が主目的ではありません。",
+   "C": "基準チェックの結果を組織全体で集約でき、重大度付きで確認できます。スクリプトも不要です。",
+   "D": "アカウントが多いと 1 画面での確認ができず、重大度での集約もありません。"
+  },
+  "key_conditions": [
+   "全アカウント・全リージョン",
+   "重大度で整理",
+   "独自スクリプトなし"
+  ],
+  "related_lessons": [
+   "les-d1-threat-detection",
+   "les-d1-multi-account"
+  ],
+  "related_services": [
+   "svc-security-hub",
+   "svc-organizations"
+  ],
+  "related_terms": [
+   "trm-compliance"
+  ],
+  "sources": [
+   {
+    "title": "AWS Security Hub ドキュメント",
+    "url": "https://docs.aws.amazon.com/securityhub/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ }
+]

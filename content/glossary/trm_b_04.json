@@ -1,0 +1,577 @@
+[
+  {
+    "id": "trm-streaming",
+    "term": "Streaming",
+    "reading": "ストリーミング",
+    "translation": "ストリーミング（連続的なデータの流れ）",
+    "simple_explanation": "データを、ためずに川のように次々と流して扱うことです。",
+    "detailed_explanation": "ストリーミングは、データが生成されるそばから連続的に送受信・処理する方式です。ログ、センサー、クリックの履歴などをリアルタイムに近い遅延で扱えます。AWS では Kinesis Data Streams、Amazon Data Firehose、Amazon MSK（Kafka）が代表的です。Data Streams はシャード単位で容量を管理し、複数のコンシューマーが読めます。Firehose は S3 や Redshift などへ配信する管理型のサービスです。動画のストリーミング配信とは別の意味で使われる点に注意します。",
+    "examples": [
+      "Web サイトのクリックを Kinesis に流して集計する",
+      "Firehose でログを S3 へ継続的に保存する"
+    ],
+    "related_services": [
+      "svc-kinesis",
+      "svc-msk",
+      "svc-lambda"
+    ],
+    "related_terms": [
+      "trm-stream-processing",
+      "trm-shard",
+      "trm-batch-processing",
+      "trm-event-driven-architecture"
+    ],
+    "sources": [
+      {
+        "title": "Amazon Kinesis Data Streams 開発者ガイド",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+        "type": "docs",
+        "note": "Data Streams 概要"
+      },
+      {
+        "title": "Amazon Data Firehose 開発者ガイド",
+        "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
+        "type": "docs",
+        "note": "Firehose 概要"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-batch-processing",
+    "term": "Batch Processing",
+    "reading": "バッチ プロセッシング",
+    "translation": "バッチ処理",
+    "simple_explanation": "データをある程度ためておいて、まとめて一気に処理する方法です。",
+    "detailed_explanation": "バッチ処理は、データを一定量または一定時間分まとめて、定期的または必要なときに処理する方式です。即時性は求められませんが、大量データを効率よく処理できます。AWS では AWS Batch、EMR、Glue ジョブ、EventBridge スケジュール+Lambda などが使われます。スポットインスタンスと相性が良く、コストを抑えられます。即時の結果が必要な場合はストリーミング処理を選びます。",
+    "examples": [
+      "毎晩、1 日分の売上データを集計する",
+      "AWS Batch をスポットで動かして動画を一括変換する"
+    ],
+    "related_services": [
+      "svc-batch",
+      "svc-emr",
+      "svc-glue"
+    ],
+    "related_terms": [
+      "trm-streaming",
+      "trm-stream-processing",
+      "trm-spot-instance",
+      "trm-etl"
+    ],
+    "sources": [
+      {
+        "title": "AWS Batch ドキュメント",
+        "url": "https://docs.aws.amazon.com/batch/",
+        "type": "docs",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-shard",
+    "term": "Shard",
+    "reading": "シャード",
+    "translation": "シャード（データの分割単位）",
+    "simple_explanation": "大きなデータの流れや置き場を分けた、1 つ 1 つの区画です。",
+    "detailed_explanation": "シャードは、データを分割して並列に処理するための単位です。Kinesis Data Streams では、ストリームがシャードで構成され、1 つのシャードが処理できる読み書き量には上限があります。したがってシャードを増やすとスループットが上がります。データはパーティションキーのハッシュでシャードに振り分けられ、キーが偏ると特定のシャードに集中（ホットシャード）します。オンデマンドモードでは容量が自動で管理されます。上限値は最新の公式ドキュメントで確認します。",
+    "examples": [
+      "Kinesis のシャード数を増やして書き込み量に対応する",
+      "OpenSearch のインデックスをシャードに分割する"
+    ],
+    "related_services": [
+      "svc-kinesis",
+      "svc-opensearch",
+      "svc-dynamodb"
+    ],
+    "related_terms": [
+      "trm-sharding",
+      "trm-partition-key",
+      "trm-streaming",
+      "trm-horizontal-scaling"
+    ],
+    "sources": [
+      {
+        "title": "Amazon Kinesis Data Streams 開発者ガイド",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+        "type": "docs",
+        "note": "Data Streams 概要"
+      },
+      {
+        "title": "Amazon Data Firehose 開発者ガイド",
+        "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
+        "type": "docs",
+        "note": "Firehose 概要"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-cost-allocation-tag",
+    "term": "Cost Allocation Tag",
+    "reading": "コスト アロケーション タグ",
+    "translation": "コスト配分タグ",
+    "simple_explanation": "リソースに付ける名札で、どの部署やプロジェクトがいくら使ったかを分けて見られます。",
+    "detailed_explanation": "コスト配分タグは、リソースに付与したキーと値のタグを、請求データの集計軸として使う機能です。Billing and Cost Management で有効化すると、Cost Explorer や Cost and Usage Report でタグ別に費用を確認できます。有効化したときからのデータが対象になり、遡って適用されないことに注意します。AWS 生成のタグとユーザー定義のタグがあります。部署別、環境別の費用管理には、Organizations のタグポリシーで付与ルールを統一します。",
+    "examples": [
+      "Project=Alpha のタグでプロジェクトごとの費用を集計する",
+      "タグポリシーで Environment タグを必須にする"
+    ],
+    "related_services": [
+      "svc-cost-explorer",
+      "svc-cost-usage-report",
+      "svc-organizations",
+      "svc-budgets"
+    ],
+    "related_terms": [
+      "trm-consolidated-billing",
+      "trm-compliance"
+    ],
+    "sources": [
+      {
+        "title": "AWS Cost Management ユーザーガイド：Cost Explorer",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "type": "docs",
+        "note": "Cost Explorer 概要"
+      },
+      {
+        "title": "AWS Cost Explorer",
+        "url": "https://aws.amazon.com/aws-cost-management/aws-cost-explorer/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-consolidated-billing",
+    "term": "Consolidated Billing",
+    "reading": "コンソリデーテッド ビリング",
+    "translation": "一括請求（統合請求）",
+    "simple_explanation": "たくさんの AWS アカウントの請求を 1 つにまとめて支払う仕組みです。",
+    "detailed_explanation": "一括請求は、AWS Organizations で、複数のメンバーアカウントの利用料金を管理アカウントへまとめて請求する機能です。全アカウントの使用量が合算されるため、ボリュームディスカウントが適用されやすくなります。RI や Savings Plans の割引も、設定により組織内で共有できます。各アカウントの内訳も確認でき、Cost Explorer で分析できます。追加料金はかかりません。",
+    "examples": [
+      "部署ごとの AWS アカウントの費用を 1 つの請求にまとめる",
+      "組織全体で RI を共有して使い切る"
+    ],
+    "related_services": [
+      "svc-organizations",
+      "svc-cost-explorer",
+      "svc-savings-plans-ri"
+    ],
+    "related_terms": [
+      "trm-cost-allocation-tag",
+      "trm-reserved-instance",
+      "trm-scp"
+    ],
+    "sources": [
+      {
+        "title": "AWS Organizations とは",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "サービスコントロールポリシー (SCP)",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "type": "docs",
+        "note": "SCP の公式ガイド"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-compliance",
+    "term": "Compliance",
+    "reading": "コンプライアンス",
+    "translation": "コンプライアンス（法令・基準の順守）",
+    "simple_explanation": "法律や業界のルールを守っていることです。",
+    "detailed_explanation": "コンプライアンスは、法令、業界基準、社内規程などの要求事項を満たしている状態です。AWS は多くの認証や保証プログラム（SOC、ISO 27001、PCI DSS など）に対応しており、AWS Artifact でレポートを取得できます。ただし責任共有モデルにより、AWS が基盤部分を担う一方、利用者もアプリケーションやデータの設定について順守する責任があります。AWS Config のルールや Security Hub のチェックで継続的に確認できます。",
+    "examples": [
+      "Artifact で AWS の監査レポートを入手する",
+      "Config ルールで暗号化の設定漏れを検出する"
+    ],
+    "related_services": [
+      "svc-artifact-audit-manager",
+      "svc-config",
+      "svc-security-hub",
+      "svc-cloudtrail"
+    ],
+    "related_terms": [
+      "trm-shared-responsibility-term",
+      "trm-audit-log",
+      "trm-data-residency",
+      "trm-data-classification"
+    ],
+    "sources": [
+      {
+        "title": "AWS Artifact とは",
+        "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "AWS Audit Manager とは",
+        "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-data-classification",
+    "term": "Data Classification",
+    "reading": "データ クラシフィケーション",
+    "translation": "データ分類",
+    "simple_explanation": "データを大事さや機密度で分け、守り方を決めることです。",
+    "detailed_explanation": "データ分類は、データを機密性や重要度（公開、社内限定、機密など）で区分し、それぞれに適切な保護策を割り当てる取り組みです。AWS では、タグでデータの分類を表し、IAM や S3 バケットポリシーで制御し、KMS で暗号化の方針を分けます。Amazon Macie は S3 内の個人情報などの機密データを自動で検出・分類できます。分類が先にあって、暗号化、アクセス制御、保管期間を決めます。",
+    "examples": [
+      "Macie で S3 から個人情報を含むファイルを見つける",
+      "機密データだけ専用の KMS キーで暗号化する"
+    ],
+    "related_services": [
+      "svc-macie",
+      "svc-s3",
+      "svc-kms",
+      "svc-lake-formation"
+    ],
+    "related_terms": [
+      "trm-compliance",
+      "trm-encryption-at-rest",
+      "trm-principle-of-least-privilege"
+    ],
+    "sources": [
+      {
+        "title": "Amazon Macie とは",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "Amazon Macie",
+        "url": "https://aws.amazon.com/macie/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-audit-log",
+    "term": "Audit Log",
+    "reading": "オーディット ログ",
+    "translation": "監査ログ",
+    "simple_explanation": "「いつ、だれが、何をしたか」を残した記録です。",
+    "detailed_explanation": "監査ログは、操作やアクセスを後から追跡・検証するための改ざんされにくい記録です。AWS CloudTrail は、AWS API の呼び出しを記録し、S3 に保存できます。ファイル整合性検証で改ざんの有無も確認できます。S3 のアクセスログ、VPC フローログ、ELB のログなども併用します。ログは別アカウントの S3 へ集約し、Object Lock などで保護するのが推奨です。保管期間は要件に応じて決めます。",
+    "examples": [
+      "CloudTrail で誰が IAM ポリシーを変更したかを調べる",
+      "全アカウントのログを 1 つのログ保管アカウントへ集める"
+    ],
+    "related_services": [
+      "svc-cloudtrail",
+      "svc-config",
+      "svc-s3",
+      "svc-cloudwatch"
+    ],
+    "related_terms": [
+      "trm-compliance",
+      "trm-iam-policy",
+      "trm-authentication"
+    ],
+    "sources": [
+      {
+        "title": "AWS CloudTrail ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "type": "docs",
+        "note": "サービス概要"
+      },
+      {
+        "title": "AWS CloudTrail",
+        "url": "https://aws.amazon.com/cloudtrail/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-hybrid-cloud",
+    "term": "Hybrid Cloud",
+    "reading": "ハイブリッド クラウド",
+    "translation": "ハイブリッドクラウド",
+    "simple_explanation": "自社の設備（オンプレミス）とクラウドを、つなげて一緒に使うことです。",
+    "detailed_explanation": "ハイブリッドクラウドは、オンプレミスとクラウドを連携させて 1 つのシステムとして運用する形態です。遅延の制約、法規制、既存資産、段階的な移行などの理由で採用されます。AWS では、Direct Connect や Site-to-Site VPN による接続、Storage Gateway によるオンプレミスからの S3 利用、Outposts による AWS インフラのオンプレミス設置、Systems Manager による一元管理などがあります。",
+    "examples": [
+      "Storage Gateway でオンプレミスのバックアップを S3 に保存する",
+      "Outposts で工場内に AWS のサービスを設置する"
+    ],
+    "related_services": [
+      "svc-outposts",
+      "svc-storage-gateway",
+      "svc-direct-connect",
+      "svc-site-to-site-vpn"
+    ],
+    "related_terms": [
+      "trm-vpn",
+      "trm-direct-connect-term",
+      "trm-data-residency"
+    ],
+    "sources": [
+      {
+        "title": "AWS Outposts ドキュメント",
+        "url": "https://docs.aws.amazon.com/outposts/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "AWS Outposts サービスページ",
+        "url": "https://aws.amazon.com/outposts/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-service-quota",
+    "term": "Service Quota",
+    "reading": "サービス クォータ",
+    "translation": "サービスクォータ（利用上限）",
+    "simple_explanation": "サービスごとに決められている、使える量の上限です。",
+    "detailed_explanation": "サービスクォータ（旧称サービス制限）は、アカウントやリージョンごとに設定されているリソース数や API 率の上限です。誤った大量作成や課金の暴走を防ぐ目的もあります。多くは Service Quotas コンソールや申請で引き上げられますが、引き上げできない固定の上限もあります。設計時に、必要な数が上限内かを確認し、CloudWatch で使用状況を監視します。具体的な値はサービスごとに変わるため、最新の公式ドキュメントで確認します。",
+    "examples": [
+      "EC2 の vCPU の上限を引き上げ申請する",
+      "DR リージョンでも同じクォータを事前に確保する"
+    ],
+    "related_services": [
+      "svc-trusted-advisor",
+      "svc-cloudwatch",
+      "svc-ec2"
+    ],
+    "related_terms": [
+      "trm-throttling",
+      "trm-disaster-recovery",
+      "trm-scalability"
+    ],
+    "sources": [
+      {
+        "title": "AWS Trusted Advisor ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "type": "docs",
+        "note": "Trusted Advisor 概要"
+      },
+      {
+        "title": "AWS Compute Optimizer",
+        "url": "https://aws.amazon.com/compute-optimizer/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-throttling",
+    "term": "Throttling",
+    "reading": "スロットリング",
+    "translation": "スロットリング（流量制限）",
+    "simple_explanation": "一度にたくさん来すぎたとき、受け付ける量を制限して守る仕組みです。",
+    "detailed_explanation": "スロットリングは、一定時間内のリクエスト数が上限を超えたときに、超過分を拒否または遅らせる制御です。サービスを過負荷から守ります。AWS の API には呼び出し率の制限があり、超えると throttling エラー（HTTP 429 など）が返ります。API Gateway では、使用量プランでクライアントごとに制限できます。クライアント側では、指数バックオフ付きの再試行で対処します。DynamoDB でも容量超過時に発生します。",
+    "examples": [
+      "API Gateway で 1 秒あたりのリクエスト数を制限する",
+      "スロットリングされた API 呼び出しをバックオフで再試行する"
+    ],
+    "related_services": [
+      "svc-api-gateway",
+      "svc-dynamodb",
+      "svc-lambda"
+    ],
+    "related_terms": [
+      "trm-exponential-backoff",
+      "trm-service-quota",
+      "trm-burst",
+      "trm-api"
+    ],
+    "sources": [
+      {
+        "title": "Amazon API Gateway とは",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon API Gateway",
+        "url": "https://aws.amazon.com/api-gateway/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-exponential-backoff",
+    "term": "Exponential Backoff",
+    "reading": "エクスポネンシャル バックオフ",
+    "translation": "指数バックオフ",
+    "simple_explanation": "失敗したとき、待ち時間を 1 秒、2 秒、4 秒…と倍々に伸ばしてやり直す方法です。",
+    "detailed_explanation": "指数バックオフは、再試行の待ち時間を回数ごとに指数的に伸ばす手法です。サーバーが混雑しているときに、全員が同時に再試行して混雑が悪化するのを防ぎます。ランダムな揺らぎ（ジッター）を加えるとさらに効果的です。AWS SDK は標準で再試行と指数バックオフを実装しています。スロットリングや一時的なエラーが対象で、永続的なエラー（権限不足など）には再試行しても意味がありません。べき等でない操作の再試行には注意します。",
+    "examples": [
+      "SDK が throttling エラー時に待ち時間を伸ばして再送する",
+      "SQS のメッセージ処理失敗時に待ち時間を伸ばす"
+    ],
+    "related_services": [
+      "svc-sqs",
+      "svc-dynamodb",
+      "svc-api-gateway"
+    ],
+    "related_terms": [
+      "trm-throttling",
+      "trm-idempotency",
+      "trm-dead-letter-queue"
+    ],
+    "sources": [
+      {
+        "title": "Amazon SQS 開発者ガイド",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+        "type": "docs",
+        "note": "サービス概要"
+      },
+      {
+        "title": "Amazon SQS",
+        "url": "https://aws.amazon.com/sqs/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-single-point-of-failure",
+    "term": "Single Point of Failure (SPOF)",
+    "reading": "シングル ポイント オブ フェイリア",
+    "translation": "単一障害点",
+    "simple_explanation": "そこが壊れると全体が止まってしまう、たった 1 つの弱点です。",
+    "detailed_explanation": "単一障害点は、それが故障すると、システム全体が停止してしまう構成要素です。1 台のサーバー、1 つの AZ、1 つのデータベースなどが該当します。回避するには冗長化します。AWS では、複数 AZ への配置、ELB と Auto Scaling による複数台構成、RDS の Multi-AZ、冗長な VPN や Direct Connect 接続などが使えます。試験では、可用性要件に対し SPOF がどこにあるかを見つける問題がよく出ます。",
+    "examples": [
+      "EC2 を 1 台だけで運用している構成を、複数 AZ の Auto Scaling にする",
+      "VPN 接続を 2 本にして冗長化する"
+    ],
+    "related_services": [
+      "svc-elb",
+      "svc-ec2-auto-scaling",
+      "svc-rds"
+    ],
+    "related_terms": [
+      "trm-high-availability",
+      "trm-multi-az",
+      "trm-fault-tolerance",
+      "trm-blast-radius"
+    ],
+    "sources": [
+      {
+        "title": "Elastic Load Balancing ドキュメント",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Elastic Load Balancing サービスページ",
+        "url": "https://aws.amazon.com/elasticloadbalancing/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-blast-radius",
+    "term": "Blast Radius",
+    "reading": "ブラスト ラディウス",
+    "translation": "影響範囲",
+    "simple_explanation": "何か問題が起きたとき、被害がどこまで広がるかの範囲です。",
+    "detailed_explanation": "ブラストラディウスは、障害や設定ミス、侵害が起きたときに影響が及ぶ範囲です。これを小さくする設計が望ましいとされます。AWS では、アカウントを分ける（Organizations）、VPC やサブネットで分割する、IAM の権限を最小化する、複数 AZ やリージョンに分散する、セルベースのアーキテクチャにするなどの方法があります。SCP でも組織全体の上限を決められます。",
+    "examples": [
+      "本番と開発の AWS アカウントを分けて、誤操作の影響を限定する",
+      "ユーザーをグループ分けし、一部だけに新機能を展開する"
+    ],
+    "related_services": [
+      "svc-organizations",
+      "svc-iam",
+      "svc-vpc"
+    ],
+    "related_terms": [
+      "trm-single-point-of-failure",
+      "trm-principle-of-least-privilege",
+      "trm-scp",
+      "trm-multi-az"
+    ],
+    "sources": [
+      {
+        "title": "AWS Organizations とは",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "サービスコントロールポリシー (SCP)",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "type": "docs",
+        "note": "SCP の公式ガイド"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-well-architected-pillar",
+    "term": "Well-Architected Pillar",
+    "reading": "ウェル アーキテクテッド ピラー",
+    "translation": "Well-Architected の柱",
+    "simple_explanation": "良い設計のために見る、6 つの観点（柱）のことです。",
+    "detailed_explanation": "AWS Well-Architected フレームワークは、設計を評価するための 6 つの柱を定めています。運用上の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性です。試験の選択肢は「運用負荷最小」「最も安全」「最もコスト効率が高い」など、柱に対応した条件で判断することが多いです。柱同士にはトレードオフがあるため、問題文の優先条件を確認します。AWS Well-Architected Tool で設計をレビューできます。",
+    "examples": [
+      "「コスト最適化」の観点でリザーブドや Savings Plans を検討する",
+      "「信頼性」の観点で Multi-AZ を選ぶ"
+    ],
+    "related_services": [
+      "svc-trusted-advisor",
+      "svc-cloudwatch",
+      "svc-config"
+    ],
+    "related_terms": [
+      "trm-high-availability",
+      "trm-shared-responsibility-term",
+      "trm-compliance"
+    ],
+    "sources": [
+      {
+        "title": "AWS Trusted Advisor ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "type": "docs",
+        "note": "Trusted Advisor 概要"
+      },
+      {
+        "title": "AWS Compute Optimizer",
+        "url": "https://aws.amazon.com/compute-optimizer/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  }
+]

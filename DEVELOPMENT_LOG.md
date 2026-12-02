@@ -7,4 +7,23 @@
 - ディレクトリ構成作成
 - docs/DETAILED_DESIGN.md 保存
 - AGENTS.md, README.md, PROJECT_STATUS.md, TODO.md, HANDOVER.md, DECISIONS.md, .gitignore 作成
-- Phase 1: GitHubリポジトリ作成・初回push 予定
+- GitHub private リポジトリ作成・初回 push
+
+## 2026-12-02
+- 既存の近完成実装（AwsSaaStudySystem）から app/content/launcher/scripts/tests/docs を移設
+- 不足サービス 8 件を追加（ElastiCache, Redshift, DocumentDB, Neptune, Keyspaces, QLDB, RDS Proxy, Timestream）
+- 用語 85 件の出典を補完、問題 1 件の出典欠落を修正
+- 公式 in-scope サービスとの突合で不足 10 件を追加（SAR, ECS/EKS Anywhere, EKS Distro, Device Farm, Managed Grafana, Managed Prometheus, Console, Elastic Transcoder, Kinesis Video Streams）
+- 出典 URL の到達性を全件チェック（415 URL / 全件 200）。404 だった 13 URL を公式の正しい URL に修正
+- 公式情報との突合で QLDB（2025-07-31 終了）、Elastic Transcoder（2025-11-13 終了、後継 MediaConvert）、EKS Distro を確認し `researched` に更新（`docs/CONTENT_REVIEW.md`）
+- ランダム 4 問の正解・解説の整合を目視確認
+- 教材を開いたときだけ閲覧回数が増えるよう修正（ブックマーク再描画で増えない）
+- サーバー停止時の SIGTERM デッドロックを修正（shutdown を別スレッドで実行）
+- JSON インポート時の回答履歴の重複を防止
+- デスクトップアイコンをモノクロ（symbolic）に変更
+- `scripts/build_report.py` で網羅レポート・試験範囲対応表を生成
+- `scripts/check_sources.py` を追加（出典 URL 到達性チェック）
+- `python3 scripts/validate_content.py`: エラー 0 / 警告 0
+- `python3 -m unittest discover tests`: 11 tests OK
+- ブラウザで全主要画面・演習・模擬試験・エクスポート/インポート・起動停止を確認
+- VERSION 1.0.0

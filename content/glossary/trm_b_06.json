@@ -1,0 +1,387 @@
+[
+  {
+    "id": "trm-ephemeral-storage",
+    "term": "Ephemeral Storage",
+    "reading": "エフェメラル ストレージ",
+    "translation": "一時的なストレージ",
+    "simple_explanation": "サーバーが止まると消えてしまう、一時的な保存場所です。",
+    "detailed_explanation": "エフェメラルストレージは、インスタンスの寿命に結びついた一時的なストレージです。EC2 のインスタンスストアは、物理サーバーに直結した高速なディスクで、停止・終了・ハードウェア障害でデータが失われます。キャッシュ、バッファ、一時ファイルなど、失ってもよいデータに使います。永続化が必要なデータは EBS、EFS、S3 に置きます。Lambda の /tmp や Fargate の一時ストレージも同様に実行環境と運命を共にします。",
+    "examples": [
+      "一時的な処理結果をインスタンスストアに置く",
+      "大切なデータは EBS に保存する"
+    ],
+    "related_services": [
+      "svc-ec2",
+      "svc-ebs",
+      "svc-lambda",
+      "svc-fargate"
+    ],
+    "related_terms": [
+      "trm-block-storage",
+      "trm-stateless",
+      "trm-hibernation",
+      "trm-iops"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 ドキュメント",
+        "url": "https://docs.aws.amazon.com/ec2/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon EC2 サービスページ",
+        "url": "https://aws.amazon.com/ec2/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-data-residency",
+    "term": "Data Residency",
+    "reading": "データ レジデンシー",
+    "translation": "データの所在地（保管場所の要件）",
+    "simple_explanation": "データをどの国や地域に置くかを決めたルールです。",
+    "detailed_explanation": "データレジデンシーは、法律や規則、契約によって、データを保存・処理できる地理的な場所が限定されることです。AWS はリージョンを選び、データはその利用者が明示的に移さない限りリージョン内に留まります。Organizations の SCP でリージョンの使用を制限したり、クロスリージョンレプリケーションを避けたりして順守します。リージョン外に出さない必要がある場合や、さらに近くに置く必要がある場合は Outposts や Local Zones も検討します。",
+    "examples": [
+      "個人データを国内（東京・大阪）リージョンのみに保存する",
+      "SCP で他リージョンの利用を禁止する"
+    ],
+    "related_services": [
+      "svc-organizations",
+      "svc-s3",
+      "svc-outposts"
+    ],
+    "related_terms": [
+      "trm-region",
+      "trm-compliance",
+      "trm-scp",
+      "trm-geolocation-routing"
+    ],
+    "sources": [
+      {
+        "title": "AWS Organizations とは",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "サービスコントロールポリシー (SCP)",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "type": "docs",
+        "note": "SCP の公式ガイド"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-cross-account-access",
+    "term": "Cross-Account Access",
+    "reading": "クロス アカウント アクセス",
+    "translation": "クロスアカウントアクセス",
+    "simple_explanation": "別の AWS アカウントの人やサービスに、安全に使わせてあげる仕組みです。",
+    "detailed_explanation": "クロスアカウントアクセスは、ある AWS アカウントのリソースへ、別アカウントのプリンシパルがアクセスする構成です。一般的な方法は、IAM ロールを作成して信頼ポリシーで相手アカウントを許可し、相手が AssumeRole で一時的な認証情報を取得する方法です。S3 バケットポリシーなどのリソースベースポリシーで直接許可する方法もあります。長期のアクセスキーを共有するのは避けます。複数アカウント環境では、ログ集約や共有サービスに多用されます。",
+    "examples": [
+      "本番アカウントのロールを、運用アカウントの管理者が引き受ける",
+      "別アカウントの S3 バケットへ書き込みを許可する"
+    ],
+    "related_services": [
+      "svc-iam",
+      "svc-organizations",
+      "svc-ram"
+    ],
+    "related_terms": [
+      "trm-iam-role",
+      "trm-sts",
+      "trm-resource-policy",
+      "trm-permission-boundary"
+    ],
+    "sources": [
+      {
+        "title": "AWS IAM とは",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "IAM のセキュリティのベストプラクティス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "type": "docs",
+        "note": "ベストプラクティス"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-permission-boundary",
+    "term": "Permissions Boundary",
+    "reading": "パーミッション バウンダリー",
+    "translation": "アクセス許可の境界",
+    "simple_explanation": "ユーザーやロールに「ここまでしか与えられない」という上限の枠を決める機能です。",
+    "detailed_explanation": "アクセス許可の境界は、IAM のユーザーやロールに対して、付与できる最大の権限を定める高度な機能です。境界のポリシーとアイデンティティベースのポリシーの両方が許可した操作だけ実行できます。境界自体は権限を付与しません。開発者に IAM ロールの作成を任せつつ、権限が上限を超えないよう制限する権限委譲に使います。Organizations の SCP はアカウント全体への上限で、対象と範囲が異なります。",
+    "examples": [
+      "開発者が作るロールの権限を、境界で S3 と DynamoDB のみに制限する",
+      "SCP は組織全体、境界は個別のロール"
+    ],
+    "related_services": [
+      "svc-iam",
+      "svc-organizations"
+    ],
+    "related_terms": [
+      "trm-scp",
+      "trm-iam-policy",
+      "trm-principle-of-least-privilege",
+      "trm-iam-role"
+    ],
+    "sources": [
+      {
+        "title": "AWS IAM とは",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "IAM のセキュリティのベストプラクティス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "type": "docs",
+        "note": "ベストプラクティス"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-ssl-termination",
+    "term": "SSL/TLS Termination",
+    "reading": "エスエスエル ターミネーション",
+    "translation": "SSL/TLS 終端",
+    "simple_explanation": "暗号化された通信の鍵を、入口の装置で開けて中身を取り出すことです。",
+    "detailed_explanation": "SSL/TLS 終端は、ロードバランサーなどで暗号化された通信を復号し、その後ろへは平文または再暗号化して転送する構成です。ALB や NLB のリスナーに ACM の証明書を設定すれば、サーバーでの暗号処理の負荷を減らし、証明書を一元管理できます。ただしバックエンドまで暗号化したい要件（コンプライアンス）がある場合は、ALB から再暗号化するか、NLB の TLS パススルーでサーバーまで暗号のまま届けます。",
+    "examples": [
+      "ALB で HTTPS を終端し、証明書を ACM で管理する",
+      "ALB からバックエンドも HTTPS にする"
+    ],
+    "related_services": [
+      "svc-elb",
+      "svc-acm",
+      "svc-cloudfront"
+    ],
+    "related_terms": [
+      "trm-tls",
+      "trm-certificate",
+      "trm-encryption-in-transit",
+      "trm-load-balancing"
+    ],
+    "sources": [
+      {
+        "title": "Elastic Load Balancing ドキュメント",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Elastic Load Balancing サービスページ",
+        "url": "https://aws.amazon.com/elasticloadbalancing/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-wildcard-certificate",
+    "term": "Wildcard Certificate",
+    "reading": "ワイルドカード サーティフィケート",
+    "translation": "ワイルドカード証明書",
+    "simple_explanation": "「*.example.com」のように、1 枚でたくさんのサブドメインに使える証明書です。",
+    "detailed_explanation": "ワイルドカード証明書は、*.example.com のようにワイルドカードを使い、1 階層下のすべてのサブドメイン（www.example.com、api.example.com など）をカバーする TLS 証明書です。サブドメインが増えても証明書を追加せずに済みます。AWS Certificate Manager（ACM）はワイルドカード証明書を発行でき、ALB や CloudFront で使えます。*.example.com は example.com 自体や 2 階層下（a.b.example.com）をカバーしません。必要なら別の名前を追加します。",
+    "examples": [
+      "*.example.com の証明書を ALB に設定する",
+      "ACM でドメイン本体とワイルドカードを両方含めて発行する"
+    ],
+    "related_services": [
+      "svc-acm",
+      "svc-elb",
+      "svc-cloudfront"
+    ],
+    "related_terms": [
+      "trm-certificate",
+      "trm-tls",
+      "trm-ssl-termination",
+      "trm-dns"
+    ],
+    "sources": [
+      {
+        "title": "AWS Certificate Manager とは",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-key-rotation",
+    "term": "Key Rotation",
+    "reading": "キー ローテーション",
+    "translation": "キーのローテーション（定期的な鍵の更新）",
+    "simple_explanation": "使っている鍵を、定期的に新しいものに取り替えることです。",
+    "detailed_explanation": "キーローテーションは、暗号鍵や認証情報を定期的に新しくし、漏えい時の被害を限定する運用です。AWS KMS のカスタマー管理キーでは、自動ローテーションを有効にでき、鍵素材が更新されても過去の暗号文は復号できます。AWS 管理キーは自動でローテーションされます。Secrets Manager はシークレット（DB のパスワードなど）を Lambda で自動ローテーションできます。ローテーションの間隔や仕様は、最新の公式ドキュメントで確認します。",
+    "examples": [
+      "KMS キーの自動ローテーションを有効にする",
+      "Secrets Manager で RDS のパスワードを自動更新する"
+    ],
+    "related_services": [
+      "svc-kms",
+      "svc-secrets-manager",
+      "svc-iam"
+    ],
+    "related_terms": [
+      "trm-key-management",
+      "trm-cmk",
+      "trm-envelope-encryption",
+      "trm-encryption-at-rest"
+    ],
+    "sources": [
+      {
+        "title": "AWS Key Management Service とは",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "AWS CloudHSM とは",
+        "url": "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-csv",
+    "term": "CSV (Comma-Separated Values)",
+    "reading": "シーエスブイ",
+    "translation": "カンマ区切り形式",
+    "simple_explanation": "表のデータを、カンマで区切った文字で書いた簡単なファイルです。",
+    "detailed_explanation": "CSV は、1 行を 1 レコード、項目をカンマで区切ったテキスト形式です。人が読みやすく、多くのツールが扱えます。型情報やスキーマを持たず、列単位の高速な読み取りができないため、大量データの分析ではスキャン量が多くなります。AWS では S3 に置いた CSV を Athena で直接クエリできますが、分析の効率とコストの面では Parquet などの列指向形式への変換が推奨されます。S3 Select なども CSV に対応しています。",
+    "examples": [
+      "S3 の CSV を Athena でクエリする",
+      "Glue で CSV を Parquet に変換する"
+    ],
+    "related_services": [
+      "svc-s3",
+      "svc-athena",
+      "svc-glue"
+    ],
+    "related_terms": [
+      "trm-json",
+      "trm-parquet",
+      "trm-etl"
+    ],
+    "sources": [
+      {
+        "title": "Amazon S3 ドキュメント",
+        "url": "https://docs.aws.amazon.com/s3/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon S3 サービスページ",
+        "url": "https://aws.amazon.com/s3/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-json",
+    "term": "JSON (JavaScript Object Notation)",
+    "reading": "ジェイソン",
+    "translation": "JSON（データ交換用の形式）",
+    "simple_explanation": "名前と値の組み合わせで、データを分かりやすく書く形式です。",
+    "detailed_explanation": "JSON は、キーと値のペアや配列でデータを表す軽量なテキスト形式です。API の入出力や設定ファイルで広く使われます。AWS では、IAM ポリシー、CloudFormation テンプレート、EventBridge のイベント、DynamoDB のドキュメント、API Gateway の応答などで使われます。構造が入れ子になるため、分析では Athena や Glue で展開するか、Parquet に変換します。DocumentDB や DynamoDB はドキュメント型のデータの保存に向きます。",
+    "examples": [
+      "IAM ポリシーを JSON で記述する",
+      "API が JSON でデータを返す"
+    ],
+    "related_services": [
+      "svc-iam",
+      "svc-cloudformation",
+      "svc-dynamodb",
+      "svc-documentdb"
+    ],
+    "related_terms": [
+      "trm-csv",
+      "trm-rest-api",
+      "trm-iam-policy",
+      "trm-nosql"
+    ],
+    "sources": [
+      {
+        "title": "AWS IAM とは",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "IAM のセキュリティのベストプラクティス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "type": "docs",
+        "note": "ベストプラクティス"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-stream-processing",
+    "term": "Stream Processing",
+    "reading": "ストリーム プロセッシング",
+    "translation": "ストリーム処理",
+    "simple_explanation": "流れてくるデータを、ためずにその場で次々と処理することです。",
+    "detailed_explanation": "ストリーム処理は、連続して届くデータを、到着するそばから低遅延で処理（集計、フィルター、検知）する方式です。AWS では、Kinesis Data Streams にデータを流し、Lambda や Managed Service for Apache Flink で処理する構成が代表的です。不正検知、リアルタイムの指標表示、ログの変換配信などに向きます。結果は DynamoDB、S3、OpenSearch などへ出力します。まとめて処理してよいなら、バッチ処理のほうが簡単で安価な場合があります。",
+    "examples": [
+      "決済データを Kinesis と Lambda でリアルタイムに不正検知する",
+      "Flink でアクセスログを 1 分ごとに集計する"
+    ],
+    "related_services": [
+      "svc-kinesis",
+      "svc-lambda",
+      "svc-msk",
+      "svc-opensearch"
+    ],
+    "related_terms": [
+      "trm-streaming",
+      "trm-batch-processing",
+      "trm-shard",
+      "trm-event-driven-architecture"
+    ],
+    "sources": [
+      {
+        "title": "Amazon Kinesis Data Streams 開発者ガイド",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+        "type": "docs",
+        "note": "Data Streams 概要"
+      },
+      {
+        "title": "Amazon Data Firehose 開発者ガイド",
+        "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
+        "type": "docs",
+        "note": "Firehose 概要"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  }
+]

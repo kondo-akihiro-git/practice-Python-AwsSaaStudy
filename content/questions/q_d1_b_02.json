@@ -1,0 +1,659 @@
+[
+ {
+  "id": "q-d1-061",
+  "domain": 1,
+  "task": "1.2",
+  "category": "VPN/Direct Connect",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "オンプレミスのデータセンターと VPC を、インターネット経由で、通信を暗号化して、すぐに（数日以内に専用線を引かずに）接続したい。最も適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "AWS Site-to-Site VPN"
+   },
+   {
+    "id": "B",
+    "text": "VPC ピアリング"
+   },
+   {
+    "id": "C",
+    "text": "インターネットゲートウェイにオンプレミスを直接接続する"
+   },
+   {
+    "id": "D",
+    "text": "AWS Direct Connect のみ（暗号化なし）"
+   }
+  ],
+  "correct_answers": [
+   "A"
+  ],
+  "explanation": "条件は「インターネット経由」「暗号化」「すぐ使える」です。Site-to-Site VPN が合います。\n\n判断の条件: インターネット経由、暗号化必須、短期間で開始。",
+  "choice_explanations": {
+   "A": "インターネット上に IPsec の暗号化トンネルを作ります。専用線工事が不要で、短期間で使い始められます。",
+   "B": "VPC 同士を接続するもので、オンプレミスとの接続には使いません。",
+   "C": "IGW は VPC とインターネットの出入口で、オンプレミスとの暗号化接続を作る仕組みではありません。",
+   "D": "専用線の準備に時間がかかり、Direct Connect 自体は既定では暗号化されません。"
+  },
+  "key_conditions": [
+   "インターネット経由",
+   "暗号化必須",
+   "短期間で開始"
+  ],
+  "related_lessons": [
+   "les-d1-secure-connections"
+  ],
+  "related_services": [
+   "svc-site-to-site-vpn"
+  ],
+  "related_terms": [
+   "trm-vpn"
+  ],
+  "sources": [
+   {
+    "title": "AWS Site-to-Site VPN ドキュメント",
+    "url": "https://docs.aws.amazon.com/vpn/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-062",
+  "domain": 1,
+  "task": "1.2",
+  "category": "VPN/Direct Connect",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "Direct Connect について正しい説明はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "すべての通信が既定で暗号化される"
+   },
+   {
+    "id": "B",
+    "text": "専用の物理回線で AWS と接続する。回線自体は既定では暗号化されない"
+   },
+   {
+    "id": "C",
+    "text": "インターネット上に自動で IPsec トンネルを作る"
+   },
+   {
+    "id": "D",
+    "text": "契約すれば即日で開通する"
+   }
+  ],
+  "correct_answers": [
+   "B"
+  ],
+  "explanation": "Direct Connect は「安定・広帯域・専用線」、VPN は「早い・暗号化・インターネット経由」と対比します。Direct Connect の暗号化は別途考えます。",
+  "choice_explanations": {
+   "A": "Direct Connect は既定では暗号化されません。",
+   "B": "安定した帯域が得られますが、暗号化が必要なら VPN を重ねるなどの対策が必要です。",
+   "C": "これは Site-to-Site VPN の説明です。",
+   "D": "物理回線の手配が必要で、開通まで時間がかかるのが一般的です。"
+  },
+  "key_conditions": [
+   "専用線",
+   "既定では非暗号化"
+  ],
+  "related_lessons": [
+   "les-d1-secure-connections"
+  ],
+  "related_services": [
+   "svc-direct-connect"
+  ],
+  "related_terms": [
+   "trm-direct-connect-term"
+  ],
+  "sources": [
+   {
+    "title": "AWS Direct Connect ドキュメント",
+    "url": "https://docs.aws.amazon.com/directconnect/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-063",
+  "domain": 1,
+  "task": "1.2",
+  "category": "VPN/Direct Connect",
+  "difficulty": "intermediate",
+  "question_type": "multiple",
+  "question": "オンプレミスと AWS を Direct Connect で接続している会社が、規制により「専用線上の通信も暗号化する」ことが求められました。次のうち適切な方法を 2つ選択してください。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "何もしない。Direct Connect は物理回線なので自動で暗号化される"
+   },
+   {
+    "id": "B",
+    "text": "VPC ピアリングを追加する"
+   },
+   {
+    "id": "C",
+    "text": "Direct Connect 上に Site-to-Site VPN（IPsec）を重ねる"
+   },
+   {
+    "id": "D",
+    "text": "セキュリティグループで暗号化を有効にする"
+   },
+   {
+    "id": "E",
+    "text": "対応する専用接続で MACsec による暗号化を使う（提供条件は最新の公式ドキュメントで確認）"
+   }
+  ],
+  "correct_answers": [
+   "C",
+   "E"
+  ],
+  "explanation": "Direct Connect の暗号化は、VPN を重ねる方法や MACsec が代表例です。ただし MACsec の適用条件は変わり得るため公式情報で確認します。",
+  "choice_explanations": {
+   "A": "既定では暗号化されません。",
+   "B": "ピアリングは VPC 間の接続で暗号化要件とは無関係です。",
+   "C": "専用線の上でも IPsec で暗号化できます。",
+   "D": "セキュリティグループは通信を許可・拒否するもので、暗号化機能は持ちません。",
+   "E": "Direct Connect には MACsec による暗号化オプションがあります。対応する接続タイプや条件の確認が必要です。"
+  },
+  "key_conditions": [
+   "2 つ選択",
+   "専用線上の通信も暗号化"
+  ],
+  "related_lessons": [
+   "les-d1-secure-connections"
+  ],
+  "related_services": [
+   "svc-direct-connect",
+   "svc-site-to-site-vpn"
+  ],
+  "related_terms": [
+   "trm-encryption-in-transit"
+  ],
+  "sources": [
+   {
+    "title": "AWS Direct Connect ドキュメント",
+    "url": "https://docs.aws.amazon.com/directconnect/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "AWS Site-to-Site VPN ドキュメント",
+    "url": "https://docs.aws.amazon.com/vpn/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-064",
+  "domain": 1,
+  "task": "1.2",
+  "category": "VPN/Direct Connect",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "製造業の会社が、基幹システムとの常時接続に Direct Connect を使っています。要件は、(1) 回線障害時にも業務を止めない、(2) 追加の専用線をすぐには契約できない、(3) 暗号化された通信を維持する、です。最も適切な設計はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "Direct Connect 1 本のみで運用し、障害時は手動で復旧を待つ"
+   },
+   {
+    "id": "B",
+    "text": "Direct Connect を主経路にし、Site-to-Site VPN をバックアップ経路として構成する"
+   },
+   {
+    "id": "C",
+    "text": "バックアップ用にインターネットゲートウェイ経由の平文通信を許可する"
+   },
+   {
+    "id": "D",
+    "text": "VPC ピアリングをバックアップ経路にする"
+   }
+  ],
+  "correct_answers": [
+   "B"
+  ],
+  "explanation": "Direct Connect ＋ VPN のバックアップは定番です。条件の「追加専用線なし」「暗号化維持」を満たします。\n\n判断の条件: 回線障害時も継続、追加の専用線は不可、暗号化維持。",
+  "choice_explanations": {
+   "A": "回線障害時に業務が止まり (1) に反します。",
+   "B": "専用線の障害時にインターネット経由の暗号化 VPN へ切り替えられます。追加の専用線契約が不要です。",
+   "C": "暗号化が維持できず (3) に反します。",
+   "D": "ピアリングは VPC 間の接続で、オンプレミスとの冗長経路にはなりません。"
+  },
+  "key_conditions": [
+   "回線障害時も継続",
+   "追加の専用線は不可",
+   "暗号化維持"
+  ],
+  "related_lessons": [
+   "les-d1-secure-connections"
+  ],
+  "related_services": [
+   "svc-direct-connect",
+   "svc-site-to-site-vpn"
+  ],
+  "related_terms": [
+   "trm-failover"
+  ],
+  "sources": [
+   {
+    "title": "AWS Direct Connect ドキュメント",
+    "url": "https://docs.aws.amazon.com/directconnect/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "AWS Site-to-Site VPN ドキュメント",
+    "url": "https://docs.aws.amazon.com/vpn/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-065",
+  "domain": 1,
+  "task": "1.2",
+  "category": "Cognito",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "モバイルアプリのユーザー登録・サインイン・パスワードリセットの機能を、自前で認証サーバーを作らずに提供したい。最も適切なサービスはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "AWS IAM のユーザーをアプリ利用者ごとに作成する"
+   },
+   {
+    "id": "B",
+    "text": "AWS Shield"
+   },
+   {
+    "id": "C",
+    "text": "Amazon Cognito ユーザープール"
+   },
+   {
+    "id": "D",
+    "text": "AWS KMS"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "アプリ利用者の認証は Cognito ユーザープールです。IAM ユーザーは社内の運用担当向けと区別します。\n\n判断の条件: アプリ利用者の認証、自前サーバーなし。",
+  "choice_explanations": {
+   "A": "IAM ユーザーは AWS を操作する人向けで、アプリの一般ユーザー管理には向きません。",
+   "B": "DDoS 対策サービスで、ユーザー認証とは無関係です。",
+   "C": "サインアップ・サインイン・MFA などを備えたユーザーディレクトリで、認証後に JWT トークンを発行します。",
+   "D": "暗号鍵の管理サービスで、ユーザー認証の機能はありません。"
+  },
+  "key_conditions": [
+   "アプリ利用者の認証",
+   "自前サーバーなし"
+  ],
+  "related_lessons": [
+   "les-d1-app-secrets-auth"
+  ],
+  "related_services": [
+   "svc-cognito"
+  ],
+  "related_terms": [
+   "trm-authentication"
+  ],
+  "sources": [
+   {
+    "title": "Amazon Cognito ドキュメント",
+    "url": "https://docs.aws.amazon.com/cognito/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-066",
+  "domain": 1,
+  "task": "1.2",
+  "category": "Cognito",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "モバイルアプリのユーザーが、サインイン後に自分専用の S3 のプレフィックスへ直接アップロードできるようにしたい。AWS の一時的な認証情報を付与する、という点が条件です。最も適切な仕組みはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "Cognito ユーザープールで認証し、Cognito ID プールで IAM ロールの一時認証情報を取得する"
+   },
+   {
+    "id": "B",
+    "text": "S3 バケットを公開して誰でも書き込めるようにする"
+   },
+   {
+    "id": "C",
+    "text": "ユーザープールが発行する JWT だけで S3 に直接アクセスさせる"
+   },
+   {
+    "id": "D",
+    "text": "全ユーザー共通の IAM アクセスキーをアプリに埋め込む"
+   }
+  ],
+  "correct_answers": [
+   "A"
+  ],
+  "explanation": "ユーザープール＝「誰か」を確認（認証）、ID プール＝「AWS の一時権限」を渡す（認可の橋渡し）です。\n\n判断の条件: AWS の一時認証情報が必要、ユーザー専用の領域。",
+  "choice_explanations": {
+   "A": "ID プールは認証済みユーザーに、IAM ロール経由の一時的な AWS 認証情報を発行します。",
+   "B": "重大なセキュリティリスクで、ユーザーごとの制御もできません。",
+   "C": "JWT は AWS API の認証情報ではありません。AWS 認証情報には ID プールなどが必要です。",
+   "D": "キー漏えい時の影響が大きく、最小権限にもなりません。"
+  },
+  "key_conditions": [
+   "AWS の一時認証情報が必要",
+   "ユーザー専用の領域"
+  ],
+  "related_lessons": [
+   "les-d1-app-secrets-auth"
+  ],
+  "related_services": [
+   "svc-cognito",
+   "svc-s3"
+  ],
+  "related_terms": [
+   "trm-iam-role"
+  ],
+  "sources": [
+   {
+    "title": "Amazon Cognito ドキュメント",
+    "url": "https://docs.aws.amazon.com/cognito/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "Amazon S3 ドキュメント",
+    "url": "https://docs.aws.amazon.com/s3/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-067",
+  "domain": 1,
+  "task": "1.2",
+  "category": "Cognito",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "ALB の背後でウェブアプリを運用しています。要件は、(1) 未認証ユーザーは ALB で止める、(2) 社員は会社の外部 IdP（SAML）でサインインできる、(3) アプリのコードには認証処理を入れない、です。最も適切な構成はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "IAM ユーザーを社員ごとに作り ALB に IAM 認証を設定する"
+   },
+   {
+    "id": "B",
+    "text": "セキュリティグループで社員の IP のみを許可する"
+   },
+   {
+    "id": "C",
+    "text": "アプリケーション内に独自の認証処理を実装する"
+   },
+   {
+    "id": "D",
+    "text": "ALB のリスナールールで Cognito ユーザープール認証を設定し、ユーザープールに SAML IdP を連携する"
+   }
+  ],
+  "correct_answers": [
+   "D"
+  ],
+  "explanation": "ALB の認証アクション（Cognito／OIDC）を使うと、認証をアプリの外に出せます。SAML 連携はユーザープール側で行います。\n\n判断の条件: ALB で未認証を遮断、外部 SAML IdP、アプリのコード変更なし。",
+  "choice_explanations": {
+   "A": "ALB はそのような IAM ユーザー認証には対応しておらず、外部 IdP 連携の要件も満たしません。",
+   "B": "IP 制限だけでは外部 IdP でのサインインは実現できず、ユーザー単位の認証にもなりません。",
+   "C": "(3) に反します。",
+   "D": "ALB が認証を肩代わりでき、フェデレーションも Cognito で扱えます。アプリの変更が不要です。"
+  },
+  "key_conditions": [
+   "ALB で未認証を遮断",
+   "外部 SAML IdP",
+   "アプリのコード変更なし"
+  ],
+  "related_lessons": [
+   "les-d1-app-secrets-auth",
+   "les-d1-federation"
+  ],
+  "related_services": [
+   "svc-cognito",
+   "svc-elb"
+  ],
+  "related_terms": [
+   "trm-federation"
+  ],
+  "sources": [
+   {
+    "title": "Amazon Cognito ドキュメント",
+    "url": "https://docs.aws.amazon.com/cognito/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-068",
+  "domain": 1,
+  "task": "1.2",
+  "category": "VPC エンドポイント",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "プライベートサブネットの EC2 から、NAT ゲートウェイを使わず、インターネットも経由せずに S3 へアクセスしたい。追加料金を抑えたい場合、最も適切なものはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "S3 用のゲートウェイ型 VPC エンドポイント"
+   },
+   {
+    "id": "B",
+    "text": "インターネットゲートウェイにパブリック IP を付ける"
+   },
+   {
+    "id": "C",
+    "text": "Site-to-Site VPN を作成する"
+   },
+   {
+    "id": "D",
+    "text": "S3 バケットポリシーのみを変更する"
+   }
+  ],
+  "correct_answers": [
+   "A"
+  ],
+  "explanation": "ゲートウェイ型エンドポイントは S3 と DynamoDB が対象で、コスト面で有利です。\n\n判断の条件: NAT なし、インターネット経由なし、コスト抑制。",
+  "choice_explanations": {
+   "A": "ルートテーブルにエントリを追加して S3 に私設経路で到達します。ゲートウェイ型は追加の時間課金がありません。",
+   "B": "インターネット経由になり要件に反します。",
+   "C": "VPC と S3 の接続には不要で、コストも増えます。",
+   "D": "ポリシーだけでは通信経路は変わりません。"
+  },
+  "key_conditions": [
+   "NAT なし",
+   "インターネット経由なし",
+   "コスト抑制"
+  ],
+  "related_lessons": [
+   "les-d1-vpc-security-design"
+  ],
+  "related_services": [
+   "svc-vpc-endpoints",
+   "svc-s3"
+  ],
+  "related_terms": [
+   "trm-endpoint"
+  ],
+  "sources": [
+   {
+    "title": "Amazon VPC ドキュメント",
+    "url": "https://docs.aws.amazon.com/vpc/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "Amazon S3 ドキュメント",
+    "url": "https://docs.aws.amazon.com/s3/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-069",
+  "domain": 1,
+  "task": "1.2",
+  "category": "VPC エンドポイント",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "VPC 内の EC2 から、SQS や Secrets Manager などのサービスへ、インターネットを経由せずアクセスしたい。必要な種類のエンドポイントはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "ゲートウェイ型エンドポイント"
+   },
+   {
+    "id": "B",
+    "text": "VPC ピアリング"
+   },
+   {
+    "id": "C",
+    "text": "インターネットゲートウェイ"
+   },
+   {
+    "id": "D",
+    "text": "インターネット側に出ないインターフェイス型 VPC エンドポイント（PrivateLink）"
+   }
+  ],
+  "correct_answers": [
+   "D"
+  ],
+  "explanation": "S3・DynamoDB 以外の多くのサービスへの私設アクセスは、インターフェイス型エンドポイントを使います。\n\n判断の条件: SQS・Secrets Manager、インターネットを経由しない。",
+  "choice_explanations": {
+   "A": "ゲートウェイ型は S3 と DynamoDB 用です。SQS などには使えません。",
+   "B": "ピアリングは VPC 間の接続で、AWS サービスへの私設アクセスの仕組みではありません。",
+   "C": "インターネット経由になります。",
+   "D": "サブネット内に ENI を作り、プライベート IP でサービスに到達します。多くの AWS サービスが対象です。"
+  },
+  "key_conditions": [
+   "SQS・Secrets Manager",
+   "インターネットを経由しない"
+  ],
+  "related_lessons": [
+   "les-d1-vpc-security-design"
+  ],
+  "related_services": [
+   "svc-vpc-endpoints",
+   "svc-privatelink"
+  ],
+  "related_terms": [
+   "trm-private-link-term"
+  ],
+  "sources": [
+   {
+    "title": "Amazon VPC ドキュメント",
+    "url": "https://docs.aws.amazon.com/vpc/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "AWS PrivateLink ドキュメント",
+    "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d1-070",
+  "domain": 1,
+  "task": "1.2",
+  "category": "VPC エンドポイント",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "別アカウントのサービス提供者が、自社の API を NLB の背後で提供しています。利用側の VPC から、VPC 同士のルーティングや CIDR の調整をせずに、そのサービスだけに私設で接続したい。適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "提供者の NLB をパブリックにしてインターネット経由で利用する"
+   },
+   {
+    "id": "B",
+    "text": "VPC ピアリングを作成し両 VPC のルートを追加する"
+   },
+   {
+    "id": "C",
+    "text": "ゲートウェイ型エンドポイントを作成する"
+   },
+   {
+    "id": "D",
+    "text": "提供者が PrivateLink のエンドポイントサービスを公開し、利用側がインターフェイス型エンドポイントを作成する"
+   }
+  ],
+  "correct_answers": [
+   "D"
+  ],
+  "explanation": "「サービスだけを公開」「CIDR の重複や調整を避けたい」は PrivateLink の典型です。\n\n判断の条件: 別アカウントの特定サービスのみ、ルーティング調整なし、インターネット経由なし。",
+  "choice_explanations": {
+   "A": "インターネット経由になり要件に反します。",
+   "B": "ピアリングは CIDR が重複できず、VPC 全体の経路が相互に繋がります。",
+   "C": "ゲートウェイ型は S3・DynamoDB 用です。",
+   "D": "サービス単位で接続でき、IP の重複があっても通信できます。VPC 全体を公開しません。"
+  },
+  "key_conditions": [
+   "別アカウントの特定サービスのみ",
+   "ルーティング調整なし",
+   "インターネット経由なし"
+  ],
+  "related_lessons": [
+   "les-d1-vpc-security-design"
+  ],
+  "related_services": [
+   "svc-privatelink",
+   "svc-vpc-endpoints",
+   "svc-elb"
+  ],
+  "related_terms": [
+   "trm-private-link-term",
+   "trm-peering"
+  ],
+  "sources": [
+   {
+    "title": "AWS PrivateLink ドキュメント",
+    "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   },
+   {
+    "title": "Amazon VPC ドキュメント",
+    "url": "https://docs.aws.amazon.com/vpc/",
+    "type": "docs",
+    "note": "公式ドキュメントの入口ページ"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ }
+]

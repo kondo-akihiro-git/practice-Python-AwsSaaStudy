@@ -1,0 +1,573 @@
+[
+  {
+    "id": "trm-polling",
+    "term": "Polling",
+    "reading": "ポーリング",
+    "translation": "定期的な問い合わせ（ポーリング）",
+    "simple_explanation": "「新しいものはある？」と何度も自分から聞きに行くやり方です。郵便受けを何回ものぞきに行くイメージ（たとえ）です。",
+    "detailed_explanation": "ポーリングは、クライアントが一定間隔で相手に状態や新着データを問い合わせる方式です。変化がなくても問い合わせるため、無駄なリクエストや遅延が生じます。AWS では Amazon SQS のメッセージ受信（ReceiveMessage）がポーリングで行われ、ショートポーリングとロングポーリングがあります。ロングポーリングは待ち時間を設定して空振りを減らし、コストを下げられます。変化を即時に通知したい場合は、ポーリングではなく SNS や EventBridge などのプッシュ型（イベント駆動）を選びます。",
+    "examples": [
+      "SQS のコンシューマーがキューを繰り返し確認してメッセージを取り出す",
+      "ブラウザが 5 秒ごとに API に最新状況を問い合わせる"
+    ],
+    "related_services": [
+      "svc-sqs",
+      "svc-sns",
+      "svc-eventbridge"
+    ],
+    "related_terms": [
+      "trm-queue",
+      "trm-event-driven-architecture",
+      "trm-websocket"
+    ],
+    "sources": [
+      {
+        "title": "Amazon SQS 開発者ガイド",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+        "type": "docs",
+        "note": "サービス概要"
+      },
+      {
+        "title": "Amazon SQS",
+        "url": "https://aws.amazon.com/sqs/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-microservices",
+    "term": "Microservices",
+    "reading": "マイクロサービス",
+    "translation": "マイクロサービス（小さなサービスに分けた設計）",
+    "simple_explanation": "大きなアプリを、役割ごとの小さな部品に分けて作る方法です。部品ごとに直したり増やしたりできます。",
+    "detailed_explanation": "マイクロサービスは、アプリケーションを独立してデプロイ・スケールできる小さなサービス群に分割し、API やメッセージで連携させる設計です。サービスごとに技術やデータストアを選べ、障害の影響範囲も限定しやすくなります。一方で通信の増加、分散トレースや運用の複雑さといった課題があります。AWS では ECS、EKS、Lambda、API Gateway、SQS、SNS などで構成するのが一般的です。試験では、部分ごとに独立してスケールさせたい、疎結合にしたいという条件でマイクロサービスが選ばれます。",
+    "examples": [
+      "注文、決済、在庫を別々の ECS サービスとして動かす",
+      "Lambda 関数を API Gateway の各パスに割り当てる"
+    ],
+    "related_services": [
+      "svc-ecs",
+      "svc-eks",
+      "svc-lambda",
+      "svc-api-gateway"
+    ],
+    "related_terms": [
+      "trm-monolith",
+      "trm-container",
+      "trm-event-driven-architecture"
+    ],
+    "sources": [
+      {
+        "title": "Amazon ECS ドキュメント",
+        "url": "https://docs.aws.amazon.com/ecs/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon ECS サービスページ",
+        "url": "https://aws.amazon.com/ecs/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-monolith",
+    "term": "Monolith",
+    "reading": "モノリス",
+    "translation": "モノリス（一枚岩の構成）",
+    "simple_explanation": "すべての機能が 1 つの大きなかたまりになっているアプリのことです。作りやすい反面、一部だけ直したり増やしたりしにくいです。",
+    "detailed_explanation": "モノリスは、UI、業務ロジック、データアクセスなどを 1 つのプログラムとしてまとめてデプロイする構成です。小規模なうちは開発も運用も単純です。しかし規模が大きくなると、一部の機能だけをスケールできない、変更の影響が全体に及ぶといった問題が出ます。AWS では EC2 上に 1 つの大きなアプリを載せた構成が典型です。移行ではまずそのまま移す（リホスト）か、徐々にマイクロサービスへ切り出す方法が使われます。",
+    "examples": [
+      "1 台の EC2 に Web、バッチ、管理画面がすべて入っている",
+      "全機能を含む 1 つの WAR ファイルをデプロイする"
+    ],
+    "related_services": [
+      "svc-ec2",
+      "svc-elastic-beanstalk"
+    ],
+    "related_terms": [
+      "trm-microservices",
+      "trm-vertical-scaling",
+      "trm-single-point-of-failure"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 ドキュメント",
+        "url": "https://docs.aws.amazon.com/ec2/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon EC2 サービスページ",
+        "url": "https://aws.amazon.com/ec2/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-container",
+    "term": "Container",
+    "reading": "コンテナ",
+    "translation": "コンテナ",
+    "simple_explanation": "アプリと必要な部品をひとまとめの箱に入れたものです。どこで動かしても同じように動きます。",
+    "detailed_explanation": "コンテナは、アプリケーションとその依存ライブラリをイメージにまとめ、ホスト OS のカーネルを共有して分離実行する技術です。仮想マシンより軽く、起動が速く、密度高く動かせます。イメージはレジストリに保存して配布します。AWS では Amazon ECR がレジストリ、Amazon ECS と Amazon EKS が実行管理、AWS Fargate がサーバー管理不要の実行基盤です。コンテナ間の分離は VM より弱い点に注意が必要です。",
+    "examples": [
+      "Docker イメージを ECR に保存して ECS で動かす",
+      "Fargate でサーバー管理なしにコンテナを実行する"
+    ],
+    "related_services": [
+      "svc-ecs",
+      "svc-eks",
+      "svc-fargate",
+      "svc-ecr"
+    ],
+    "related_terms": [
+      "trm-orchestration",
+      "trm-microservices",
+      "trm-immutable-infrastructure"
+    ],
+    "sources": [
+      {
+        "title": "Amazon ECS ドキュメント",
+        "url": "https://docs.aws.amazon.com/ecs/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon ECS サービスページ",
+        "url": "https://aws.amazon.com/ecs/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-orchestration",
+    "term": "Orchestration",
+    "reading": "オーケストレーション",
+    "translation": "オーケストレーション（自動の調整・管理）",
+    "simple_explanation": "たくさんの部品を、指揮者のようにうまく動かし、止まったら入れ替える仕組みです。",
+    "detailed_explanation": "オーケストレーションは、多数のコンテナやタスクの配置、起動、スケール、障害時の再起動、ネットワーク接続などを自動で管理することです。AWS では ECS と EKS（Kubernetes）がコンテナオーケストレーションを担います。別の意味で、AWS Step Functions のように複数の処理の順序や分岐を管理するワークフローのオーケストレーションもあります。コンテナ運用ではサーバー管理を減らすために Fargate と組み合わせることが多いです。",
+    "examples": [
+      "ECS サービスが停止したタスクを自動で再起動する",
+      "Step Functions が複数の Lambda を順番に呼び出す"
+    ],
+    "related_services": [
+      "svc-ecs",
+      "svc-eks",
+      "svc-step-functions"
+    ],
+    "related_terms": [
+      "trm-container",
+      "trm-microservices",
+      "trm-auto-scaling-group"
+    ],
+    "sources": [
+      {
+        "title": "Amazon ECS ドキュメント",
+        "url": "https://docs.aws.amazon.com/ecs/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon ECS サービスページ",
+        "url": "https://aws.amazon.com/ecs/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-serverless",
+    "term": "Serverless",
+    "reading": "サーバーレス",
+    "translation": "サーバーレス（サーバー管理が不要）",
+    "simple_explanation": "サーバーの準備や管理を自分でしなくてよい使い方です。使った分だけお金がかかります。",
+    "detailed_explanation": "サーバーレスは、サーバーのプロビジョニングや OS の管理を AWS に任せ、アプリのコードやデータに集中するモデルです。自動でスケールし、多くは使用量に応じた課金で、アイドル時のコストを抑えられます。サーバーが存在しないわけではありません。AWS の代表例は Lambda、Fargate、DynamoDB、S3、API Gateway、SQS、Aurora Serverless などです。「運用負荷を最小にしたい」「負荷の変動が大きい」という条件では有力な選択肢です。ただし実行時間やリソースの制限、コールドスタートに注意します。",
+    "examples": [
+      "API Gateway と Lambda と DynamoDB で API を作る",
+      "S3 へのアップロードで Lambda を起動して画像を変換する"
+    ],
+    "related_services": [
+      "svc-lambda",
+      "svc-fargate",
+      "svc-dynamodb",
+      "svc-api-gateway"
+    ],
+    "related_terms": [
+      "trm-cold-start",
+      "trm-event-driven-architecture",
+      "trm-elasticity"
+    ],
+    "sources": [
+      {
+        "title": "AWS Lambda ドキュメント",
+        "url": "https://docs.aws.amazon.com/lambda/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "AWS Lambda サービスページ",
+        "url": "https://aws.amazon.com/lambda/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-cold-start",
+    "term": "Cold Start",
+    "reading": "コールドスタート",
+    "translation": "コールドスタート（初回起動の遅れ）",
+    "simple_explanation": "しばらく使っていなかった機能を動かすとき、準備に少し時間がかかることです。",
+    "detailed_explanation": "コールドスタートは、Lambda などで新しい実行環境を作る際に、コードの読み込みや初期化で余分な遅延が生じる現象です。しばらく呼び出されなかったときや、同時実行が急増して環境が新たに必要になったときに起きます。対策として、Lambda の Provisioned Concurrency による事前確保、初期化処理の軽量化、パッケージの縮小などがあります。低遅延が常に必要な API では、これらを検討します。実際の遅延時間は言語や設定で変わるため、数値は最新の公式情報や測定で確認します。",
+    "examples": [
+      "夜間に呼び出されなかった Lambda の最初のリクエストだけ遅い",
+      "Provisioned Concurrency で一定数の環境を事前に温めておく"
+    ],
+    "related_services": [
+      "svc-lambda",
+      "svc-fargate"
+    ],
+    "related_terms": [
+      "trm-serverless",
+      "trm-latency"
+    ],
+    "sources": [
+      {
+        "title": "AWS Lambda ドキュメント",
+        "url": "https://docs.aws.amazon.com/lambda/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "AWS Lambda サービスページ",
+        "url": "https://aws.amazon.com/lambda/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-api",
+    "term": "API",
+    "reading": "エーピーアイ",
+    "translation": "アプリケーション・プログラミング・インターフェース",
+    "simple_explanation": "プログラム同士が話をするための窓口と決まりごとです。レストランの注文のしかた（たとえ）のようなものです。",
+    "detailed_explanation": "API は、あるソフトウェアが別のソフトウェアの機能やデータを利用するための取り決めです。リクエストの形式と応答の形式が定義されます。AWS では、あらゆるサービスの操作が API として提供され、CLI、SDK、マネジメントコンソールはその API を呼び出しています。自社の API を公開する場合は Amazon API Gateway が使えます。API 呼び出しは IAM による認証・認可の対象で、CloudTrail に記録されます。",
+    "examples": [
+      "SDK で S3 の PutObject API を呼び出す",
+      "API Gateway で自社の注文 API を公開する"
+    ],
+    "related_services": [
+      "svc-api-gateway",
+      "svc-iam",
+      "svc-cloudtrail"
+    ],
+    "related_terms": [
+      "trm-rest-api",
+      "trm-authentication",
+      "trm-throttling"
+    ],
+    "sources": [
+      {
+        "title": "Amazon API Gateway とは",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon API Gateway",
+        "url": "https://aws.amazon.com/api-gateway/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-rest-api",
+    "term": "REST API",
+    "reading": "レストエーピーアイ",
+    "translation": "REST 形式の API",
+    "simple_explanation": "Web のアドレス（URL）と「取得」「作成」などの決まった操作で、データをやり取りする API です。",
+    "detailed_explanation": "REST API は、リソースを URL で表し、HTTP メソッド（GET、POST、PUT、DELETE など）で操作する API のスタイルです。ステートレスで、一般に JSON でデータを返します。AWS の Amazon API Gateway には REST API、HTTP API、WebSocket API があります。REST API はキャッシュ、使用量プラン、API キー、リクエスト検証など多機能で、HTTP API はより低コスト・低遅延で機能は絞られます。機能の違いは最新の公式ドキュメントで確認してください。",
+    "examples": [
+      "GET /orders/123 で注文情報を取得する",
+      "API Gateway の REST API から Lambda を呼び出す"
+    ],
+    "related_services": [
+      "svc-api-gateway",
+      "svc-lambda"
+    ],
+    "related_terms": [
+      "trm-api",
+      "trm-stateless",
+      "trm-json",
+      "trm-websocket"
+    ],
+    "sources": [
+      {
+        "title": "Amazon API Gateway とは",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon API Gateway",
+        "url": "https://aws.amazon.com/api-gateway/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-websocket",
+    "term": "WebSocket",
+    "reading": "ウェブソケット",
+    "translation": "ウェブソケット（双方向の常時接続）",
+    "simple_explanation": "つなぎっぱなしにして、お互いがいつでもメッセージを送れる通信方法です。電話のようなイメージ（たとえ）です。",
+    "detailed_explanation": "WebSocket は、1 回の HTTP 接続を切り替えて維持し、クライアントとサーバーが双方向にいつでもデータを送れるプロトコルです。ポーリングと違い、変化があったときだけ即座に送れます。チャット、株価表示、オンラインゲームなどに向きます。AWS では API Gateway の WebSocket API が接続管理を担い、バックエンドに Lambda などを接続できます。ALB も WebSocket に対応しています。",
+    "examples": [
+      "チャットアプリで新着メッセージを即時に表示する",
+      "API Gateway の WebSocket API と Lambda で通知を配信する"
+    ],
+    "related_services": [
+      "svc-api-gateway",
+      "svc-elb",
+      "svc-appsync"
+    ],
+    "related_terms": [
+      "trm-polling",
+      "trm-protocol",
+      "trm-stateful"
+    ],
+    "sources": [
+      {
+        "title": "Amazon API Gateway とは",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon API Gateway",
+        "url": "https://aws.amazon.com/api-gateway/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-cdn",
+    "term": "CDN (Content Delivery Network)",
+    "reading": "シーディーエヌ",
+    "translation": "コンテンツ配信ネットワーク",
+    "simple_explanation": "世界中の近い場所にデータのコピーを置いて、速く届ける仕組みです。",
+    "detailed_explanation": "CDN は、画像や動画、Web ページなどを世界各地のエッジ拠点にキャッシュし、利用者に近い場所から配信する仕組みです。遅延を減らし、オリジン（元のサーバー）への負荷を下げます。AWS の CDN は Amazon CloudFront で、エッジロケーションを使って配信します。S3 や ALB をオリジンにでき、AWS WAF や HTTPS、署名付き URL との組み合わせも可能です。静的コンテンツの高速配信や、オリジンの負荷軽減の要件で選びます。",
+    "examples": [
+      "S3 の画像を CloudFront 経由で世界中に配信する",
+      "動画の配信をエッジにキャッシュして負荷を下げる"
+    ],
+    "related_services": [
+      "svc-cloudfront",
+      "svc-s3"
+    ],
+    "related_terms": [
+      "trm-edge-location",
+      "trm-origin",
+      "trm-cache-hit",
+      "trm-ttl"
+    ],
+    "sources": [
+      {
+        "title": "Amazon CloudFront とは",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon CloudFront",
+        "url": "https://aws.amazon.com/cloudfront/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-cache-hit",
+    "term": "Cache Hit / Cache Miss",
+    "reading": "キャッシュヒット",
+    "translation": "キャッシュヒット（キャッシュ命中）",
+    "simple_explanation": "欲しいデータが手元の置き場にあって、すぐ取り出せたことです。なければ「ミス」で、元の場所まで取りに行きます。",
+    "detailed_explanation": "キャッシュヒットは、要求されたデータがキャッシュに存在し、元のデータ源にアクセスせず返せた状態です。ない場合はキャッシュミスで、オリジンやデータベースから取得してキャッシュに保存します。ヒット率が高いほど、応答が速くコストも下がります。CloudFront では Cache hit ratio をメトリクスで確認でき、キャッシュキーや TTL の設計で改善します。ElastiCache でも同様にヒット率が重要な指標です。",
+    "examples": [
+      "CloudFront が同じ画像を 2 回目以降はエッジから返す",
+      "ElastiCache にある商品情報を DB へ問い合わせず返す"
+    ],
+    "related_services": [
+      "svc-cloudfront",
+      "svc-elasticache"
+    ],
+    "related_terms": [
+      "trm-ttl",
+      "trm-cdn",
+      "trm-in-memory-cache",
+      "trm-origin"
+    ],
+    "sources": [
+      {
+        "title": "Amazon CloudFront とは",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon CloudFront",
+        "url": "https://aws.amazon.com/cloudfront/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-ttl",
+    "term": "TTL (Time To Live)",
+    "reading": "ティーティーエル",
+    "translation": "生存時間（有効期間）",
+    "simple_explanation": "データや設定を「この時間だけ有効」と決める期限のことです。",
+    "detailed_explanation": "TTL は、データや設定が有効とみなされる時間です。AWS では複数の文脈で使われます。Route 53 の DNS レコードでは、リゾルバーが応答をキャッシュする秒数です。CloudFront ではオブジェクトをエッジに保持する時間です。DynamoDB では、期限を過ぎた項目を自動削除する TTL 機能があります。TTL を短くすると変更の反映が速い反面、問い合わせが増えます。長くすると効率は上がりますが古い情報が残ります。フェイルオーバー時の切り替えを速めたい場合は DNS の TTL を短めにします。",
+    "examples": [
+      "Route 53 のレコードの TTL を 60 秒にして切り替えを速くする",
+      "DynamoDB のセッション項目を TTL で自動削除する"
+    ],
+    "related_services": [
+      "svc-route53",
+      "svc-cloudfront",
+      "svc-dynamodb"
+    ],
+    "related_terms": [
+      "trm-dns",
+      "trm-cache-hit",
+      "trm-failover"
+    ],
+    "sources": [
+      {
+        "title": "Amazon Route 53 とは",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "ルーティングポリシーの選択",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+        "type": "docs",
+        "note": "ルーティングポリシー"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-origin",
+    "term": "Origin",
+    "reading": "オリジン",
+    "translation": "オリジン（配信元）",
+    "simple_explanation": "CDN が配るデータの「大元」の置き場所です。",
+    "detailed_explanation": "オリジンは、CDN がコンテンツを取得する元のサーバーやストレージです。エッジにキャッシュがない場合（キャッシュミス）、CloudFront はオリジンから取得します。オリジンには S3 バケット、ALB、EC2、API Gateway、オンプレミスの HTTP サーバーなどを指定できます。S3 オリジンは Origin Access Control（OAC）でバケットを CloudFront 経由だけに制限できます。複数のオリジンを持たせ、パスで振り分けたり、オリジングループでフェイルオーバーさせることもできます。",
+    "examples": [
+      "S3 バケットをオリジンにして静的サイトを配信する",
+      "ALB をオリジンに動的コンテンツを配信する"
+    ],
+    "related_services": [
+      "svc-cloudfront",
+      "svc-s3",
+      "svc-elb"
+    ],
+    "related_terms": [
+      "trm-cdn",
+      "trm-cache-hit",
+      "trm-edge-location"
+    ],
+    "sources": [
+      {
+        "title": "Amazon CloudFront とは",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon CloudFront",
+        "url": "https://aws.amazon.com/cloudfront/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-anycast",
+    "term": "Anycast",
+    "reading": "エニーキャスト",
+    "translation": "エニーキャスト（最寄りへ届く同一アドレス）",
+    "simple_explanation": "同じ住所を世界のあちこちで使い、利用者に一番近い場所へつなぐ仕組みです。",
+    "detailed_explanation": "エニーキャストは、複数の場所に同じ IP アドレスを割り当て、ネットワーク経路上で最も近い（経路的に良い）場所へ通信を届ける方式です。AWS Global Accelerator は 2 つの静的エニーキャスト IP アドレスを提供し、AWS のグローバルネットワークを通して最適なエンドポイントへ誘導します。IP アドレスが固定なので、クライアント側の許可リストにも向きます。ヘルスチェックによる自動フェイルオーバーも可能です。Route 53 の DNS ベースの振り分けとは、IP が固定で DNS キャッシュに左右されない点が違います。",
+    "examples": [
+      "Global Accelerator の固定 IP で複数リージョンの ALB へ誘導する",
+      "ゲームの通信を最寄りのエッジから AWS ネットワークに乗せる"
+    ],
+    "related_services": [
+      "svc-global-accelerator",
+      "svc-route53",
+      "svc-cloudfront"
+    ],
+    "related_terms": [
+      "trm-edge-location",
+      "trm-latency",
+      "trm-ip-address",
+      "trm-failover"
+    ],
+    "sources": [
+      {
+        "title": "AWS Global Accelerator とは",
+        "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "AWS Global Accelerator",
+        "url": "https://aws.amazon.com/global-accelerator/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  }
+]

@@ -1,0 +1,586 @@
+[
+  {
+    "id": "trm-geolocation-routing",
+    "term": "Geolocation Routing",
+    "reading": "ジオロケーション ルーティング",
+    "translation": "地理的位置ルーティング",
+    "simple_explanation": "利用者のいる国や地域によって、案内する先を変える方法です。日本の人には日本語サイトへ、といった使い方です。",
+    "detailed_explanation": "Route 53 のジオロケーションルーティングは、DNS クエリの送信元の位置（大陸、国、米国の州など）に基づいて応答を決めます。言語ごとのコンテンツ提供、地域別の販売制限、データの所在地要件への対応に使います。位置が一致しない場合のために、デフォルトレコードを設定しておく必要があります。最も近い場所ではなく「その地域の人にはこの先」と固定的に決める点が、レイテンシールーティングとの違いです。",
+    "examples": [
+      "日本からのアクセスは東京リージョンの日本語サイトへ誘導する",
+      "特定の国からのアクセスだけ別のサーバーへ振り分ける"
+    ],
+    "related_services": [
+      "svc-route53"
+    ],
+    "related_terms": [
+      "trm-latency-routing",
+      "trm-weighted-routing",
+      "trm-dns",
+      "trm-data-residency"
+    ],
+    "sources": [
+      {
+        "title": "Amazon Route 53 とは",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "ルーティングポリシーの選択",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+        "type": "docs",
+        "note": "ルーティングポリシー"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-latency-routing",
+    "term": "Latency-based Routing",
+    "reading": "レイテンシー ルーティング",
+    "translation": "レイテンシーベースルーティング",
+    "simple_explanation": "利用者にとって一番速く応答できるリージョンへ案内する方法です。",
+    "detailed_explanation": "Route 53 のレイテンシーベースルーティングは、複数のリージョンにリソースがあるとき、利用者との間のレイテンシーが最も低いと推定されるリージョンのレコードを返します。AWS が測定した遅延データに基づきます。地理的に近いとは限らず、あくまでネットワーク遅延で判断します。ヘルスチェックと組み合わせると、障害のあるリージョンを避けられます。世界中の利用者への応答速度を最優先する要件で選びます。",
+    "examples": [
+      "東京とバージニアに同じアプリを置き、各利用者を速い方へ誘導する",
+      "ヘルスチェックで異常なリージョンを除外する"
+    ],
+    "related_services": [
+      "svc-route53"
+    ],
+    "related_terms": [
+      "trm-geolocation-routing",
+      "trm-weighted-routing",
+      "trm-latency",
+      "trm-multi-region",
+      "trm-health-check"
+    ],
+    "sources": [
+      {
+        "title": "Amazon Route 53 とは",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "ルーティングポリシーの選択",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+        "type": "docs",
+        "note": "ルーティングポリシー"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-weighted-routing",
+    "term": "Weighted Routing",
+    "reading": "ウェイテッド ルーティング",
+    "translation": "加重ルーティング",
+    "simple_explanation": "アクセスを「9対1」のように決めた割合で振り分ける方法です。",
+    "detailed_explanation": "Route 53 の加重ルーティングは、同じ名前のレコードに重みを設定し、その比率で DNS 応答を返します。新バージョンに少量のトラフィックだけ流すカナリアリリースや、ブルー/グリーンデプロイ、複数環境間の段階的な移行に便利です。重みを 0 にするとそのレコードへは流れません。DNS キャッシュの影響で、比率は厳密ではなく大まかになる点に注意します。",
+    "examples": [
+      "新バージョンに 10%、現行に 90% を流して様子を見る",
+      "移行先の環境へ少しずつ割合を増やす"
+    ],
+    "related_services": [
+      "svc-route53"
+    ],
+    "related_terms": [
+      "trm-latency-routing",
+      "trm-geolocation-routing",
+      "trm-dns",
+      "trm-ttl"
+    ],
+    "sources": [
+      {
+        "title": "Amazon Route 53 とは",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "ルーティングポリシーの選択",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+        "type": "docs",
+        "note": "ルーティングポリシー"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-backup-and-restore",
+    "term": "Backup and Restore",
+    "reading": "バックアップ アンド リストア",
+    "translation": "バックアップとリストア（DR 戦略）",
+    "simple_explanation": "普段はデータのコピーだけ保存しておき、事故のときにそこから作り直す方法です。いちばん安いですが、復旧に時間がかかります。",
+    "detailed_explanation": "バックアップとリストアは、AWS のディザスタリカバリ戦略のうち最も単純でコストが低いものです。データのバックアップを別リージョンなどに保管し、障害時にインフラとデータを復元します。RTO と RPO は数時間単位になりやすいです。AWS Backup、スナップショット、S3 のクロスリージョンレプリケーション、CloudFormation による環境の再作成が使われます。コスト最優先で、停止が許容できるシステムに向きます。",
+    "examples": [
+      "夜間バックアップを別リージョンの S3 に保存し、障害時に復元する",
+      "CloudFormation で環境を再構築してデータを戻す"
+    ],
+    "related_services": [
+      "svc-backup",
+      "svc-s3",
+      "svc-cloudformation"
+    ],
+    "related_terms": [
+      "trm-pilot-light",
+      "trm-warm-standby",
+      "trm-active-active",
+      "trm-rto",
+      "trm-rpo",
+      "trm-disaster-recovery"
+    ],
+    "sources": [
+      {
+        "title": "AWS Backup ドキュメント",
+        "url": "https://docs.aws.amazon.com/aws-backup/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "AWS Backup サービスページ",
+        "url": "https://aws.amazon.com/backup/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-pilot-light",
+    "term": "Pilot Light",
+    "reading": "パイロットライト",
+    "translation": "パイロットライト（DR 戦略）",
+    "simple_explanation": "種火だけ残しておき、いざというとき一気に火を大きくするやり方です。",
+    "detailed_explanation": "パイロットライトは、DR 先に最小限の中核部分（主にデータベースのレプリケーション）だけを常時稼働させ、アプリケーション層は停止または未作成にしておく戦略です。障害時に残りを起動してスケールさせ、切り替えます。バックアップとリストアより復旧が速く、ウォームスタンバイよりコストが低いです。RTO と RPO は分単位から数十分が目安になります。Aurora のグローバルデータベースや RDS のクロスリージョンリードレプリカがよく使われます。",
+    "examples": [
+      "DR リージョンで DB のレプリカだけ動かし、障害時に EC2 を起動する",
+      "AMI を用意しておき、Auto Scaling で台数を増やす"
+    ],
+    "related_services": [
+      "svc-rds",
+      "svc-aurora",
+      "svc-ec2",
+      "svc-elastic-disaster-recovery"
+    ],
+    "related_terms": [
+      "trm-backup-and-restore",
+      "trm-warm-standby",
+      "trm-active-active",
+      "trm-disaster-recovery",
+      "trm-ami"
+    ],
+    "sources": [
+      {
+        "title": "Amazon RDS ドキュメント",
+        "url": "https://docs.aws.amazon.com/rds/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon RDS サービスページ",
+        "url": "https://aws.amazon.com/rds/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-warm-standby",
+    "term": "Warm Standby",
+    "reading": "ウォーム スタンバイ",
+    "translation": "ウォームスタンバイ（DR 戦略）",
+    "simple_explanation": "縮小した完全なコピーを常に動かしておき、事故のときに大きくして使うやり方です。",
+    "detailed_explanation": "ウォームスタンバイは、DR 先に本番と同じ構成を縮小した規模で常時稼働させる戦略です。障害時はスケールアウトして本番の負荷を引き受けます。常に動いているため、パイロットライトより復旧が速く、RTO は分単位を狙えます。コストは稼働中のリソース分だけ高くなります。切り替え前にテストできる利点もあります。DNS のフェイルオーバーや Auto Scaling との組み合わせで実現します。",
+    "examples": [
+      "DR リージョンに小さい台数の EC2 と DB レプリカを常時稼働させる",
+      "障害時に Auto Scaling の台数を増やして切り替える"
+    ],
+    "related_services": [
+      "svc-ec2-auto-scaling",
+      "svc-route53",
+      "svc-aurora"
+    ],
+    "related_terms": [
+      "trm-pilot-light",
+      "trm-active-active",
+      "trm-backup-and-restore",
+      "trm-failover",
+      "trm-rto"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 Auto Scaling ドキュメント",
+        "url": "https://docs.aws.amazon.com/autoscaling/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "AWS Auto Scaling サービスページ",
+        "url": "https://aws.amazon.com/autoscaling/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-active-active",
+    "term": "Active-Active",
+    "reading": "アクティブ アクティブ",
+    "translation": "アクティブ-アクティブ（複数拠点で同時稼働）",
+    "simple_explanation": "複数の場所で同時に本番として動かし、1 か所が壊れても止まらない方法です。",
+    "detailed_explanation": "アクティブ-アクティブ（マルチサイト）は、複数のリージョンで同時に本番トラフィックを処理する構成です。1 つが失われても残りが処理を続けるため、RTO と RPO を極めて小さくできます。コストと設計の複雑さは最大です。特にデータの同期や書き込みの競合が課題で、DynamoDB グローバルテーブルや Aurora グローバルデータベースなどを検討します。Route 53 や Global Accelerator でトラフィックを分散します。",
+    "examples": [
+      "東京と大阪の両方でアプリを稼働し、Route 53 で分散する",
+      "DynamoDB グローバルテーブルで両リージョンから書き込む"
+    ],
+    "related_services": [
+      "svc-route53",
+      "svc-global-accelerator",
+      "svc-dynamodb",
+      "svc-aurora"
+    ],
+    "related_terms": [
+      "trm-warm-standby",
+      "trm-multi-region",
+      "trm-high-availability",
+      "trm-replication"
+    ],
+    "sources": [
+      {
+        "title": "Amazon Route 53 とは",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "ルーティングポリシーの選択",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+        "type": "docs",
+        "note": "ルーティングポリシー"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-immutable-infrastructure",
+    "term": "Immutable Infrastructure",
+    "reading": "イミュータブル インフラストラクチャ",
+    "translation": "不変インフラ",
+    "simple_explanation": "動いているサーバーは直さず、新しく作り直して入れ替える考え方です。",
+    "detailed_explanation": "不変インフラは、稼働中のサーバーに変更を加えず、変更が必要なら新しいイメージから新しいサーバーを作成して置き換える方針です。構成のずれ（ドリフト）を防ぎ、再現性とロールバックの容易さを得られます。AWS では AMI やコンテナイメージを作成し、Auto Scaling グループの起動テンプレートを更新して入れ替えます。Elastic Beanstalk のイミュータブルデプロイも同じ考え方です。サーバーに状態を持たせない設計（ステートレス）が前提となります。",
+    "examples": [
+      "新しい AMI を作り、Auto Scaling グループで順次入れ替える",
+      "コンテナイメージを更新して ECS サービスを再デプロイする"
+    ],
+    "related_services": [
+      "svc-ec2",
+      "svc-ec2-auto-scaling",
+      "svc-elastic-beanstalk",
+      "svc-ecs"
+    ],
+    "related_terms": [
+      "trm-ami",
+      "trm-infrastructure-as-code",
+      "trm-stateless",
+      "trm-container"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 ドキュメント",
+        "url": "https://docs.aws.amazon.com/ec2/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon EC2 サービスページ",
+        "url": "https://aws.amazon.com/ec2/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-infrastructure-as-code",
+    "term": "Infrastructure as Code (IaC)",
+    "reading": "インフラストラクチャ アズ コード",
+    "translation": "コードとしてのインフラ",
+    "simple_explanation": "サーバーやネットワークの設計を、手作業でなくコード（設計図ファイル）で作る方法です。",
+    "detailed_explanation": "IaC は、インフラの構成をテンプレートやコードで記述し、それを実行して環境を作成・変更する手法です。再現性が高く、レビューやバージョン管理ができ、複数環境を同じ構成で作れます。AWS では CloudFormation が代表的で、AWS CDK でプログラミング言語から CloudFormation を生成することもできます。手動変更による構成のずれはドリフト検出で見つけられます。環境の複製や DR の復旧手順の自動化にも有効です。",
+    "examples": [
+      "CloudFormation テンプレートで VPC と EC2 を一括作成する",
+      "開発・本番を同じテンプレートでパラメータだけ変えて作る"
+    ],
+    "related_services": [
+      "svc-cloudformation",
+      "svc-systems-manager"
+    ],
+    "related_terms": [
+      "trm-immutable-infrastructure",
+      "trm-disaster-recovery"
+    ],
+    "sources": [
+      {
+        "title": "AWS CloudFormation ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "type": "docs",
+        "note": "サービス概要"
+      },
+      {
+        "title": "AWS CloudFormation",
+        "url": "https://aws.amazon.com/cloudformation/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-ami",
+    "term": "AMI (Amazon Machine Image)",
+    "reading": "エーエムアイ",
+    "translation": "Amazon マシンイメージ",
+    "simple_explanation": "サーバーのひな型（コピー元）です。これから同じサーバーをいくつも作れます。",
+    "detailed_explanation": "AMI は、EC2 インスタンスを起動するために必要な情報（ルートボリュームのスナップショット、起動許可、ブロックデバイスマッピングなど）をまとめたテンプレートです。AWS 提供、Marketplace、自作のものを使えます。自作 AMI に OS 設定やアプリを組み込めば、Auto Scaling で素早く同じ構成を増やせます。AMI はリージョン単位のリソースで、別リージョンで使うにはコピーが必要です。アカウント間での共有も可能です。",
+    "examples": [
+      "設定済みサーバーから AMI を作り、起動テンプレートで使う",
+      "DR 用に AMI を別リージョンへコピーしておく"
+    ],
+    "related_services": [
+      "svc-ec2",
+      "svc-ec2-auto-scaling",
+      "svc-ebs"
+    ],
+    "related_terms": [
+      "trm-immutable-infrastructure",
+      "trm-snapshot",
+      "trm-auto-scaling-group",
+      "trm-pilot-light"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 ドキュメント",
+        "url": "https://docs.aws.amazon.com/ec2/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon EC2 サービスページ",
+        "url": "https://aws.amazon.com/ec2/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-auto-scaling-group",
+    "term": "Auto Scaling Group (ASG)",
+    "reading": "オートスケーリング グループ",
+    "translation": "Auto Scaling グループ",
+    "simple_explanation": "サーバーの台数を、忙しさに合わせて自動で増減させるグループです。",
+    "detailed_explanation": "Auto Scaling グループは、EC2 インスタンスを論理的にまとめ、最小・希望・最大の台数を保つ仕組みです。ヘルスチェックで異常なインスタンスを置き換え、複数 AZ に分散して可用性を高めます。スケーリングポリシーで負荷に応じた増減を行えます。ELB と連携し、新しいインスタンスを自動で登録します。起動テンプレートでインスタンスの種類や AMI を指定します。",
+    "examples": [
+      "最小 2・最大 10 台で、CPU 使用率に応じて増減させる",
+      "3 つの AZ に分散して障害に備える"
+    ],
+    "related_services": [
+      "svc-ec2-auto-scaling",
+      "svc-ec2",
+      "svc-elb"
+    ],
+    "related_terms": [
+      "trm-scaling-policy",
+      "trm-horizontal-scaling",
+      "trm-elasticity",
+      "trm-health-check",
+      "trm-ami"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 Auto Scaling ドキュメント",
+        "url": "https://docs.aws.amazon.com/autoscaling/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "AWS Auto Scaling サービスページ",
+        "url": "https://aws.amazon.com/autoscaling/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-scaling-policy",
+    "term": "Scaling Policy",
+    "reading": "スケーリング ポリシー",
+    "translation": "スケーリングポリシー",
+    "simple_explanation": "「どんなとき、どれだけ台数を増やす・減らすか」を決めたルールです。",
+    "detailed_explanation": "スケーリングポリシーは、Auto Scaling が容量をいつどう変えるかを定める設定です。主な種類に、ターゲット追跡（CPU 使用率 50% など目標値を保つ）、ステップ、シンプル、スケジュール、予測スケーリングがあります。多くの場合、設定が簡単なターゲット追跡が推奨されます。アクセス増の時間が分かっているならスケジュール、周期的な傾向なら予測スケーリングが向きます。クールダウンやウォームアップで急な増減の繰り返しを防ぎます。",
+    "examples": [
+      "平均 CPU 使用率 50% を保つターゲット追跡を設定する",
+      "毎朝 9 時の前にスケジュールで台数を増やす"
+    ],
+    "related_services": [
+      "svc-ec2-auto-scaling",
+      "svc-cloudwatch"
+    ],
+    "related_terms": [
+      "trm-auto-scaling-group",
+      "trm-elasticity",
+      "trm-horizontal-scaling"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 Auto Scaling ドキュメント",
+        "url": "https://docs.aws.amazon.com/autoscaling/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "AWS Auto Scaling サービスページ",
+        "url": "https://aws.amazon.com/autoscaling/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-spot-instance",
+    "term": "Spot Instance",
+    "reading": "スポット インスタンス",
+    "translation": "スポットインスタンス",
+    "simple_explanation": "AWS の余っているサーバーを大幅に安く借りる方法です。ただし、急に返してと言われることがあります。",
+    "detailed_explanation": "スポットインスタンスは、AWS の空き EC2 容量を、オンデマンドより大幅に安い価格で利用できる購入オプションです。AWS が容量を必要とすると中断され、事前に 2 分前の通知が出ます。そのため、中断されても問題ないバッチ処理、データ分析、CI、ステートレスな処理に向きます。複数のインスタンスタイプ・AZ に分散すると中断しにくくなります。止められない重要な処理や、長時間の単一プロセスには不向きです。割引率は変動するため、最新の情報で確認します。",
+    "examples": [
+      "画像の一括変換をスポットで動かして費用を下げる",
+      "EMR や ECS の追加ワーカーにスポットを使う"
+    ],
+    "related_services": [
+      "svc-ec2",
+      "svc-ec2-auto-scaling",
+      "svc-batch",
+      "svc-emr"
+    ],
+    "related_terms": [
+      "trm-on-demand",
+      "trm-reserved-instance",
+      "trm-savings-plan",
+      "trm-batch-processing"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 ドキュメント",
+        "url": "https://docs.aws.amazon.com/ec2/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon EC2 サービスページ",
+        "url": "https://aws.amazon.com/ec2/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-reserved-instance",
+    "term": "Reserved Instance (RI)",
+    "reading": "リザーブド インスタンス",
+    "translation": "リザーブドインスタンス（予約）",
+    "simple_explanation": "1 年または 3 年使うと約束して、料金を安くしてもらう買い方です。",
+    "detailed_explanation": "リザーブドインスタンスは、EC2 や RDS などで 1 年または 3 年の利用期間をコミットする代わりに、オンデマンドより割引を受ける仕組みです。スタンダード RI とコンバーティブル RI があり、後者は条件の変更に柔軟です。支払いはすべて前払い・一部前払い・前払いなしから選べます。使用量が安定した常時稼働のシステムに向きます。柔軟性が必要なら Savings Plans が選ばれることも多いです。割引率は最新の公式情報で確認します。",
+    "examples": [
+      "24 時間稼働の DB サーバーに 3 年 RI を購入する",
+      "RDS のリザーブドインスタンスで費用を抑える"
+    ],
+    "related_services": [
+      "svc-ec2",
+      "svc-rds",
+      "svc-savings-plans-ri",
+      "svc-cost-explorer"
+    ],
+    "related_terms": [
+      "trm-savings-plan",
+      "trm-on-demand",
+      "trm-spot-instance"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 ドキュメント",
+        "url": "https://docs.aws.amazon.com/ec2/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon EC2 サービスページ",
+        "url": "https://aws.amazon.com/ec2/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-savings-plan",
+    "term": "Savings Plans",
+    "reading": "セービングス プラン",
+    "translation": "Savings Plans（節約プラン）",
+    "simple_explanation": "「1 時間あたりこれだけ使う」と約束して、料金を安くしてもらう買い方です。",
+    "detailed_explanation": "Savings Plans は、1 年または 3 年の間、1 時間あたり一定額（ドル）を使うとコミットすることで割引を受ける料金モデルです。Compute Savings Plans は EC2 のインスタンスタイプ、リージョン、OS を問わず、Fargate や Lambda にも適用されます。EC2 Instance Savings Plans は特定リージョンのインスタンスファミリーに限る代わりに割引が大きいです。使用量が変わりやすいなら Compute が柔軟です。コミット額を超えた分はオンデマンド料金になります。",
+    "examples": [
+      "インスタンスタイプを変更する可能性があるため Compute Savings Plans を選ぶ",
+      "Cost Explorer の推奨を見てコミット額を決める"
+    ],
+    "related_services": [
+      "svc-savings-plans-ri",
+      "svc-cost-explorer",
+      "svc-ec2",
+      "svc-lambda"
+    ],
+    "related_terms": [
+      "trm-reserved-instance",
+      "trm-on-demand",
+      "trm-spot-instance"
+    ],
+    "sources": [
+      {
+        "title": "Savings Plans ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+        "type": "docs",
+        "note": "Savings Plans 概要"
+      },
+      {
+        "title": "Amazon EC2 ユーザーガイド：リザーブドインスタンス",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
+        "type": "docs",
+        "note": "RI 概要"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  }
+]

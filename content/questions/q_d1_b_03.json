@@ -1,0 +1,655 @@
+[
+  {
+    "id": "q-d1-071",
+    "domain": 1,
+    "task": "1.2",
+    "category": "VPC エンドポイント",
+    "difficulty": "advanced",
+    "question_type": "multiple",
+    "question": "プライベートサブネットのアプリが S3 へゲートウェイ型エンドポイント経由で通信しています。要件は、(1) 会社の S3 バケット以外へ書き込めない、(2) バケット側でもこの VPC エンドポイント以外からのアクセスを拒否する、です。適切な設定を 2つ選択してください。",
+    "choices": [
+      {
+        "id": "A",
+        "text": "バケットポリシーで aws:SourceVpce 条件を使い、指定したエンドポイント以外を拒否する"
+      },
+      {
+        "id": "B",
+        "text": "セキュリティグループにアウトバウンドの S3 バケット名を指定する"
+      },
+      {
+        "id": "C",
+        "text": "NAT ゲートウェイを追加する"
+      },
+      {
+        "id": "D",
+        "text": "エンドポイントポリシーで、許可するバケットのみを指定する"
+      },
+      {
+        "id": "E",
+        "text": "IAM ユーザーのパスワードポリシーを強化する"
+      }
+    ],
+    "correct_answers": [
+      "A",
+      "D"
+    ],
+    "explanation": "エンドポイントポリシー（出口側の制限）とバケットポリシーの aws:SourceVpce（入口側の制限）の組み合わせで、経路を閉じられます。\n\n判断の条件: 2 つ選択、許可バケットのみ、指定エンドポイント以外は拒否。",
+    "choice_explanations": {
+      "A": "バケット側でアクセス元のエンドポイントを条件に指定できます。",
+      "B": "セキュリティグループは IP・ポートで制御し、バケット名は指定できません。",
+      "C": "NAT は経路制限の機能ではなく、要件を満たしません。",
+      "D": "エンドポイントポリシーで、そのエンドポイント経由で使える操作や対象を制限できます。",
+      "E": "通信経路の制限とは無関係です。"
+    },
+    "key_conditions": [
+      "2 つ選択",
+      "許可バケットのみ",
+      "指定エンドポイント以外は拒否"
+    ],
+    "related_lessons": [
+      "les-d1-vpc-security-design",
+      "les-d1-resource-policies"
+    ],
+    "related_services": [
+      "svc-vpc-endpoints",
+      "svc-s3"
+    ],
+    "related_terms": [
+      "trm-resource-policy"
+    ],
+    "sources": [
+      {
+        "title": "Amazon VPC ドキュメント",
+        "url": "https://docs.aws.amazon.com/vpc/",
+        "type": "docs",
+        "note": "公式ドキュメントの入口ページ"
+      },
+      {
+        "title": "Amazon S3 ドキュメント",
+        "url": "https://docs.aws.amazon.com/s3/",
+        "type": "docs",
+        "note": "公式ドキュメントの入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "q-d1-072",
+    "domain": 1,
+    "task": "1.2",
+    "category": "Network Firewall",
+    "difficulty": "intermediate",
+    "question_type": "single",
+    "question": "VPC から外向きの HTTPS 通信を、許可したドメイン名（例: 特定の更新サーバー）だけに制限し、IPS による検査もしたい。セキュリティグループでは実現できない条件です。適切なサービスはどれですか。",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Amazon Macie"
+      },
+      {
+        "id": "B",
+        "text": "セキュリティグループ"
+      },
+      {
+        "id": "C",
+        "text": "ネットワーク ACL"
+      },
+      {
+        "id": "D",
+        "text": "AWS Network Firewall"
+      }
+    ],
+    "correct_answers": [
+      "D"
+    ],
+    "explanation": "ドメイン名での制限や IPS が必要なら Network Firewall です。SG・NACL は L3/L4 の制御です。\n\n判断の条件: ドメイン名で制限、IPS、SG では実現できない。",
+    "choice_explanations": {
+      "A": "S3 の機密データ検出用で、通信制御は行いません。",
+      "B": "IP・ポート・プロトコルで制御します。ドメイン名での制限や IPS の機能はありません。",
+      "C": "サブネット単位の IP・ポートの許可・拒否で、ドメイン名では制限できません。",
+      "D": "VPC 向けのマネージドなファイアウォールで、ステートフルなドメイン名フィルタリングや IPS などに対応します。"
+    },
+    "key_conditions": [
+      "ドメイン名で制限",
+      "IPS",
+      "SG では実現できない"
+    ],
+    "related_lessons": [
+      "les-d1-vpc-security-design"
+    ],
+    "related_services": [
+      "svc-network-firewall",
+      "svc-security-groups-nacl"
+    ],
+    "related_terms": [
+      "trm-firewall"
+    ],
+    "sources": [
+      {
+        "title": "AWS Network Firewall ドキュメント",
+        "url": "https://docs.aws.amazon.com/network-firewall/",
+        "type": "docs",
+        "note": "公式ドキュメントの入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "q-d1-073",
+    "domain": 1,
+    "task": "1.2",
+    "category": "Firewall Manager",
+    "difficulty": "intermediate",
+    "question_type": "single",
+    "question": "Organizations 配下の全アカウントに、WAF ルールとセキュリティグループのポリシーを一括で適用・維持し、新しいアカウントにも自動で適用したい。最も適切なサービスはどれですか。",
+    "choices": [
+      {
+        "id": "A",
+        "text": "AWS Artifact"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Inspector"
+      },
+      {
+        "id": "C",
+        "text": "各アカウントの管理者が WAF を個別に設定する"
+      },
+      {
+        "id": "D",
+        "text": "AWS Firewall Manager"
+      }
+    ],
+    "correct_answers": [
+      "D"
+    ],
+    "explanation": "「組織全体にファイアウォール系ポリシーを一括適用」は Firewall Manager です（Organizations と AWS Config の利用が前提）。",
+    "choice_explanations": {
+      "A": "文書の入手先で、ポリシー適用の機能はありません。",
+      "B": "脆弱性スキャン用で、ファイアウォールポリシーの一括適用はしません。",
+      "C": "一貫性を保ちにくく、新規アカウントへの自動適用もできません。",
+      "D": "組織全体で WAF、Shield Advanced、セキュリティグループ、Network Firewall などのポリシーを一元管理します。"
+    },
+    "key_conditions": [
+      "全アカウントに一括適用",
+      "新規アカウントにも自動"
+    ],
+    "related_lessons": [
+      "les-d1-vpc-security-design",
+      "les-d1-multi-account"
+    ],
+    "related_services": [
+      "svc-waf",
+      "svc-organizations",
+      "svc-network-firewall"
+    ],
+    "related_terms": [
+      "trm-firewall"
+    ],
+    "sources": [
+      {
+        "title": "AWS Network Firewall ドキュメント",
+        "url": "https://docs.aws.amazon.com/network-firewall/",
+        "type": "docs",
+        "note": "公式ドキュメントの入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "q-d1-074",
+    "domain": 1,
+    "task": "1.2",
+    "category": "Network Firewall",
+    "difficulty": "advanced",
+    "question_type": "single",
+    "question": "複数 VPC を Transit Gateway で接続しています。要件は、(1) すべての VPC 間通信と外向き通信を 1 か所で検査する、(2) 検査用の仮想アプライアンス（EC2）の運用は避けたい、(3) 検査ルールは AWS のマネージドなものを使いたい、です。最も適切な構成はどれですか。",
+    "choices": [
+      {
+        "id": "A",
+        "text": "各 VPC の EC2 にホスト型ファイアウォールソフトを導入する"
+      },
+      {
+        "id": "B",
+        "text": "セキュリティグループだけで VPC 間を制御する"
+      },
+      {
+        "id": "C",
+        "text": "VPC ピアリングを全 VPC 間で網状に張る"
+      },
+      {
+        "id": "D",
+        "text": "検査用 VPC に AWS Network Firewall を置き、Transit Gateway のルートで通信を集約して検査する"
+      }
+    ],
+    "correct_answers": [
+      "D"
+    ],
+    "explanation": "Transit Gateway ＋ Network Firewall の集中検査は定番構成です。マネージドを要件にしている点が決め手です。\n\n判断の条件: 全通信を集中検査、アプライアンス運用を避ける、マネージドなルール。",
+    "choice_explanations": {
+      "A": "運用が増え、(1) の一元検査にもなりません。",
+      "B": "高度な検査や集中検査はできません。",
+      "C": "検査の集中点がなく、ピアリングは推移的ルーティングもできません。",
+      "D": "マネージドで可用性を AWS が担い、集中検査（インスペクション VPC）の構成が取れます。"
+    },
+    "key_conditions": [
+      "全通信を集中検査",
+      "アプライアンス運用を避ける",
+      "マネージドなルール"
+    ],
+    "related_lessons": [
+      "les-d1-vpc-security-design"
+    ],
+    "related_services": [
+      "svc-network-firewall",
+      "svc-transit-gateway"
+    ],
+    "related_terms": [
+      "trm-transit-hub"
+    ],
+    "sources": [
+      {
+        "title": "AWS Network Firewall ドキュメント",
+        "url": "https://docs.aws.amazon.com/network-firewall/",
+        "type": "docs",
+        "note": "公式ドキュメントの入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "q-d1-075",
+    "domain": 1,
+    "task": "1.2",
+    "category": "セキュアなアクセス",
+    "difficulty": "advanced",
+    "question_type": "single",
+    "question": "プライベートサブネットの EC2 に管理者が SSH 相当の操作をしたい。要件は、(1) 踏み台サーバーを置かない、(2) インバウンドの 22 番ポートを開けない、(3) 操作の記録を残す、(4) IAM で誰が接続できるか制御する、です。最も適切な方法はどれですか。",
+    "choices": [
+      {
+        "id": "A",
+        "text": "セキュリティグループで 22 番ポートを全世界に開放する"
+      },
+      {
+        "id": "B",
+        "text": "EC2 にパブリック IP を付けてキーペアで接続する"
+      },
+      {
+        "id": "C",
+        "text": "パブリックサブネットに踏み台 EC2 を構築する"
+      },
+      {
+        "id": "D",
+        "text": "Systems Manager Session Manager を使う"
+      }
+    ],
+    "correct_answers": [
+      "D"
+    ],
+    "explanation": "Session Manager は「踏み台なし・ポート開放なし・IAM 制御・ログ記録」に強いです。条件の列挙が決め手です。\n\n判断の条件: 踏み台なし、22 番ポート閉鎖、操作ログ、IAM で制御。",
+    "choice_explanations": {
+      "A": "(2) に反し、安全でもありません。",
+      "B": "(2) に反し、IAM での制御と記録の要件も満たしません。",
+      "C": "(1) に反します。",
+      "D": "SSM エージェントと IAM で接続を制御し、ポート開放や踏み台が不要です。セッションのログも残せます。"
+    },
+    "key_conditions": [
+      "踏み台なし",
+      "22 番ポート閉鎖",
+      "操作ログ",
+      "IAM で制御"
+    ],
+    "related_lessons": [
+      "les-d1-vpc-security-design"
+    ],
+    "related_services": [
+      "svc-systems-manager",
+      "svc-ec2"
+    ],
+    "related_terms": [
+      "trm-principle-of-least-privilege"
+    ],
+    "sources": [
+      {
+        "title": "AWS Systems Manager Session Manager",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html",
+        "type": "docs",
+        "note": "踏み台不要・ポート開放不要・セッションログ"
+      },
+      {
+        "title": "Session Manager のログ記録",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-logging.html",
+        "type": "docs",
+        "note": "セッションの監査ログ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "q-d1-076",
+    "domain": 1,
+    "task": "1.3",
+    "category": "KMS",
+    "difficulty": "beginner",
+    "question_type": "single",
+    "question": "あるチームは、暗号鍵を使えるユーザーを鍵ポリシーで細かく決め、鍵の使用履歴を CloudTrail で確認し、自分たちで鍵の有効化・無効化も管理したい。どの種類の鍵を選びますか。",
+    "choices": [
+      {
+        "id": "A",
+        "text": "AWS 所有のキー"
+      },
+      {
+        "id": "B",
+        "text": "AWS KMS のカスタマー管理キー（顧客管理キー）"
+      },
+      {
+        "id": "C",
+        "text": "暗号化しない"
+      },
+      {
+        "id": "D",
+        "text": "EC2 のキーペアで S3 を暗号化する"
+      }
+    ],
+    "correct_answers": [
+      "B"
+    ],
+    "explanation": "「鍵のアクセス制御を自分で決めたい」「使用履歴を監査したい」と書かれていたら、顧客管理キーを選びます。AWS マネージドキーは AWS がポリシーを管理します。",
+    "choice_explanations": {
+      "A": "AWS が内部で管理し、利用者はポリシーの変更や使用履歴の確認ができません。",
+      "B": "鍵ポリシー、有効・無効、ローテーション設定などを自分で管理でき、使用は CloudTrail に記録されます。",
+      "C": "要件は暗号鍵の管理・監査であり、暗号化しないことは条件に反します。",
+      "D": "キーペアは SSH 接続用で、データ暗号化の鍵管理には使いません。"
+    },
+    "key_conditions": [
+      "鍵ポリシーで細かく制御",
+      "鍵の使用履歴を監査",
+      "鍵のライフサイクルを自分で管理"
+    ],
+    "related_lessons": [
+      "les-d1-kms-encryption"
+    ],
+    "related_services": [
+      "svc-kms"
+    ],
+    "related_terms": [
+      "trm-cmk",
+      "trm-key-management"
+    ],
+    "sources": [
+      {
+        "title": "AWS Key Management Service ドキュメント",
+        "url": "https://docs.aws.amazon.com/kms/",
+        "type": "docs",
+        "note": "公式ドキュメントの入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "q-d1-077",
+    "domain": 1,
+    "task": "1.3",
+    "category": "KMS",
+    "difficulty": "beginner",
+    "question_type": "single",
+    "question": "コンプライアンスの要件で、顧客管理キーの鍵素材を定期的に更新する必要があります。アプリ側の変更や、既存データの再暗号化はしたくありません。最も適切な方法はどれですか。",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1 年ごとに新しい CMK を作り、アプリの設定を手動で書き換える"
+      },
+      {
+        "id": "B",
+        "text": "KMS の自動キーローテーションを有効にする"
+      },
+      {
+        "id": "C",
+        "text": "鍵を削除して作り直す"
+      },
+      {
+        "id": "D",
+        "text": "IAM ユーザーのパスワードを定期変更する"
+      }
+    ],
+    "correct_answers": [
+      "B"
+    ],
+    "explanation": "自動ローテーションは、鍵素材を更新しつつ過去データの復号も可能にします。ローテーションの周期や設定は最新の公式ドキュメントで確認してください。\n\n判断の条件: 鍵素材を定期更新、アプリ変更なし、再暗号化なし。",
+    "choice_explanations": {
+      "A": "運用負荷が大きく、アプリの変更が必要になります。",
+      "B": "鍵素材が更新されても、キー ID や ARN は変わらず、過去の暗号文も復号できます。アプリの変更は不要です。",
+      "C": "削除すると、その鍵で暗号化したデータが復号できなくなります。",
+      "D": "ユーザーのパスワードと KMS の鍵素材のローテーションは無関係です。"
+    },
+    "key_conditions": [
+      "鍵素材を定期更新",
+      "アプリ変更なし",
+      "再暗号化なし"
+    ],
+    "related_lessons": [
+      "les-d1-kms-encryption"
+    ],
+    "related_services": [
+      "svc-kms"
+    ],
+    "related_terms": [
+      "trm-key-rotation"
+    ],
+    "sources": [
+      {
+        "title": "AWS Key Management Service ドキュメント",
+        "url": "https://docs.aws.amazon.com/kms/",
+        "type": "docs",
+        "note": "公式ドキュメントの入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "q-d1-078",
+    "domain": 1,
+    "task": "1.3",
+    "category": "KMS",
+    "difficulty": "intermediate",
+    "question_type": "single",
+    "question": "開発者の IAM ポリシーには kms:Decrypt を許可しているのに、特定の顧客管理キーで暗号化されたデータの復号が AccessDenied になります。そのキーのキーポリシーは、特定のロールだけを許可する内容に変更されていました。原因として最も可能性が高いものはどれですか。",
+    "choices": [
+      {
+        "id": "A",
+        "text": "暗号化されたデータは 1 回しか復号できないから"
+      },
+      {
+        "id": "B",
+        "text": "復号は常にルートユーザーでしかできないから"
+      },
+      {
+        "id": "C",
+        "text": "KMS は IAM ポリシーを読み込まない設計だから"
+      },
+      {
+        "id": "D",
+        "text": "キーポリシーがそのユーザーを許可しておらず、IAM ポリシーを有効にする記述もないため"
+      }
+    ],
+    "correct_answers": [
+      "D"
+    ],
+    "explanation": "KMS では「キーポリシー」が基本です。キーポリシーがアカウントの IAM ポリシーでの許可を認める場合にのみ、IAM ポリシーが効きます。他のサービスと違う点として覚えます。",
+    "choice_explanations": {
+      "A": "回数制限はありません。",
+      "B": "ルートユーザー専用ではありません。",
+      "C": "キーポリシーが IAM の許可を有効にしていれば IAM ポリシーも使えます。",
+      "D": "KMS はキーポリシーが必須の入口です。キーポリシーが許可するか、IAM ポリシーでの許可を有効にしていないと、IAM ポリシーだけでは使えません。"
+    },
+    "key_conditions": [
+      "IAM に kms:Decrypt あり",
+      "キーポリシーが限定的"
+    ],
+    "related_lessons": [
+      "les-d1-kms-encryption",
+      "les-d1-resource-policies"
+    ],
+    "related_services": [
+      "svc-kms",
+      "svc-iam"
+    ],
+    "related_terms": [
+      "trm-resource-policy"
+    ],
+    "sources": [
+      {
+        "title": "AWS Key Management Service ドキュメント",
+        "url": "https://docs.aws.amazon.com/kms/",
+        "type": "docs",
+        "note": "公式ドキュメントの入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "q-d1-079",
+    "domain": 1,
+    "task": "1.3",
+    "category": "KMS",
+    "difficulty": "intermediate",
+    "question_type": "multiple",
+    "question": "アカウント A の顧客管理キーを、アカウント B の EC2 上のアプリが使って暗号化・復号できるようにしたい。必要な設定を 2つ選択してください。",
+    "choices": [
+      {
+        "id": "A",
+        "text": "S3 バケットポリシーだけを変更する"
+      },
+      {
+        "id": "B",
+        "text": "アカウント B にキーを手作業でコピーして保存する"
+      },
+      {
+        "id": "C",
+        "text": "アカウント A のキーポリシーで、アカウント B（または B のロール）に必要な KMS 操作を許可する"
+      },
+      {
+        "id": "D",
+        "text": "アカウント B の IAM ポリシーで、アプリのロールにそのキーへの KMS 操作を許可する"
+      },
+      {
+        "id": "E",
+        "text": "アカウント A のルートユーザーのアクセスキーをアプリに渡す"
+      }
+    ],
+    "correct_answers": [
+      "C",
+      "D"
+    ],
+    "explanation": "クロスアカウントの KMS 利用は、キー側のキーポリシーと、利用側の IAM ポリシーの両方で許可します。\n\n判断の条件: 2 つ選択、別アカウントのキーを使用。",
+    "choice_explanations": {
+      "A": "S3 のポリシーだけでは KMS キーの利用許可にはなりません。",
+      "B": "KMS の鍵素材は取り出せません。",
+      "C": "キーを持つアカウント側が、外部アカウントの利用を明示的に許可する必要があります。",
+      "D": "他アカウントのキーを使うには、利用する側の IAM でも許可が必要です。",
+      "E": "最小権限に反し、危険です。"
+    },
+    "key_conditions": [
+      "2 つ選択",
+      "別アカウントのキーを使用"
+    ],
+    "related_lessons": [
+      "les-d1-kms-encryption",
+      "les-d1-sts-cross-account"
+    ],
+    "related_services": [
+      "svc-kms",
+      "svc-iam"
+    ],
+    "related_terms": [
+      "trm-principle-of-least-privilege"
+    ],
+    "sources": [
+      {
+        "title": "AWS Key Management Service ドキュメント",
+        "url": "https://docs.aws.amazon.com/kms/",
+        "type": "docs",
+        "note": "公式ドキュメントの入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "q-d1-080",
+    "domain": 1,
+    "task": "1.3",
+    "category": "KMS",
+    "difficulty": "advanced",
+    "question_type": "single",
+    "question": "東京リージョンの S3 のデータをシンガポールリージョンへ複製し、ディザスタリカバリで使います。要件は、(1) 両リージョンでデータを KMS で暗号化、(2) 障害時に東京のキーに依存せず、シンガポール側だけで復号、(3) 同じキー ID を使う運用にする、です。最も適切な方法はどれですか。",
+    "choices": [
+      {
+        "id": "A",
+        "text": "暗号化を諦めて平文で複製する"
+      },
+      {
+        "id": "B",
+        "text": "KMS のマルチリージョンキーを使い、東京にプライマリ、シンガポールにレプリカキーを作る"
+      },
+      {
+        "id": "C",
+        "text": "東京のシングルリージョンキーをシンガポールから呼び出す"
+      },
+      {
+        "id": "D",
+        "text": "シンガポールのキーに東京の鍵素材をエクスポートして入れる"
+      }
+    ],
+    "correct_answers": [
+      "B"
+    ],
+    "explanation": "リージョンをまたぐ暗号化の DR では、マルチリージョンキーが有力です。「同じキー ID」「リージョン内で復号」が決め手です。\n\n判断の条件: 東京とシンガポール、障害時も単独で復号、同じキー ID。",
+    "choice_explanations": {
+      "A": "(1) に反します。",
+      "B": "同じキー ID と同じ鍵素材を複数リージョンで使えるため、各リージョンで独立して復号できます。",
+      "C": "障害時に東京のキーに依存するため (2) に反します。",
+      "D": "KMS はプレーンな鍵素材を取り出す運用を想定していません。"
+    },
+    "key_conditions": [
+      "東京とシンガポール",
+      "障害時も単独で復号",
+      "同じキー ID"
+    ],
+    "related_lessons": [
+      "les-d1-kms-encryption",
+      "les-f-disaster-recovery-basics"
+    ],
+    "related_services": [
+      "svc-kms",
+      "svc-s3"
+    ],
+    "related_terms": [
+      "trm-multi-region"
+    ],
+    "sources": [
+      {
+        "title": "AWS Key Management Service ドキュメント",
+        "url": "https://docs.aws.amazon.com/kms/",
+        "type": "docs",
+        "note": "公式ドキュメントの入口ページ"
+      },
+      {
+        "title": "Amazon S3 ドキュメント",
+        "url": "https://docs.aws.amazon.com/s3/",
+        "type": "docs",
+        "note": "公式ドキュメントの入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  }
+]

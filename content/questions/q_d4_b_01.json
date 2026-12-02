@@ -1,0 +1,586 @@
+[
+ {
+  "id": "q-d4-034",
+  "domain": 4,
+  "task": "4.3",
+  "category": "DynamoDB",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "ある小さなアプリは DynamoDB を使っています。アクセスは日によって大きく変わり、夜間はほとんどリクエストがなく、時々急に増えます。事前に読み書きの量を予測できません。容量の見積もり作業をせず、使った分だけ支払いたいと考えています。最も適切な容量モードはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "プロビジョンド容量モードで、ピーク時に合わせた RCU/WCU を固定で設定する"
+   },
+   {
+    "id": "B",
+    "text": "プロビジョンド容量モードにして、リザーブドキャパシティを購入する"
+   },
+   {
+    "id": "C",
+    "text": "オンデマンド容量モードを使う"
+   },
+   {
+    "id": "D",
+    "text": "DynamoDB をやめて、常時起動の RDS インスタンスに移行する"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "アクセス量が予測できず、変動が大きく、運用の手間も減らしたい場合は、オンデマンド容量モードが向いています。リクエスト数に応じて課金され、容量計画が不要です。\n\nなお、アクセスが安定していて予測できる場合は、プロビジョンド容量（＋Auto Scaling）のほうが単価が安くなることが多い、という判断の逆条件も覚えておきましょう。",
+  "choice_explanations": {
+   "A": "ピークに合わせて固定すると、普段は使わない容量にも支払うことになり、予測不能な急増には足りなくなる危険もあります。",
+   "B": "リザーブドキャパシティは、一定の容量を長期間使い続けると確約して割引を得る仕組みです。変動が大きく予測できない条件には合いません。",
+   "C": "正解。予測できない変動に自動で対応し、リクエスト分だけ課金されるので条件に合います。",
+   "D": "常時起動の RDS は夜間も instance 料金がかかり、移行の手間も増えます。コスト面でも運用面でも不適切です。"
+  },
+  "key_conditions": [
+   "アクセス量が予測不能で変動が大きい",
+   "容量計画の手間を減らしたい",
+   "使った分だけ支払いたい"
+  ],
+  "related_lessons": [
+   "les-d4-database-cost"
+  ],
+  "related_services": [
+   "svc-dynamodb"
+  ],
+  "related_terms": [
+   "trm-capacity-unit",
+   "trm-on-demand"
+  ],
+  "sources": [
+   {
+    "title": "Amazon DynamoDB pricing",
+    "url": "https://aws.amazon.com/dynamodb/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-035",
+  "domain": 4,
+  "task": "4.3",
+  "category": "DynamoDB",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "ある DynamoDB テーブルは、24 時間 365 日ほぼ一定のトラフィックで、日中に少しだけ増える程度です。この傾向は今後 1 年以上続くと確実にわかっています。運用の手間は大きく増やさず、DynamoDB の読み書きコストを最も下げたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "オンデマンド容量モードのまま運用する"
+   },
+   {
+    "id": "B",
+    "text": "プロビジョンド容量モード＋Auto Scaling を使い、ベースラインにはリザーブドキャパシティを検討する"
+   },
+   {
+    "id": "C",
+    "text": "リクエストごとに手動でテーブルを作り直して容量を調整する"
+   },
+   {
+    "id": "D",
+    "text": "DAX を導入して、すべてのリクエストを DAX だけで処理する"
+   }
+  ],
+  "correct_answers": [
+   "B"
+  ],
+  "explanation": "トラフィックが安定して予測できるなら、プロビジョンド容量モードのほうが、オンデマンドより容量あたりの単価が低くなりやすいです。少しの増減には Auto Scaling で対応できます。さらに 1 年以上使い続けることが確実なベースライン分は、リザーブドキャパシティで割引を受けられる場合があります。\n\n予測できない急変動ならオンデマンド、安定していればプロビジョンド、という使い分けが試験の定番です。",
+  "choice_explanations": {
+   "A": "安定したトラフィックには割高になりやすく、コスト最小化の条件に合いません。",
+   "B": "正解。予測可能な負荷に最適で、長期利用が確実な分は割引も使えます。",
+   "C": "テーブルの作り直しは運用負荷が大きく、実用的でも安全でもありません。",
+   "D": "DAX はキャッシュで読み取りを速くする仕組みで、書き込みコストは減りません。また別途の費用もかかります。"
+  },
+  "key_conditions": [
+   "トラフィックはほぼ一定",
+   "1 年以上続くと確実",
+   "運用負荷を増やさずコストを最小化"
+  ],
+  "related_lessons": [
+   "les-d4-database-cost"
+  ],
+  "related_services": [
+   "svc-dynamodb"
+  ],
+  "related_terms": [
+   "trm-capacity-unit",
+   "trm-on-demand",
+   "trm-reserved-instance"
+  ],
+  "sources": [
+   {
+    "title": "Amazon DynamoDB pricing",
+    "url": "https://aws.amazon.com/dynamodb/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-036",
+  "domain": 4,
+  "task": "4.3",
+  "category": "Aurora",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "開発チームのテスト用データベースは、平日の日中だけ使われ、負荷も時間帯によって大きく変わります。インスタンスサイズを細かく管理せず、負荷に合わせて自動で処理能力が増減し、使った分だけ支払う形にしたいと考えています。最も適切な選択肢はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "RDS Multi-AZ 構成の大きなインスタンスを作る"
+   },
+   {
+    "id": "B",
+    "text": "Aurora Serverless v2 を使う"
+   },
+   {
+    "id": "C",
+    "text": "大きなインスタンスクラスの Aurora プロビジョンドクラスターを常時起動する"
+   },
+   {
+    "id": "D",
+    "text": "EC2 に MySQL を自分でインストールして、常時起動する"
+   }
+  ],
+  "correct_answers": [
+   "B"
+  ],
+  "explanation": "Aurora Serverless v2 は、負荷に応じて処理能力（ACU）が細かく自動で増減します。変動が大きく、サイズ管理を避けたい開発・テスト環境に向いています。\n\n常に高い負荷がかかる本番データベースでは、プロビジョンド＋リザーブドインスタンスのほうが安くなる場合もあるため、条件の違いを読み分けましょう。",
+  "choice_explanations": {
+   "A": "Multi-AZ はスタンバイ分も課金され、テスト環境には過剰です。",
+   "B": "正解。負荷に合わせて自動スケールし、サイズ管理が不要という条件に合います。",
+   "C": "ピークに合わせた大きなインスタンスを常時動かすため、使っていない時間にも課金されます。",
+   "D": "EC2 に自分で入れると、パッチやバックアップなどの運用負担が増えます。"
+  },
+  "key_conditions": [
+   "負荷が時間帯で大きく変動",
+   "サイズ管理をしたくない",
+   "テスト用途"
+  ],
+  "related_lessons": [
+   "les-d4-database-cost"
+  ],
+  "related_services": [
+   "svc-aurora"
+  ],
+  "related_terms": [
+   "trm-serverless",
+   "trm-elasticity"
+  ],
+  "sources": [
+   {
+    "title": "Amazon Aurora pricing",
+    "url": "https://aws.amazon.com/rds/aurora/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-037",
+  "domain": 4,
+  "task": "4.3",
+  "category": "RDS",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "本番の RDS for MySQL（db.m 系の特定インスタンスクラス）は、今後 3 年間、24 時間 365 日同じサイズで動かし続ける予定です。エンジンの変更や移行はしません。アプリケーションを変えずに、この RDS の費用を下げたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "RDS リザーブドインスタンスを購入する"
+   },
+   {
+    "id": "B",
+    "text": "RDS で使用するインスタンスにスポットインスタンスを指定する"
+   },
+   {
+    "id": "C",
+    "text": "今のままオンデマンド料金で使い続ける"
+   },
+   {
+    "id": "D",
+    "text": "夜間と週末に毎日手動でインスタンスを停止する"
+   }
+  ],
+  "correct_answers": [
+   "A"
+  ],
+  "explanation": "長期間、同じエンジン・同じインスタンスファミリーで常時使い続けることが確実なら、RDS リザーブドインスタンス（1 年または 3 年の確約）でオンデマンドより大きく割引を受けられます。アプリの変更も不要です。\n\n逆に、使う期間が短い・サイズが変わる可能性が高いなら、確約の少ないオンデマンドのほうが安全です。",
+  "choice_explanations": {
+   "A": "正解。長期の常時稼働が確実なので、確約による割引が最も効果的です。",
+   "B": "RDS ではスポットインスタンスは利用できません。",
+   "C": "割引がなく、長期・常時利用という条件ではもっとも割高になります。",
+   "D": "本番は 24 時間 365 日稼働が条件なので、停止すると要件を満たせません。"
+  },
+  "key_conditions": [
+   "3 年間・24 時間 365 日・同じサイズ",
+   "エンジン変更や移行なし",
+   "アプリ変更なしでコスト削減"
+  ],
+  "related_lessons": [
+   "les-d4-database-cost"
+  ],
+  "related_services": [
+   "svc-rds",
+   "svc-savings-plans-ri"
+  ],
+  "related_terms": [
+   "trm-reserved-instance",
+   "trm-on-demand"
+  ],
+  "sources": [
+   {
+    "title": "Amazon RDS pricing",
+    "url": "https://aws.amazon.com/rds/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-038",
+  "domain": 4,
+  "task": "4.3",
+  "category": "ElastiCache",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "商品カタログを表示する Web アプリで、RDS の CPU 使用率が高くなっています。負荷のほとんどは、同じ商品情報を何度も読む SELECT です。商品情報は数分に 1 回しか変わらず、数十秒程度の古さは許容できます。リードレプリカを何台も追加するより低いコストで、DB の負荷を下げたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "RDS のリードレプリカを大きなインスタンスで 3 台追加する"
+   },
+   {
+    "id": "B",
+    "text": "RDS を Multi-AZ にして、スタンバイから読み取る"
+   },
+   {
+    "id": "C",
+    "text": "RDS のインスタンスクラスを 1 段階ずつ大きくし続ける"
+   },
+   {
+    "id": "D",
+    "text": "RDS の前に ElastiCache を置き、頻繁に読まれる結果をキャッシュする"
+   }
+  ],
+  "correct_answers": [
+   "D"
+  ],
+  "explanation": "同じデータの繰り返し読み取りが多く、少し古くても許されるなら、ElastiCache でキャッシュするのが安くて効果的です。キャッシュは DB へのクエリ自体を減らします。リードレプリカは台数分のインスタンス費用がかかります。\n\nただし、常に最新の値が必須の読み取りや、毎回違う複雑なクエリが多い場合はキャッシュの効果が小さく、リードレプリカが向きます。",
+  "choice_explanations": {
+   "A": "台数分のインスタンス費用が増え、条件の「より低いコスト」に反します。",
+   "B": "標準的な Multi-AZ のスタンバイは読み取りには使えません。負荷は下がりません。",
+   "C": "サイズを上げ続けると費用が増え、根本的な読み取り削減にはなりません。",
+   "D": "正解。同じ読み取りが多く、少し古くてよいという条件にキャッシュが合っています。"
+  },
+  "key_conditions": [
+   "同じ SELECT の繰り返しが中心",
+   "数十秒の古さは許容",
+   "リードレプリカ複数台よりコストを下げる"
+  ],
+  "related_lessons": [
+   "les-d4-database-cost"
+  ],
+  "related_services": [
+   "svc-elasticache",
+   "svc-rds"
+  ],
+  "related_terms": [
+   "trm-in-memory-cache",
+   "trm-read-replica"
+  ],
+  "sources": [
+   {
+    "title": "Amazon ElastiCache pricing",
+    "url": "https://aws.amazon.com/elasticache/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   },
+   {
+    "title": "Amazon RDS pricing",
+    "url": "https://aws.amazon.com/rds/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-039",
+  "domain": 4,
+  "task": "4.3",
+  "category": "RDS",
+  "difficulty": "intermediate",
+  "question_type": "multiple",
+  "question": "開発・テスト用の RDS for PostgreSQL のコストを下げたいと考えています。平日の営業時間外はまったく使われず、可用性や本番並みの性能は求められていません。コスト削減に有効な方法を2つ選択してください。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "シングル AZ・小さめのインスタンスクラスにする"
+   },
+   {
+    "id": "B",
+    "text": "営業時間外は RDS インスタンスを停止する"
+   },
+   {
+    "id": "C",
+    "text": "すべてのテスト DB でプロビジョンド IOPS を最大に設定する"
+   },
+   {
+    "id": "D",
+    "text": "開発 DB でも 3 年全前払いのリザーブドインスタンスを購入する"
+   },
+   {
+    "id": "E",
+    "text": "可用性を高めるために、すべての開発 DB を Multi-AZ 構成にする"
+   }
+  ],
+  "correct_answers": [
+   "A",
+   "B"
+  ],
+  "explanation": "停止中のインスタンスにはインスタンス時間分の課金がありません（ストレージ等は別途課金されます）。また、可用性や性能を求められない開発環境は、シングル AZ・小さいサイズで十分です。\n\n停止の自動再開期間など細かな仕様は最新の公式ドキュメントで確認しましょう。",
+  "choice_explanations": {
+   "A": "正解。要件に見合った最小構成にすることはコスト最適化の基本です。",
+   "B": "正解。使わない時間の稼働費用を避けられます。",
+   "C": "高い性能は求められていないので、過剰な費用になります。",
+   "D": "使わない時間が長い環境で長期確約をすると、使わない分も支払うことになります。",
+   "E": "スタンバイ分も課金され、可用性は不要という条件に反します。"
+  },
+  "key_conditions": [
+   "営業時間外は未使用",
+   "可用性・本番並みの性能は不要",
+   "コスト削減が目的"
+  ],
+  "related_lessons": [
+   "les-d4-database-cost"
+  ],
+  "related_services": [
+   "svc-rds"
+  ],
+  "related_terms": [
+   "trm-on-demand"
+  ],
+  "sources": [
+   {
+    "title": "Amazon RDS pricing",
+    "url": "https://aws.amazon.com/rds/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-040",
+  "domain": 4,
+  "task": "4.3",
+  "category": "RDS",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "ある RDS for MySQL のシステムを廃止します。監査のため、廃止後 3 年間はデータを復元できる状態で残す必要があります。ただし復元が必要になることはまれで、廃止後に DB インスタンスを動かし続けるコストは避けたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "リードレプリカを 1 台残しておく"
+   },
+   {
+    "id": "B",
+    "text": "自動バックアップの保持期間を最大に設定して、インスタンスだけ削除する"
+   },
+   {
+    "id": "C",
+    "text": "インスタンスを削除する前に手動スナップショットを取得して保管する"
+   },
+   {
+    "id": "D",
+    "text": "インスタンスを停止したまま 3 年間置いておく"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "手動スナップショットは、インスタンスを削除しても残り、ストレージ分だけの課金で済みます。必要になったときにスナップショットから復元できます。\n\n自動バックアップはインスタンスを削除すると（保持を選ばない限り）一緒に消えるうえ、保持期間にも上限があるため、長期保管には向きません。",
+  "choice_explanations": {
+   "A": "リードレプリカはインスタンスとして稼働し続けるため、コストを避けたい条件に反します。",
+   "B": "自動バックアップの保持期間には上限があり、インスタンス削除時の扱いにも注意が必要です。3 年保持の条件に合いません。",
+   "C": "正解。インスタンス費用なしで長期保管でき、復元もできます。",
+   "D": "停止したインスタンスは一定期間後に自動で再起動されることがあり、ストレージ料金もかかり続けます。"
+  },
+  "key_conditions": [
+   "廃止後も 3 年データを保持",
+   "復元はまれ",
+   "稼働インスタンスのコストは避ける"
+  ],
+  "related_lessons": [
+   "les-d4-db-backup-retention"
+  ],
+  "related_services": [
+   "svc-rds",
+   "svc-backup"
+  ],
+  "related_terms": [
+   "trm-snapshot"
+  ],
+  "sources": [
+   {
+    "title": "Amazon RDS pricing",
+    "url": "https://aws.amazon.com/rds/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-041",
+  "domain": 4,
+  "task": "4.3",
+  "category": "RDS",
+  "difficulty": "beginner",
+  "question_type": "multiple",
+  "question": "開発用 RDS の自動バックアップ保持期間が上限に近い日数に設定されています。実際には、直近 3 日以内の時点に戻せれば十分です。また、不要になった古い手動スナップショットが大量に残っています。バックアップ関連のコストを下げるために有効な方法を2つ選択してください。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "自動バックアップの保持期間を 3 日程度に短縮する"
+   },
+   {
+    "id": "B",
+    "text": "リードレプリカを追加してバックアップ代わりにする"
+   },
+   {
+    "id": "C",
+    "text": "自動バックアップを完全に無効にする"
+   },
+   {
+    "id": "D",
+    "text": "不要な古い手動スナップショットを削除する"
+   },
+   {
+    "id": "E",
+    "text": "スナップショットを別リージョンにもコピーして冗長化する"
+   }
+  ],
+  "correct_answers": [
+   "A",
+   "D"
+  ],
+  "explanation": "必要な復元期間に合わせて保持期間を短くし、不要なスナップショットを削除すれば、バックアップストレージの料金が減ります。\n\n自動バックアップを無効にすると、特定の時点への復元（ポイントインタイムリカバリ）ができなくなり、直近 3 日に戻せる要件を満たせません。",
+  "choice_explanations": {
+   "A": "正解。必要な期間に合わせることで、保管量が減ります。",
+   "B": "レプリカは稼働インスタンスの費用がかかり、バックアップの代わりにもなりません。",
+   "C": "復元要件を満たせなくなるので不適切です。",
+   "D": "正解。使わないスナップショットのストレージ料金を直接減らせます。",
+   "E": "コピー先でもストレージ料金や転送料金が増えます。"
+  },
+  "key_conditions": [
+   "戻せるのは直近 3 日で十分",
+   "不要な古いスナップショットが多数",
+   "バックアップコストの削減"
+  ],
+  "related_lessons": [
+   "les-d4-db-backup-retention"
+  ],
+  "related_services": [
+   "svc-rds",
+   "svc-backup"
+  ],
+  "related_terms": [
+   "trm-snapshot"
+  ],
+  "sources": [
+   {
+    "title": "Amazon RDS pricing",
+    "url": "https://aws.amazon.com/rds/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-042",
+  "domain": 4,
+  "task": "4.3",
+  "category": "Athena",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "S3 に貯めた大量のログを、月に数回だけ SQL で調査します。常時のクエリはなく、サーバーの管理もしたくありません。使ったときだけ、スキャンしたデータ量に応じて支払う形にして、最もコストを抑えたいと考えています。最も適切な選択肢はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "S3 のデータに Athena で直接クエリする"
+   },
+   {
+    "id": "B",
+    "text": "大きな RDS インスタンスにログを取り込んで SQL を実行する"
+   },
+   {
+    "id": "C",
+    "text": "常時起動の Redshift クラスターを作ってログを取り込む"
+   },
+   {
+    "id": "D",
+    "text": "EMR クラスターを常時起動しておく"
+   }
+  ],
+  "correct_answers": [
+   "A"
+  ],
+  "explanation": "たまにしか実行しないアドホックな分析では、サーバーレスの Athena が最も低コストです。S3 のデータにそのまま SQL を実行でき、スキャンしたデータ量に応じた課金です。\n\n毎日・大量にクエリが走り続ける場合は、Redshift のようなデータウェアハウスのほうが向きます。",
+  "choice_explanations": {
+   "A": "正解。使ったときだけ課金され、管理も不要です。",
+   "B": "取り込み作業が必要で、インスタンスも常時課金されます。",
+   "C": "常時起動のクラスター費用がかかります。クエリが少ない条件では割高です。",
+   "D": "クラスターを常時起動すると、使っていない時間にも課金されます。"
+  },
+  "key_conditions": [
+   "月に数回のクエリ",
+   "サーバー管理をしたくない",
+   "コスト最小"
+  ],
+  "related_lessons": [
+   "les-d4-database-cost"
+  ],
+  "related_services": [
+   "svc-athena",
+   "svc-redshift"
+  ],
+  "related_terms": [
+   "trm-olap"
+  ],
+  "sources": [
+   {
+    "title": "Amazon Athena pricing",
+    "url": "https://aws.amazon.com/athena/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   },
+   {
+    "title": "Amazon Redshift pricing",
+    "url": "https://aws.amazon.com/redshift/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ }
+]

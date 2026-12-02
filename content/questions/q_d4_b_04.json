@@ -1,0 +1,526 @@
+[
+ {
+  "id": "q-d4-059",
+  "domain": 4,
+  "task": "4.4",
+  "category": "Global Accelerator",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "世界中のプレイヤーが UDP を使うオンラインゲームのサーバーに接続します。固定の IP アドレス（Anycast）が必要で、リージョン障害時には素早く別リージョンへ切り替える必要があります。静的コンテンツのキャッシュは目的ではありません。この要件を満たす最適なサービスはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "Amazon Route 53 の加重ルーティングのみ"
+   },
+   {
+    "id": "B",
+    "text": "S3 Transfer Acceleration"
+   },
+   {
+    "id": "C",
+    "text": "Amazon CloudFront"
+   },
+   {
+    "id": "D",
+    "text": "AWS Global Accelerator"
+   }
+  ],
+  "correct_answers": [
+   "D"
+  ],
+  "explanation": "Global Accelerator は、固定の Anycast IP アドレスを提供し、TCP/UDP の通信を AWS のグローバルネットワーク経由で最適なエンドポイントへ送ります。ヘルスチェックによる高速なフェイルオーバーもできます。コストは時間料金とデータ転送料金がかかります。\n\nCloudFront は主に HTTP(S) のコンテンツ配信とキャッシュ向けです。",
+  "choice_explanations": {
+   "A": "DNS ベースの切り替えは、キャッシュの影響で切り替えが遅く、固定 IP の要件も満たしません。",
+   "B": "S3 へのアップロード高速化のサービスで、ゲームサーバーには使えません。",
+   "C": "UDP のゲーム通信や固定 IP の要件に向きません。",
+   "D": "正解。UDP と固定 Anycast IP、素早いフェイルオーバーに対応します。"
+  },
+  "key_conditions": [
+   "UDP のゲーム通信",
+   "固定の Anycast IP が必要",
+   "リージョン障害時の素早い切り替え"
+  ],
+  "related_lessons": [
+   "les-d4-connectivity-cdn-cost"
+  ],
+  "related_services": [
+   "svc-global-accelerator",
+   "svc-cloudfront"
+  ],
+  "related_terms": [
+   "trm-anycast"
+  ],
+  "sources": [
+   {
+    "title": "AWS Global Accelerator pricing",
+    "url": "https://aws.amazon.com/global-accelerator/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   },
+   {
+    "title": "Amazon CloudFront pricing",
+    "url": "https://aws.amazon.com/cloudfront/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-060",
+  "domain": 4,
+  "task": "4.2",
+  "category": "Purchasing Options",
+  "difficulty": "advanced",
+  "question_type": "multiple",
+  "question": "ある Web システムは、常に必要な最低限の EC2 容量（ベースライン）が 3 年間続きます。ときどき予測できないスパイクがあり、さらに夜間に中断されてもよいバッチ処理を実行します。各ワークロードに最もコスト効率の高い購入オプションを組み合わせたいと考えています。適切な組み合わせを3つ選択してください。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "中断されてもよいバッチ処理には、スポットインスタンスを使う"
+   },
+   {
+    "id": "B",
+    "text": "ベースライン分には、Savings Plans またはリザーブドインスタンスを使う"
+   },
+   {
+    "id": "C",
+    "text": "ベースライン分には、スポットインスタンスを使う"
+   },
+   {
+    "id": "D",
+    "text": "スパイク分にも、3 年全前払いの確約を購入する"
+   },
+   {
+    "id": "E",
+    "text": "予測できないスパイク分には、オンデマンドインスタンスを使う"
+   }
+  ],
+  "correct_answers": [
+   "A",
+   "B",
+   "E"
+  ],
+  "explanation": "安定した長期の使用量は確約（Savings Plans/RI）で割引を受けます。中断に耐える処理はスポットで大幅な割引を受けます。予測できない変動分はオンデマンドで柔軟に対応します。\n\nスポットはいつでも中断されるため、常に必要なベースラインには向きません。",
+  "choice_explanations": {
+   "A": "正解。中断可能な処理に最適です。",
+   "B": "正解。長期で安定した使用量に最適です。",
+   "C": "スポットは中断され得るため、常に必要なベースラインには向きません。",
+   "D": "スパイクは頻度が不明で、確約すると使わない分の費用が無駄になります。",
+   "E": "正解。予測不能な増加には柔軟なオンデマンドが向きます。"
+  },
+  "key_conditions": [
+   "ベースラインは 3 年続く",
+   "スパイクは予測できない",
+   "バッチは中断可能"
+  ],
+  "related_lessons": [
+   "les-d4-purchasing-options",
+   "les-d4-compute-cost"
+  ],
+  "related_services": [
+   "svc-ec2",
+   "svc-savings-plans-ri"
+  ],
+  "related_terms": [
+   "trm-spot-instance",
+   "trm-savings-plan",
+   "trm-on-demand"
+  ],
+  "sources": [
+   {
+    "title": "Amazon EC2 pricing",
+    "url": "https://aws.amazon.com/ec2/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-061",
+  "domain": 4,
+  "task": "4.1",
+  "category": "S3",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "アプリのログを S3 に保存しています。作成から 30 日間は頻繁に検索し、その後はほとんど読みません。法令で 7 年間保管が必要で、取り出しが必要なときは 12 時間以内に取り出せれば十分です。ストレージコストを最小にしたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "最初から S3 Glacier Deep Archive に保存する"
+   },
+   {
+    "id": "B",
+    "text": "S3 Standard のまま 7 年間保管する"
+   },
+   {
+    "id": "C",
+    "text": "ライフサイクルルールで、30 日後に S3 Glacier Deep Archive へ移行する"
+   },
+   {
+    "id": "D",
+    "text": "ライフサイクルルールで、30 日後に S3 One Zone-IA へ移行する"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "初めの 30 日は頻繁に使うので Standard に置き、その後はライフサイクルルールで、最も低コストなアーカイブである Deep Archive へ移します。12 時間以内の取り出しで足りる、という条件に合います。\n\nDeep Archive には最低保管期間や取り出し料金があるため、頻繁に読む期間は避けます。",
+  "choice_explanations": {
+   "A": "最初の 30 日間は頻繁に検索するため、取り出しに時間と料金がかかり、条件に合いません。",
+   "B": "7 年間、アクセスしないデータに高い単価を払い続けます。",
+   "C": "正解。最初の 30 日は高速に、その後は最小コストの保存になります。",
+   "D": "One Zone-IA は単一 AZ に保存し、7 年の長期保管としては Deep Archive より高く、耐障害性も劣ります。"
+  },
+  "key_conditions": [
+   "30 日間は頻繁に検索",
+   "その後はまれ・7 年保管",
+   "取り出しは 12 時間以内でよい",
+   "コスト最小"
+  ],
+  "related_lessons": [
+   "les-d4-s3-storage-classes-lifecycle"
+  ],
+  "related_services": [
+   "svc-s3",
+   "svc-s3-glacier"
+  ],
+  "related_terms": [
+   "trm-lifecycle-policy"
+  ],
+  "sources": [
+   {
+    "title": "Amazon S3 pricing",
+    "url": "https://aws.amazon.com/s3/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-062",
+  "domain": 4,
+  "task": "4.1",
+  "category": "S3",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "S3 に大量のデータがあります。アクセス頻度はオブジェクトごとにバラバラで予測できず、変わることもあります。取り出しは常にミリ秒で行える必要があり、ライフサイクルルールの調整や、取り出し料金の心配はしたくありません。コストを自動で最適化したいと考えています。最も適切なストレージクラスはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "S3 Glacier Flexible Retrieval"
+   },
+   {
+    "id": "B",
+    "text": "S3 Intelligent-Tiering"
+   },
+   {
+    "id": "C",
+    "text": "S3 Standard"
+   },
+   {
+    "id": "D",
+    "text": "S3 One Zone-IA"
+   }
+  ],
+  "correct_answers": [
+   "B"
+  ],
+  "explanation": "アクセスパターンが予測できない、ミリ秒の取り出しが必要、取り出し料金を気にしたくない、という条件は S3 Intelligent-Tiering に合います。アクセスに応じて自動で階層を移動します（対象オブジェクトの監視料金が少額かかります）。\n\n予測できるアクセスなら、ライフサイクルルールのほうが安くなる場合もあります。",
+  "choice_explanations": {
+   "A": "ミリ秒での取り出しができず、取り出し時間と料金の条件に合いません。",
+   "B": "正解。アクセスの変化に自動で対応し、取り出し料金の心配もありません。",
+   "C": "自動で最適化されず、アクセスが少ないデータに高い単価を払い続けます。",
+   "D": "取り出し料金がかかり、単一 AZ で耐障害性も下がります。条件に合いません。"
+  },
+  "key_conditions": [
+   "アクセスが予測できない",
+   "ミリ秒で取り出せる",
+   "運用調整や取り出し料金を避けたい"
+  ],
+  "related_lessons": [
+   "les-d4-s3-storage-classes-lifecycle"
+  ],
+  "related_services": [
+   "svc-s3"
+  ],
+  "related_terms": [
+   "trm-object-storage"
+  ],
+  "sources": [
+   {
+    "title": "Amazon S3 pricing",
+    "url": "https://aws.amazon.com/s3/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-063",
+  "domain": 4,
+  "task": "4.2",
+  "category": "Lambda",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "1 日に数回だけ、数秒間実行される小さなデータ変換処理があります。それ以外の時間は何もしません。サーバー管理はしたくなく、実行した分だけ支払いたいと考えています。最もコスト効率の高いコンピューティングはどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "AWS Lambda"
+   },
+   {
+    "id": "B",
+    "text": "常時起動の EC2 インスタンス"
+   },
+   {
+    "id": "C",
+    "text": "専有ホスト（Dedicated Host）"
+   },
+   {
+    "id": "D",
+    "text": "常時起動の ECS on EC2 クラスター"
+   }
+  ],
+  "correct_answers": [
+   "A"
+  ],
+  "explanation": "実行回数が少なく、短時間で、サーバー管理もしたくない処理には Lambda が最適です。実行回数と実行時間に応じて課金されるので、待機中は費用がかかりません。\n\n常時高い負荷が続く処理は、EC2 のほうが安くなる場合もあります。",
+  "choice_explanations": {
+   "A": "正解。使った分だけの課金で、管理も不要です。",
+   "B": "待機中も課金され、管理の手間もあります。",
+   "C": "専有ホストは最も高コストで、この用途には不要です。",
+   "D": "クラスターを常時動かす費用と管理が必要です。"
+  },
+  "key_conditions": [
+   "1 日数回・数秒の処理",
+   "サーバー管理をしない",
+   "使った分だけ支払う"
+  ],
+  "related_lessons": [
+   "les-d4-compute-cost"
+  ],
+  "related_services": [
+   "svc-lambda"
+  ],
+  "related_terms": [
+   "trm-serverless"
+  ],
+  "sources": [
+   {
+    "title": "AWS Lambda pricing",
+    "url": "https://aws.amazon.com/lambda/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-064",
+  "domain": 4,
+  "task": "4.2",
+  "category": "EC2",
+  "difficulty": "intermediate",
+  "question_type": "multiple",
+  "question": "ある本番の EC2 は、CloudWatch の 3 か月分の指標で、CPU 使用率が平均 8%、最大でも 20% でした。メモリも十分に余っています。アプリの機能は変えずに、EC2 の費用を下げたいと考えています。有効な方法を2つ選択してください。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "専有ホストに移行する"
+   },
+   {
+    "id": "B",
+    "text": "より大きなインスタンスサイズに変更する"
+   },
+   {
+    "id": "C",
+    "text": "対応できるなら Graviton（Arm）ベースのインスタンスへの移行を検討する"
+   },
+   {
+    "id": "D",
+    "text": "AWS Compute Optimizer の推奨を確認し、より小さいインスタンスサイズに変更する"
+   },
+   {
+    "id": "E",
+    "text": "インスタンスの数を倍にして負荷を分散する"
+   }
+  ],
+  "correct_answers": [
+   "C",
+   "D"
+  ],
+  "explanation": "使用率が低いなら、適正なサイズに変更するライトサイジングが最も基本のコスト削減です。Compute Optimizer が推奨を出してくれます。また、アプリが対応できるなら、Graviton は同等の性能で価格性能比が良いことが多いです。\n\nGraviton は Arm アーキテクチャのため、互換性の確認が必要です。",
+  "choice_explanations": {
+   "A": "専有ホストは高コストで、削減になりません。",
+   "B": "余っているのにさらに大きくするとコストが増えます。",
+   "C": "正解。条件付きで価格性能比の改善が見込めます。",
+   "D": "正解。使用率に合ったサイズにすることで費用が下がります。",
+   "E": "台数を増やすとコストが増えるだけです。"
+  },
+  "key_conditions": [
+   "CPU 平均 8%・最大 20%",
+   "機能は変えない",
+   "EC2 費用を下げたい"
+  ],
+  "related_lessons": [
+   "les-d4-compute-cost"
+  ],
+  "related_services": [
+   "svc-ec2"
+  ],
+  "related_terms": [
+   "trm-vertical-scaling"
+  ],
+  "sources": [
+   {
+    "title": "Amazon EC2 pricing",
+    "url": "https://aws.amazon.com/ec2/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-065",
+  "domain": 4,
+  "task": "4.3",
+  "category": "DynamoDB",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "ある DynamoDB テーブルは数 TB の履歴データを持ち、読み書きの回数は少なく、費用の大部分がストレージ料金です。データはミリ秒で取得でき、アプリの変更はしたくありません。ストレージを中心に DynamoDB の費用を下げたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "オンデマンドからプロビジョンドに変更する"
+   },
+   {
+    "id": "B",
+    "text": "テーブルを S3 にエクスポートして、アプリからは使えなくする"
+   },
+   {
+    "id": "C",
+    "text": "DAX を導入する"
+   },
+   {
+    "id": "D",
+    "text": "テーブルクラスを DynamoDB Standard-IA に変更する"
+   }
+  ],
+  "correct_answers": [
+   "D"
+  ],
+  "explanation": "ストレージ料金が主なコストで、アクセス頻度が低いテーブルには、DynamoDB Standard-IA テーブルクラスが向きます。ストレージ単価が低く、読み書きの単価が少し高くなります。アプリの変更は不要で、ミリ秒の取得も維持できます。\n\n読み書き中心で費用がかかるなら、Standard クラスのほうが適しています。",
+  "choice_explanations": {
+   "A": "読み書きの課金方式の違いで、ストレージ料金は下がりません。",
+   "B": "アプリから使えなくなる変更は、ミリ秒で取得するという条件に反します。",
+   "C": "DAX はキャッシュで、費用が増えます。ストレージ料金も下がりません。",
+   "D": "正解。ストレージ主体のコストを下げられ、アプリの変更も不要です。"
+  },
+  "key_conditions": [
+   "費用の大部分がストレージ",
+   "読み書きは少ない",
+   "ミリ秒の取得とアプリ無変更"
+  ],
+  "related_lessons": [
+   "les-d4-database-cost"
+  ],
+  "related_services": [
+   "svc-dynamodb"
+  ],
+  "related_terms": [
+   "trm-nosql"
+  ],
+  "sources": [
+   {
+    "title": "Amazon DynamoDB pricing",
+    "url": "https://aws.amazon.com/dynamodb/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-066",
+  "domain": 4,
+  "task": "4.4",
+  "category": "CloudFront",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "全世界のユーザーに大きな動画ファイルを配信しています。現在は 1 つのリージョンの S3 バケットから直接ダウンロードさせており、インターネットへのデータ転送（アウト）料金が大きくなっています。同じコンテンツが何度も取得されます。ユーザーへの遅延も減らしたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "動画を EBS ボリュームに置いて、EC2 から配信する"
+   },
+   {
+    "id": "B",
+    "text": "S3 Transfer Acceleration を有効にしてダウンロードさせる"
+   },
+   {
+    "id": "C",
+    "text": "S3 の前に CloudFront を置き、キャッシュを使って配信する"
+   },
+   {
+    "id": "D",
+    "text": "S3 バケットを各リージョンに作り、ユーザーに手動で振り分ける"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "同じコンテンツが繰り返し取得され、全世界に配信するなら、CloudFront のキャッシュが有効です。エッジで配信するため遅延が減り、S3 からオリジンへの取得が減ります。また、S3 から CloudFront への転送は無料で、CloudFront からのアウト料金で課金されます。\n\n具体的な単価は、最新の公式ページで確認しましょう。",
+  "choice_explanations": {
+   "A": "EBS とインスタンス費用が増え、配信の効率も悪くなります。",
+   "B": "アップロード向けの高速化機能で、ダウンロードの料金削減には向きません。",
+   "C": "正解。遅延削減とデータ転送コストの両方を改善できます。",
+   "D": "管理の手間とストレージの重複コストが増え、手動の振り分けも不便です。"
+  },
+  "key_conditions": [
+   "全世界の配信",
+   "同じコンテンツが繰り返し取得される",
+   "インターネットへのデータ転送料金と遅延を減らす"
+  ],
+  "related_lessons": [
+   "les-d4-connectivity-cdn-cost",
+   "les-d4-data-transfer-costs"
+  ],
+  "related_services": [
+   "svc-cloudfront",
+   "svc-s3"
+  ],
+  "related_terms": [
+   "trm-cdn",
+   "trm-cache-hit",
+   "trm-egress"
+  ],
+  "sources": [
+   {
+    "title": "Amazon CloudFront pricing",
+    "url": "https://aws.amazon.com/cloudfront/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   },
+   {
+    "title": "Amazon S3 pricing",
+    "url": "https://aws.amazon.com/s3/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ }
+]

@@ -1,0 +1,1290 @@
+{
+  "services": [
+    {
+      "id": "svc-ec2",
+      "name": "Amazon EC2",
+      "depth": "core"
+    },
+    {
+      "id": "svc-ec2-auto-scaling",
+      "name": "Amazon EC2 Auto Scaling / AWS Auto Scaling",
+      "depth": "core"
+    },
+    {
+      "id": "svc-elb",
+      "name": "Elastic Load Balancing (ALB/NLB/GWLB)",
+      "depth": "core"
+    },
+    {
+      "id": "svc-lambda",
+      "name": "AWS Lambda",
+      "depth": "core"
+    },
+    {
+      "id": "svc-ecs",
+      "name": "Amazon ECS",
+      "depth": "core"
+    },
+    {
+      "id": "svc-eks",
+      "name": "Amazon EKS",
+      "depth": "core"
+    },
+    {
+      "id": "svc-fargate",
+      "name": "AWS Fargate",
+      "depth": "core"
+    },
+    {
+      "id": "svc-ecr",
+      "name": "Amazon ECR",
+      "depth": "light"
+    },
+    {
+      "id": "svc-elastic-beanstalk",
+      "name": "AWS Elastic Beanstalk",
+      "depth": "light"
+    },
+    {
+      "id": "svc-batch",
+      "name": "AWS Batch",
+      "depth": "light"
+    },
+    {
+      "id": "svc-emr",
+      "name": "Amazon EMR",
+      "depth": "light"
+    },
+    {
+      "id": "svc-outposts",
+      "name": "AWS Outposts (VMware Cloud on AWS, Wavelength含む)",
+      "depth": "light"
+    },
+    {
+      "id": "svc-lightsail",
+      "name": "Amazon Lightsail（試験範囲外）",
+      "depth": "light"
+    },
+    {
+      "id": "svc-s3",
+      "name": "Amazon S3",
+      "depth": "core"
+    },
+    {
+      "id": "svc-s3-glacier",
+      "name": "Amazon S3 ストレージクラスと S3 Glacier",
+      "depth": "core"
+    },
+    {
+      "id": "svc-ebs",
+      "name": "Amazon EBS",
+      "depth": "core"
+    },
+    {
+      "id": "svc-efs",
+      "name": "Amazon EFS",
+      "depth": "core"
+    },
+    {
+      "id": "svc-fsx",
+      "name": "Amazon FSx",
+      "depth": "core"
+    },
+    {
+      "id": "svc-storage-gateway",
+      "name": "AWS Storage Gateway",
+      "depth": "core"
+    },
+    {
+      "id": "svc-backup",
+      "name": "AWS Backup",
+      "depth": "core"
+    },
+    {
+      "id": "svc-datasync",
+      "name": "AWS DataSync",
+      "depth": "core"
+    },
+    {
+      "id": "svc-snow-family",
+      "name": "AWS Snow Family",
+      "depth": "core"
+    },
+    {
+      "id": "svc-transfer-family",
+      "name": "AWS Transfer Family",
+      "depth": "light"
+    },
+    {
+      "id": "svc-rds",
+      "name": "Amazon RDS",
+      "depth": "core"
+    },
+    {
+      "id": "svc-aurora",
+      "name": "Amazon Aurora (Aurora Serverless含む)",
+      "depth": "core"
+    },
+    {
+      "id": "svc-dynamodb",
+      "name": "Amazon DynamoDB",
+      "depth": "core"
+    },
+    {
+      "id": "svc-elasticache",
+      "name": "Amazon ElastiCache",
+      "depth": "core"
+    },
+    {
+      "id": "svc-redshift",
+      "name": "Amazon Redshift",
+      "depth": "core"
+    },
+    {
+      "id": "svc-documentdb",
+      "name": "Amazon DocumentDB",
+      "depth": "light"
+    },
+    {
+      "id": "svc-neptune",
+      "name": "Amazon Neptune",
+      "depth": "light"
+    },
+    {
+      "id": "svc-keyspaces",
+      "name": "Amazon Keyspaces",
+      "depth": "light"
+    },
+    {
+      "id": "svc-qldb",
+      "name": "Amazon QLDB",
+      "depth": "light"
+    },
+    {
+      "id": "svc-rds-proxy",
+      "name": "Amazon RDS Proxy",
+      "depth": "light"
+    },
+    {
+      "id": "svc-timestream",
+      "name": "Amazon Timestream",
+      "depth": "light"
+    },
+    {
+      "id": "svc-vpc",
+      "name": "Amazon VPC (サブネット/ルートテーブル/IGW)",
+      "depth": "core"
+    },
+    {
+      "id": "svc-nat-gateway",
+      "name": "NAT Gateway",
+      "depth": "core"
+    },
+    {
+      "id": "svc-security-groups-nacl",
+      "name": "セキュリティグループとネットワークACL",
+      "depth": "core"
+    },
+    {
+      "id": "svc-vpc-peering",
+      "name": "VPC ピアリング",
+      "depth": "core"
+    },
+    {
+      "id": "svc-transit-gateway",
+      "name": "AWS Transit Gateway",
+      "depth": "core"
+    },
+    {
+      "id": "svc-vpc-endpoints",
+      "name": "VPC エンドポイント (ゲートウェイ型/インターフェイス型)",
+      "depth": "core"
+    },
+    {
+      "id": "svc-privatelink",
+      "name": "AWS PrivateLink",
+      "depth": "core"
+    },
+    {
+      "id": "svc-route53",
+      "name": "Amazon Route 53",
+      "depth": "core"
+    },
+    {
+      "id": "svc-cloudfront",
+      "name": "Amazon CloudFront",
+      "depth": "core"
+    },
+    {
+      "id": "svc-global-accelerator",
+      "name": "AWS Global Accelerator",
+      "depth": "core"
+    },
+    {
+      "id": "svc-direct-connect",
+      "name": "AWS Direct Connect",
+      "depth": "core"
+    },
+    {
+      "id": "svc-site-to-site-vpn",
+      "name": "AWS Site-to-Site VPN / Client VPN",
+      "depth": "core"
+    },
+    {
+      "id": "svc-api-gateway",
+      "name": "Amazon API Gateway",
+      "depth": "core"
+    },
+    {
+      "id": "svc-appsync",
+      "name": "AWS AppSync",
+      "depth": "light"
+    },
+    {
+      "id": "svc-amplify",
+      "name": "AWS Amplify",
+      "depth": "light"
+    },
+    {
+      "id": "svc-iam",
+      "name": "AWS IAM",
+      "depth": "core"
+    },
+    {
+      "id": "svc-iam-identity-center",
+      "name": "AWS IAM Identity Center",
+      "depth": "core"
+    },
+    {
+      "id": "svc-directory-service",
+      "name": "AWS Directory Service",
+      "depth": "light"
+    },
+    {
+      "id": "svc-cognito",
+      "name": "Amazon Cognito",
+      "depth": "core"
+    },
+    {
+      "id": "svc-kms",
+      "name": "AWS KMS (CloudHSM含む)",
+      "depth": "core"
+    },
+    {
+      "id": "svc-secrets-manager",
+      "name": "AWS Secrets Manager",
+      "depth": "core"
+    },
+    {
+      "id": "svc-acm",
+      "name": "AWS Certificate Manager",
+      "depth": "core"
+    },
+    {
+      "id": "svc-waf",
+      "name": "AWS WAF",
+      "depth": "core"
+    },
+    {
+      "id": "svc-shield",
+      "name": "AWS Shield",
+      "depth": "core"
+    },
+    {
+      "id": "svc-network-firewall",
+      "name": "AWS Network Firewall / Firewall Manager",
+      "depth": "light"
+    },
+    {
+      "id": "svc-guardduty",
+      "name": "Amazon GuardDuty",
+      "depth": "core"
+    },
+    {
+      "id": "svc-macie",
+      "name": "Amazon Macie",
+      "depth": "core"
+    },
+    {
+      "id": "svc-inspector",
+      "name": "Amazon Inspector",
+      "depth": "core"
+    },
+    {
+      "id": "svc-detective",
+      "name": "Amazon Detective",
+      "depth": "light"
+    },
+    {
+      "id": "svc-security-hub",
+      "name": "AWS Security Hub",
+      "depth": "core"
+    },
+    {
+      "id": "svc-artifact-audit-manager",
+      "name": "AWS Artifact / AWS Audit Manager",
+      "depth": "light"
+    },
+    {
+      "id": "svc-ram",
+      "name": "AWS Resource Access Manager",
+      "depth": "light"
+    },
+    {
+      "id": "svc-organizations",
+      "name": "AWS Organizations (SCP)",
+      "depth": "core"
+    },
+    {
+      "id": "svc-control-tower",
+      "name": "AWS Control Tower",
+      "depth": "core"
+    },
+    {
+      "id": "svc-systems-manager",
+      "name": "AWS Systems Manager (Parameter Store含む)",
+      "depth": "core"
+    },
+    {
+      "id": "svc-cloudformation",
+      "name": "AWS CloudFormation",
+      "depth": "core"
+    },
+    {
+      "id": "svc-cloudwatch",
+      "name": "Amazon CloudWatch",
+      "depth": "core"
+    },
+    {
+      "id": "svc-cloudtrail",
+      "name": "AWS CloudTrail",
+      "depth": "core"
+    },
+    {
+      "id": "svc-config",
+      "name": "AWS Config",
+      "depth": "core"
+    },
+    {
+      "id": "svc-xray",
+      "name": "AWS X-Ray",
+      "depth": "light"
+    },
+    {
+      "id": "svc-trusted-advisor",
+      "name": "AWS Trusted Advisor / Compute Optimizer",
+      "depth": "light"
+    },
+    {
+      "id": "svc-health-dashboard",
+      "name": "AWS Health Dashboard",
+      "depth": "light"
+    },
+    {
+      "id": "svc-service-catalog-others",
+      "name": "AWS Service Catalog / Proton / License Manager / Well-Architected Tool",
+      "depth": "light"
+    },
+    {
+      "id": "svc-sqs",
+      "name": "Amazon SQS",
+      "depth": "core"
+    },
+    {
+      "id": "svc-sns",
+      "name": "Amazon SNS",
+      "depth": "core"
+    },
+    {
+      "id": "svc-eventbridge",
+      "name": "Amazon EventBridge",
+      "depth": "core"
+    },
+    {
+      "id": "svc-kinesis",
+      "name": "Amazon Kinesis (Data Streams/Firehose/Video Streams)",
+      "depth": "core"
+    },
+    {
+      "id": "svc-msk",
+      "name": "Amazon MSK",
+      "depth": "light"
+    },
+    {
+      "id": "svc-mq",
+      "name": "Amazon MQ",
+      "depth": "light"
+    },
+    {
+      "id": "svc-step-functions",
+      "name": "AWS Step Functions",
+      "depth": "core"
+    },
+    {
+      "id": "svc-appflow",
+      "name": "Amazon AppFlow",
+      "depth": "light"
+    },
+    {
+      "id": "svc-athena",
+      "name": "Amazon Athena",
+      "depth": "core"
+    },
+    {
+      "id": "svc-glue",
+      "name": "AWS Glue",
+      "depth": "core"
+    },
+    {
+      "id": "svc-lake-formation",
+      "name": "AWS Lake Formation",
+      "depth": "core"
+    },
+    {
+      "id": "svc-quicksight",
+      "name": "Amazon QuickSight",
+      "depth": "core"
+    },
+    {
+      "id": "svc-opensearch",
+      "name": "Amazon OpenSearch Service",
+      "depth": "light"
+    },
+    {
+      "id": "svc-data-exchange-pipeline",
+      "name": "AWS Data Exchange / AWS Data Pipeline",
+      "depth": "light"
+    },
+    {
+      "id": "svc-migration-hub",
+      "name": "AWS Migration Hub / Application Discovery Service",
+      "depth": "light"
+    },
+    {
+      "id": "svc-application-migration-service",
+      "name": "AWS Application Migration Service",
+      "depth": "core"
+    },
+    {
+      "id": "svc-dms",
+      "name": "AWS DMS / Schema Conversion Tool",
+      "depth": "core"
+    },
+    {
+      "id": "svc-elastic-disaster-recovery",
+      "name": "AWS Elastic Disaster Recovery",
+      "depth": "light"
+    },
+    {
+      "id": "svc-cost-explorer",
+      "name": "AWS Cost Explorer",
+      "depth": "core"
+    },
+    {
+      "id": "svc-budgets",
+      "name": "AWS Budgets",
+      "depth": "core"
+    },
+    {
+      "id": "svc-cost-usage-report",
+      "name": "AWS Cost and Usage Report / コスト配分タグ",
+      "depth": "core"
+    },
+    {
+      "id": "svc-savings-plans-ri",
+      "name": "Savings Plans / リザーブドインスタンス / スポット",
+      "depth": "core"
+    },
+    {
+      "id": "svc-pricing-calculator",
+      "name": "AWS Pricing Calculator",
+      "depth": "light"
+    },
+    {
+      "id": "svc-ai-ml-services",
+      "name": "Comprehend/Polly/Rekognition/Textract/Transcribe/Translate/Lex/Kendra/Forecast/Fraud Detector/SageMaker/Pinpoint",
+      "depth": "light"
+    },
+    {
+      "id": "svc-serverless-app-repo",
+      "name": "AWS Serverless Application Repository",
+      "depth": "light"
+    },
+    {
+      "id": "svc-ecs-anywhere",
+      "name": "Amazon ECS Anywhere",
+      "depth": "light"
+    },
+    {
+      "id": "svc-eks-anywhere",
+      "name": "Amazon EKS Anywhere",
+      "depth": "light"
+    },
+    {
+      "id": "svc-eks-distro",
+      "name": "Amazon EKS Distro",
+      "depth": "light"
+    },
+    {
+      "id": "svc-device-farm",
+      "name": "AWS Device Farm",
+      "depth": "light"
+    },
+    {
+      "id": "svc-managed-grafana",
+      "name": "Amazon Managed Grafana",
+      "depth": "light"
+    },
+    {
+      "id": "svc-managed-prometheus",
+      "name": "Amazon Managed Service for Prometheus",
+      "depth": "light"
+    },
+    {
+      "id": "svc-management-console",
+      "name": "AWS Management Console",
+      "depth": "light"
+    },
+    {
+      "id": "svc-elastic-transcoder",
+      "name": "Amazon Elastic Transcoder",
+      "depth": "light"
+    },
+    {
+      "id": "svc-kinesis-video-streams",
+      "name": "Amazon Kinesis Video Streams",
+      "depth": "light"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "les-f-cloud-computing",
+      "title": "クラウドコンピューティングとオンプレミス",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-aws-overview",
+      "title": "AWSとは・使い方の基本(コンソール/CLI/API)",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-global-infrastructure",
+      "title": "リージョン・AZ・エッジロケーション",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-availability-durability",
+      "title": "可用性と耐久性の違い",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-scalability-elasticity",
+      "title": "スケーラビリティと弾力性(水平/垂直)",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-ha-fault-tolerance",
+      "title": "高可用性と耐障害性",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-rto-rpo",
+      "title": "RTOとRPO",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-shared-responsibility",
+      "title": "責任共有モデル",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-iam-basics",
+      "title": "IAMの基本",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-network-basics",
+      "title": "ネットワークの基本(IP/CIDR/DNS/ポート/TLS)",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-storage-basics",
+      "title": "ストレージの基本(ブロック/ファイル/オブジェクト)",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-database-basics",
+      "title": "データベースの基本(RDB/NoSQL/インメモリ)",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-encryption-basics",
+      "title": "暗号化の基本(保管時/転送中/鍵管理)",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-backup-basics",
+      "title": "バックアップの基本",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-disaster-recovery-basics",
+      "title": "災害対策(DR)の基本",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-cost-basics",
+      "title": "クラウドのコストの考え方",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-well-architected",
+      "title": "AWS Well-Architected Framework",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-f-loose-coupling-stateless",
+      "title": "疎結合・ステートレス・イベント駆動の考え方",
+      "group": "fundamentals"
+    },
+    {
+      "id": "les-d1-iam-users-roles-policies",
+      "title": "IAMユーザー・グループ・ロール・ポリシーの設計",
+      "group": "1.1"
+    },
+    {
+      "id": "les-d1-sts-cross-account",
+      "title": "STSとクロスアカウント・ロール切り替え",
+      "group": "1.1"
+    },
+    {
+      "id": "les-d1-multi-account",
+      "title": "マルチアカウント戦略(Organizations/SCP/Control Tower/RAM)",
+      "group": "1.1"
+    },
+    {
+      "id": "les-d1-federation",
+      "title": "フェデレーション(IAM Identity Center/外部IdP/Directory Service)",
+      "group": "1.1"
+    },
+    {
+      "id": "les-d1-resource-policies",
+      "title": "リソースベースポリシーとポリシー評価ロジック",
+      "group": "1.1"
+    },
+    {
+      "id": "les-d1-vpc-security-design",
+      "title": "VPCセキュリティ設計(SG/NACL/サブネット分離/NAT)",
+      "group": "1.2"
+    },
+    {
+      "id": "les-d1-edge-protection",
+      "title": "WAF・Shield・CloudFrontによる外部脅威対策",
+      "group": "1.2"
+    },
+    {
+      "id": "les-d1-app-secrets-auth",
+      "title": "アプリの認証情報管理(Secrets Manager/Parameter Store/Cognito)",
+      "group": "1.2"
+    },
+    {
+      "id": "les-d1-secure-connections",
+      "title": "VPN・Direct Connectによる安全な外部接続",
+      "group": "1.2"
+    },
+    {
+      "id": "les-d1-threat-detection",
+      "title": "脅威検出・脆弱性管理(GuardDuty/Macie/Inspector/Security Hub/Detective)",
+      "group": "1.2"
+    },
+    {
+      "id": "les-d1-kms-encryption",
+      "title": "KMSによる保管時の暗号化とキーポリシー",
+      "group": "1.3"
+    },
+    {
+      "id": "les-d1-tls-acm",
+      "title": "転送中の暗号化とACM(証明書の更新)",
+      "group": "1.3"
+    },
+    {
+      "id": "les-d1-data-governance",
+      "title": "データの保持・分類・保護(Object Lock/ライフサイクル/Backup/Config/Artifact)",
+      "group": "1.3"
+    },
+    {
+      "id": "les-d2-loose-coupling-messaging",
+      "title": "疎結合とメッセージング(SQS/SNS/EventBridge)",
+      "group": "2.1"
+    },
+    {
+      "id": "les-d2-microservices-containers",
+      "title": "マイクロサービスとコンテナ(ECS/EKS/Fargate/ECR)",
+      "group": "2.1"
+    },
+    {
+      "id": "les-d2-serverless-patterns",
+      "title": "サーバーレス設計(Lambda/API Gateway/Fargate)",
+      "group": "2.1"
+    },
+    {
+      "id": "les-d2-caching-edge",
+      "title": "キャッシュ戦略とCDN",
+      "group": "2.1"
+    },
+    {
+      "id": "les-d2-multitier-load-balancing",
+      "title": "多層アーキテクチャとロードバランシング",
+      "group": "2.1"
+    },
+    {
+      "id": "les-d2-workflow-orchestration",
+      "title": "ワークフロー(Step Functions)とAPI管理",
+      "group": "2.1"
+    },
+    {
+      "id": "les-d2-multi-az-multi-region",
+      "title": "マルチAZ・マルチリージョン設計と単一障害点の排除",
+      "group": "2.2"
+    },
+    {
+      "id": "les-d2-dr-strategies",
+      "title": "DR戦略4種(バックアップと復元/パイロットライト/ウォームスタンバイ/アクティブ-アクティブ)",
+      "group": "2.2"
+    },
+    {
+      "id": "les-d2-route53-failover",
+      "title": "Route 53とフェイルオーバー",
+      "group": "2.2"
+    },
+    {
+      "id": "les-d2-data-durability",
+      "title": "データの耐久性・可用性・バックアップとレプリケーション",
+      "group": "2.2"
+    },
+    {
+      "id": "les-d2-proxy-quotas-observability",
+      "title": "RDS Proxy・サービスクォータ・スロットリング・X-Ray",
+      "group": "2.2"
+    },
+    {
+      "id": "les-d2-immutable-automation",
+      "title": "イミュータブルインフラと自動化(CloudFormation/AMI/Auto Scaling)",
+      "group": "2.2"
+    },
+    {
+      "id": "les-d2-legacy-reliability",
+      "title": "レガシーアプリの信頼性向上(変更できない場合の手段)",
+      "group": "2.2"
+    },
+    {
+      "id": "les-d3-s3-performance",
+      "title": "S3のパフォーマンスとスケール",
+      "group": "3.1"
+    },
+    {
+      "id": "les-d3-ebs-volumes",
+      "title": "EBSボリュームタイプと性能設計",
+      "group": "3.1"
+    },
+    {
+      "id": "les-d3-file-hybrid-storage",
+      "title": "EFS/FSx/Storage Gatewayの選択",
+      "group": "3.1"
+    },
+    {
+      "id": "les-d3-ec2-instance-types",
+      "title": "EC2インスタンスファミリーとサイズの選択",
+      "group": "3.2"
+    },
+    {
+      "id": "les-d3-auto-scaling-policies",
+      "title": "Auto Scalingとスケーリングポリシー",
+      "group": "3.2"
+    },
+    {
+      "id": "les-d3-compute-selection",
+      "title": "コンピュートサービスの選択(EC2/Lambda/コンテナ/Batch/EMR)",
+      "group": "3.2"
+    },
+    {
+      "id": "les-d3-lambda-sizing-decoupling",
+      "title": "Lambdaのサイズ設計と処理の分離",
+      "group": "3.2"
+    },
+    {
+      "id": "les-d3-rds-aurora-replicas",
+      "title": "RDS/Auroraのリードレプリカ・Multi-AZ・性能",
+      "group": "3.3"
+    },
+    {
+      "id": "les-d3-dynamodb-capacity",
+      "title": "DynamoDBのキャパシティ設計とDAX・グローバルテーブル",
+      "group": "3.3"
+    },
+    {
+      "id": "les-d3-elasticache-caching",
+      "title": "ElastiCacheとデータベースキャッシュ",
+      "group": "3.3"
+    },
+    {
+      "id": "les-d3-database-selection",
+      "title": "データベースエンジン・種類の選択",
+      "group": "3.3"
+    },
+    {
+      "id": "les-d3-db-migration",
+      "title": "データベース移行(同種/異種, DMS/SCT)",
+      "group": "3.3"
+    },
+    {
+      "id": "les-d3-subnet-ip-design",
+      "title": "サブネット階層・ルーティング・IPアドレス設計",
+      "group": "3.4"
+    },
+    {
+      "id": "les-d3-edge-networking",
+      "title": "CloudFrontとGlobal Accelerator",
+      "group": "3.4"
+    },
+    {
+      "id": "les-d3-load-balancer-selection",
+      "title": "ロードバランサーの選択(ALB/NLB/GWLB)",
+      "group": "3.4"
+    },
+    {
+      "id": "les-d3-hybrid-connectivity",
+      "title": "ハイブリッド接続(VPN/Direct Connect)",
+      "group": "3.4"
+    },
+    {
+      "id": "les-d3-vpc-connectivity",
+      "title": "VPC間・サービス接続(ピアリング/TGW/エンドポイント/PrivateLink)",
+      "group": "3.4"
+    },
+    {
+      "id": "les-d3-streaming-ingestion",
+      "title": "ストリーミングとデータ取り込み(Kinesis/MSK/Firehose)",
+      "group": "3.5"
+    },
+    {
+      "id": "les-d3-data-lake-analytics",
+      "title": "データレイクと分析(S3/Glue/Athena/Lake Formation/QuickSight/Redshift/EMR)",
+      "group": "3.5"
+    },
+    {
+      "id": "les-d3-data-transfer",
+      "title": "データ転送サービス(DataSync/Transfer Family/Snow/Storage Gateway)",
+      "group": "3.5"
+    },
+    {
+      "id": "les-d4-s3-storage-classes-lifecycle",
+      "title": "S3ストレージクラスとライフサイクル",
+      "group": "4.1"
+    },
+    {
+      "id": "les-d4-block-file-cost",
+      "title": "EBS・EFS・FSxのコスト最適化",
+      "group": "4.1"
+    },
+    {
+      "id": "les-d4-backup-archive-cost",
+      "title": "バックアップとアーカイブのコスト最適化",
+      "group": "4.1"
+    },
+    {
+      "id": "les-d4-storage-transfer-cost",
+      "title": "ストレージへの低コストなデータ転送とリクエスターペイ",
+      "group": "4.1"
+    },
+    {
+      "id": "les-d4-purchasing-options",
+      "title": "購入オプション(オンデマンド/RI/Savings Plans/スポット)",
+      "group": "4.2"
+    },
+    {
+      "id": "les-d4-compute-cost",
+      "title": "コンピュートのコスト最適化(適正サイズ・Graviton・Lambda/Fargate・ハイバネーション)",
+      "group": "4.2"
+    },
+    {
+      "id": "les-d4-cost-management-tools",
+      "title": "コスト管理ツール(Cost Explorer/Budgets/CUR/タグ/一括請求)",
+      "group": "4.2"
+    },
+    {
+      "id": "les-d4-database-cost",
+      "title": "データベースのコスト最適化(Aurora/DynamoDB/サーバーレス/RI)",
+      "group": "4.3"
+    },
+    {
+      "id": "les-d4-db-backup-retention",
+      "title": "データベースのバックアップ保持とコスト",
+      "group": "4.3"
+    },
+    {
+      "id": "les-d4-nat-cost",
+      "title": "NAT Gateway構成とコスト",
+      "group": "4.4"
+    },
+    {
+      "id": "les-d4-data-transfer-costs",
+      "title": "データ転送料金(リージョン間/AZ間/インターネット)とエンドポイント",
+      "group": "4.4"
+    },
+    {
+      "id": "les-d4-connectivity-cdn-cost",
+      "title": "接続方式のコスト(VPN/Direct Connect)とCDN・Route 53",
+      "group": "4.4"
+    }
+  ],
+  "terms": [
+    "trm-availability",
+    "trm-durability",
+    "trm-scalability",
+    "trm-elasticity",
+    "trm-fault-tolerance",
+    "trm-high-availability",
+    "trm-rto",
+    "trm-rpo",
+    "trm-multi-az",
+    "trm-multi-region",
+    "trm-replication",
+    "trm-encryption",
+    "trm-authentication",
+    "trm-authorization",
+    "trm-stateless",
+    "trm-stateful",
+    "trm-throughput",
+    "trm-latency",
+    "trm-iops",
+    "trm-cidr",
+    "trm-dns",
+    "trm-tls",
+    "trm-nat",
+    "trm-failover",
+    "trm-disaster-recovery",
+    "trm-event-driven-architecture",
+    "trm-region",
+    "trm-availability-zone",
+    "trm-edge-location",
+    "trm-vpc",
+    "trm-subnet",
+    "trm-route-table",
+    "trm-ip-address",
+    "trm-port",
+    "trm-protocol",
+    "trm-firewall",
+    "trm-principle-of-least-privilege",
+    "trm-mfa",
+    "trm-federation",
+    "trm-sso",
+    "trm-iam-role",
+    "trm-iam-policy",
+    "trm-sts",
+    "trm-scp",
+    "trm-resource-policy",
+    "trm-identity-provider",
+    "trm-encryption-at-rest",
+    "trm-encryption-in-transit",
+    "trm-key-management",
+    "trm-envelope-encryption",
+    "trm-cmk",
+    "trm-hsm",
+    "trm-certificate",
+    "trm-ddos",
+    "trm-sql-injection",
+    "trm-xss",
+    "trm-waf-rule",
+    "trm-block-storage",
+    "trm-file-storage",
+    "trm-object-storage",
+    "trm-ebs-volume",
+    "trm-snapshot",
+    "trm-lifecycle-policy",
+    "trm-versioning",
+    "trm-replication-crr-srr",
+    "trm-rdbms",
+    "trm-nosql",
+    "trm-in-memory-cache",
+    "trm-read-replica",
+    "trm-sharding",
+    "trm-partition-key",
+    "trm-capacity-unit",
+    "trm-connection-pooling",
+    "trm-acid",
+    "trm-eventual-consistency",
+    "trm-strong-consistency",
+    "trm-horizontal-scaling",
+    "trm-vertical-scaling",
+    "trm-load-balancing",
+    "trm-health-check",
+    "trm-sticky-session",
+    "trm-queue",
+    "trm-publish-subscribe",
+    "trm-fan-out",
+    "trm-dead-letter-queue",
+    "trm-idempotency",
+    "trm-polling",
+    "trm-microservices",
+    "trm-monolith",
+    "trm-container",
+    "trm-orchestration",
+    "trm-serverless",
+    "trm-cold-start",
+    "trm-api",
+    "trm-rest-api",
+    "trm-websocket",
+    "trm-cdn",
+    "trm-cache-hit",
+    "trm-ttl",
+    "trm-origin",
+    "trm-anycast",
+    "trm-geolocation-routing",
+    "trm-latency-routing",
+    "trm-weighted-routing",
+    "trm-backup-and-restore",
+    "trm-pilot-light",
+    "trm-warm-standby",
+    "trm-active-active",
+    "trm-immutable-infrastructure",
+    "trm-infrastructure-as-code",
+    "trm-ami",
+    "trm-auto-scaling-group",
+    "trm-scaling-policy",
+    "trm-spot-instance",
+    "trm-reserved-instance",
+    "trm-savings-plan",
+    "trm-on-demand",
+    "trm-data-transfer-cost",
+    "trm-egress",
+    "trm-ingress",
+    "trm-bandwidth",
+    "trm-vpn",
+    "trm-direct-connect-term",
+    "trm-peering",
+    "trm-transit-hub",
+    "trm-endpoint",
+    "trm-private-link-term",
+    "trm-data-lake",
+    "trm-etl",
+    "trm-parquet",
+    "trm-columnar-storage",
+    "trm-streaming",
+    "trm-batch-processing",
+    "trm-shard",
+    "trm-cost-allocation-tag",
+    "trm-consolidated-billing",
+    "trm-compliance",
+    "trm-data-classification",
+    "trm-audit-log",
+    "trm-hybrid-cloud",
+    "trm-service-quota",
+    "trm-throttling",
+    "trm-exponential-backoff",
+    "trm-single-point-of-failure",
+    "trm-blast-radius",
+    "trm-well-architected-pillar",
+    "trm-shared-responsibility-term",
+    "trm-oltp",
+    "trm-olap",
+    "trm-heterogeneous-migration",
+    "trm-homogeneous-migration",
+    "trm-iops-provisioned",
+    "trm-burst",
+    "trm-multipart-upload",
+    "trm-transfer-acceleration",
+    "trm-requester-pays",
+    "trm-hibernation",
+    "trm-placement-group",
+    "trm-tenancy",
+    "trm-elastic-ip",
+    "trm-bastion-host",
+    "trm-ephemeral-storage",
+    "trm-data-residency",
+    "trm-cross-account-access",
+    "trm-permission-boundary",
+    "trm-ssl-termination",
+    "trm-wildcard-certificate",
+    "trm-key-rotation",
+    "trm-csv",
+    "trm-json",
+    "trm-stream-processing"
+  ],
+  "comparisons": [
+    {
+      "id": "cmp-s3-ebs-efs",
+      "title": "S3とEBSとEFS"
+    },
+    {
+      "id": "cmp-s3-storage-classes",
+      "title": "S3の各ストレージクラス"
+    },
+    {
+      "id": "cmp-ebs-efs-fsx",
+      "title": "EBSとEFSとFSx"
+    },
+    {
+      "id": "cmp-rds-aurora-dynamodb",
+      "title": "RDSとAuroraとDynamoDB"
+    },
+    {
+      "id": "cmp-multi-az-read-replica",
+      "title": "RDS Multi-AZとRead Replica"
+    },
+    {
+      "id": "cmp-sqs-sns-eventbridge",
+      "title": "SQSとSNSとEventBridge"
+    },
+    {
+      "id": "cmp-alb-nlb-gwlb",
+      "title": "ALBとNLBとGWLB"
+    },
+    {
+      "id": "cmp-igw-nat",
+      "title": "Internet GatewayとNAT Gateway"
+    },
+    {
+      "id": "cmp-sg-nacl",
+      "title": "Security GroupとNetwork ACL"
+    },
+    {
+      "id": "cmp-peering-tgw",
+      "title": "VPC PeeringとTransit Gateway"
+    },
+    {
+      "id": "cmp-endpoint-privatelink",
+      "title": "VPC EndpointとPrivateLink"
+    },
+    {
+      "id": "cmp-cloudfront-global-accelerator",
+      "title": "CloudFrontとGlobal Accelerator"
+    },
+    {
+      "id": "cmp-route53-routing",
+      "title": "Route 53のルーティング方式"
+    },
+    {
+      "id": "cmp-lambda-ec2-ecs-eks",
+      "title": "LambdaとEC2とECSとEKS"
+    },
+    {
+      "id": "cmp-ecs-eks",
+      "title": "ECSとEKS"
+    },
+    {
+      "id": "cmp-backup-service-specific",
+      "title": "AWS Backupとサービス固有のバックアップ"
+    },
+    {
+      "id": "cmp-vpn-direct-connect",
+      "title": "VPNとDirect Connect"
+    },
+    {
+      "id": "cmp-secrets-parameter-store",
+      "title": "Secrets ManagerとParameter Store"
+    },
+    {
+      "id": "cmp-cloudwatch-cloudtrail-config",
+      "title": "CloudWatchとCloudTrailとAWS Config"
+    },
+    {
+      "id": "cmp-waf-shield",
+      "title": "AWS WAFとAWS Shield"
+    },
+    {
+      "id": "cmp-ec2-purchasing",
+      "title": "EC2購入オプション比較"
+    },
+    {
+      "id": "cmp-kinesis-streams-firehose-sqs",
+      "title": "Kinesis Data Streams/Firehose/SQS"
+    },
+    {
+      "id": "cmp-dr-strategies-compare",
+      "title": "DR戦略4種の比較"
+    },
+    {
+      "id": "cmp-snow-datasync-transfer",
+      "title": "Snow Family/DataSync/Transfer Family/Storage Gateway"
+    },
+    {
+      "id": "cmp-iam-identity-center-cognito",
+      "title": "IAM Identity CenterとCognitoとIAMユーザー"
+    }
+  ],
+  "architectures": [
+    {
+      "id": "arc-web-three-tier",
+      "title": "Webアプリケーションの基本3層構成"
+    },
+    {
+      "id": "arc-high-availability-multi-az",
+      "title": "複数AZの高可用性構成"
+    },
+    {
+      "id": "arc-disaster-recovery-multi-region",
+      "title": "マルチリージョン災害対策構成"
+    },
+    {
+      "id": "arc-static-website-cdn",
+      "title": "静的Webサイト配信(S3+CloudFront)"
+    },
+    {
+      "id": "arc-high-traffic-scaling",
+      "title": "大量アクセスへの対応(ALB+Auto Scaling+キャッシュ)"
+    },
+    {
+      "id": "arc-async-processing-queue",
+      "title": "非同期処理(SQSによる疎結合)"
+    },
+    {
+      "id": "arc-fanout-messaging",
+      "title": "メッセージングとファンアウト(SNS+SQS)"
+    },
+    {
+      "id": "arc-serverless-web-api",
+      "title": "サーバーレスWeb API(API Gateway+Lambda+DynamoDB)"
+    },
+    {
+      "id": "arc-database-high-availability",
+      "title": "データベースの可用性向上(Multi-AZ/レプリカ/Proxy)"
+    },
+    {
+      "id": "arc-hybrid-connectivity",
+      "title": "オンプレミスとAWSの接続(VPN/Direct Connect)"
+    },
+    {
+      "id": "arc-secure-file-storage",
+      "title": "安全なファイル保存(S3+KMS+VPCエンドポイント)"
+    },
+    {
+      "id": "arc-backup-restore-architecture",
+      "title": "バックアップと復元の構成"
+    },
+    {
+      "id": "arc-bulk-data-transfer",
+      "title": "大容量データ転送(Snow/DataSync)"
+    },
+    {
+      "id": "arc-cost-optimized-architecture",
+      "title": "コスト最適化構成(ライフサイクル/スポット/Savings Plans)"
+    },
+    {
+      "id": "arc-data-lake-analytics-arch",
+      "title": "データレイクと分析基盤"
+    },
+    {
+      "id": "arc-streaming-ingestion-arch",
+      "title": "ストリーミングデータ取り込み"
+    },
+    {
+      "id": "arc-multi-account-governance",
+      "title": "マルチアカウント統制構成"
+    },
+    {
+      "id": "arc-container-microservices-arch",
+      "title": "コンテナによるマイクロサービス構成"
+    }
+  ]
+}

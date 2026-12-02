@@ -23,6 +23,18 @@ docs/, app/, content/, launcher/, scripts/, tests/, reports/
 
 ## 品質レビュー方針
 技術的正確性、初心者向け説明、網羅性、問題正確性、出典妥当性。状態: draft/researched/reviewed/verified/needs_revision
+`verified` は出典を実際に開いて突合したものだけ。初期一括作成コンテンツは draft のままにする。
+
+## 確認コマンド
+```bash
+python3 scripts/validate_content.py
+python3 -m unittest discover tests
+python3 scripts/build_report.py
+python3 scripts/check_sources.py   # ネットワークが必要
+```
+
+## 起動・停止
+`./launcher/start.sh` / `./launcher/stop.sh`。デスクトップアイコンは `./launcher/install_desktop.sh`。
 
 ## Git運用
 - コミットは小さな単位で

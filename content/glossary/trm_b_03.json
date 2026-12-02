@@ -1,0 +1,583 @@
+[
+  {
+    "id": "trm-on-demand",
+    "term": "On-Demand",
+    "reading": "オンデマンド",
+    "translation": "オンデマンド（使った分だけ払う）",
+    "simple_explanation": "必要なときに借りて、使った時間や量だけ払う方法です。約束や前払いはいりません。",
+    "detailed_explanation": "オンデマンドは、長期のコミットなしに、使った分だけ従量課金で利用する購入オプションです。EC2 では秒単位または時間単位で課金されます（OS などで異なる）。柔軟ですが、単価は RI や Savings Plans、スポットより高くなります。使い始めたばかりで使用量が予測できないシステム、短期間のテスト、急な負荷増に向きます。使用量が安定したら、コミット型の割引へ切り替えるのが一般的なコスト最適化です。",
+    "examples": [
+      "新サービスの開始直後にオンデマンドで動かし、使用量を把握する",
+      "短期のテスト環境をオンデマンドで立てる"
+    ],
+    "related_services": [
+      "svc-ec2",
+      "svc-pricing-calculator"
+    ],
+    "related_terms": [
+      "trm-reserved-instance",
+      "trm-savings-plan",
+      "trm-spot-instance"
+    ],
+    "sources": [
+      {
+        "title": "Amazon EC2 ドキュメント",
+        "url": "https://docs.aws.amazon.com/ec2/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon EC2 サービスページ",
+        "url": "https://aws.amazon.com/ec2/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-data-transfer-cost",
+    "term": "Data Transfer Cost",
+    "reading": "データ トランスファー コスト",
+    "translation": "データ転送料金",
+    "simple_explanation": "データを送るときにかかるお金です。AWS から外に出すデータや、場所をまたぐデータで発生します。",
+    "detailed_explanation": "AWS では、インターネットへのデータ送信（アウト）、リージョン間、AZ 間の通信などに転送料金がかかることがあります。一般にインターネットからのイン（受信）は無料で、アウトは有料です。同じ AZ 内でプライベート IP を使う通信は通常無料に近く、AZ をまたぐと課金される場合があります。コスト削減には、CloudFront 経由の配信、VPC エンドポイントの利用、リージョン間転送の削減が有効です。料金は変わるため最新の公式ページで確認します。",
+    "examples": [
+      "S3 から CloudFront 経由で配信して転送費用を抑える",
+      "同じ AZ のリソース同士で通信させて AZ 間料金を減らす"
+    ],
+    "related_services": [
+      "svc-cloudfront",
+      "svc-vpc-endpoints",
+      "svc-nat-gateway",
+      "svc-cost-explorer"
+    ],
+    "related_terms": [
+      "trm-egress",
+      "trm-ingress",
+      "trm-bandwidth",
+      "trm-availability-zone"
+    ],
+    "sources": [
+      {
+        "title": "Amazon CloudFront とは",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon CloudFront",
+        "url": "https://aws.amazon.com/cloudfront/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-egress",
+    "term": "Egress",
+    "reading": "イグレス",
+    "translation": "外向きの通信（送信）",
+    "simple_explanation": "AWS の中から外へ出ていくデータの流れです。",
+    "detailed_explanation": "イグレスは、AWS のネットワークやリソースから外部（インターネット、他リージョン、オンプレミス）へ出ていく通信を指します。データ転送料金の主な対象で、インターネットへのイグレスは課金されます。セキュリティグループやネットワーク ACL でも、アウトバウンドルールとして制御します。プライベートサブネットからのイグレスには NAT ゲートウェイを使い、S3 や DynamoDB へのアクセスには VPC エンドポイントでインターネットを経由せず費用を抑えられます。",
+    "examples": [
+      "ユーザーへ動画を配信するデータがイグレス",
+      "プライベートサブネットから NAT ゲートウェイ経由で更新を取得する"
+    ],
+    "related_services": [
+      "svc-nat-gateway",
+      "svc-security-groups-nacl",
+      "svc-vpc-endpoints"
+    ],
+    "related_terms": [
+      "trm-ingress",
+      "trm-data-transfer-cost",
+      "trm-nat"
+    ],
+    "sources": [
+      {
+        "title": "NAT ゲートウェイ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "Amazon VPC 料金",
+        "url": "https://aws.amazon.com/vpc/pricing/",
+        "type": "service-page",
+        "note": "料金ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-ingress",
+    "term": "Ingress",
+    "reading": "イングレス",
+    "translation": "内向きの通信（受信）",
+    "simple_explanation": "外から AWS の中へ入ってくるデータの流れです。",
+    "detailed_explanation": "イングレスは、外部から AWS のリソースへ入ってくる通信です。インターネットから AWS へのデータ受信は、一般に転送料金がかかりません。セキュリティグループのインバウンドルールで、許可するポートや送信元を制御します。インターネットからの入口にはインターネットゲートウェイ、ALB、CloudFront などがあります。最小限のポートと送信元だけを許可するのが基本です。",
+    "examples": [
+      "ALB が 443 番ポートで HTTPS を受け付ける",
+      "セキュリティグループで管理者の IP からのみ SSH を許可する"
+    ],
+    "related_services": [
+      "svc-security-groups-nacl",
+      "svc-elb",
+      "svc-vpc"
+    ],
+    "related_terms": [
+      "trm-egress",
+      "trm-data-transfer-cost",
+      "trm-port",
+      "trm-firewall"
+    ],
+    "sources": [
+      {
+        "title": "セキュリティグループ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "ネットワーク ACL",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-bandwidth",
+    "term": "Bandwidth",
+    "reading": "バンド幅",
+    "translation": "帯域幅",
+    "simple_explanation": "一度にどれだけのデータを流せるかを表す、道の広さのようなものです（たとえ）。",
+    "detailed_explanation": "帯域幅は、ネットワークが単位時間に転送できるデータ量の上限で、Mbps や Gbps で表します。実際に出ている量はスループット、往復の遅れはレイテンシーで、別の概念です。EC2 のインスタンスタイプごとにネットワーク帯域が異なり、Direct Connect は 1 Gbps や 10 Gbps などの専用接続を選べます。Site-to-Site VPN は 1 トンネルあたりの上限があるため、大量転送では Direct Connect が向きます。必要な帯域に基づいて接続方式を選びます。",
+    "examples": [
+      "大量データの継続転送には Direct Connect の帯域を確保する",
+      "大きなインスタンスタイプを選んでネットワーク帯域を増やす"
+    ],
+    "related_services": [
+      "svc-direct-connect",
+      "svc-site-to-site-vpn",
+      "svc-ec2"
+    ],
+    "related_terms": [
+      "trm-throughput",
+      "trm-latency",
+      "trm-direct-connect-term",
+      "trm-vpn"
+    ],
+    "sources": [
+      {
+        "title": "AWS Direct Connect とは",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "AWS Direct Connect",
+        "url": "https://aws.amazon.com/directconnect/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-vpn",
+    "term": "VPN (Virtual Private Network)",
+    "reading": "ブイピーエヌ",
+    "translation": "仮想プライベートネットワーク",
+    "simple_explanation": "インターネットの上に、他の人にのぞかれない専用の通り道を作る技術です。",
+    "detailed_explanation": "VPN は、インターネットなどの共有ネットワーク上に暗号化されたトンネルを作り、離れた拠点同士を安全に接続する技術です。AWS Site-to-Site VPN は、オンプレミスのネットワークと VPC を IPsec で接続します。短期間で低コストに導入できますが、インターネット経由のため帯域や遅延が安定しないことがあります。安定した帯域や低遅延が必要なら Direct Connect を使います。両者を併用して VPN を Direct Connect のバックアップにすることもあります。個人の接続には AWS Client VPN があります。",
+    "examples": [
+      "本社と VPC を Site-to-Site VPN でつなぐ",
+      "Direct Connect の障害時のバックアップに VPN を使う"
+    ],
+    "related_services": [
+      "svc-site-to-site-vpn",
+      "svc-direct-connect",
+      "svc-vpc"
+    ],
+    "related_terms": [
+      "trm-direct-connect-term",
+      "trm-encryption-in-transit",
+      "trm-hybrid-cloud",
+      "trm-transit-hub"
+    ],
+    "sources": [
+      {
+        "title": "AWS Site-to-Site VPN とは",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "AWS Client VPN とは",
+        "url": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html",
+        "type": "docs",
+        "note": "公式管理者ガイド"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-direct-connect-term",
+    "term": "Direct Connect",
+    "reading": "ダイレクト コネクト",
+    "translation": "専用線接続（Direct Connect）",
+    "simple_explanation": "自分の会社と AWS を、インターネットを通さず専用の回線で結ぶことです。",
+    "detailed_explanation": "AWS Direct Connect は、オンプレミスと AWS を専用のネットワーク接続で結ぶサービスです。インターネットを経由しないため、帯域と遅延が安定し、大量データ転送のコストも下がる場合があります。接続の開始まで時間がかかります。この接続自体は暗号化されないため、必要なら VPN を重ねるか MACsec などを検討します。冗長性を高めるには複数の接続や拠点を使います。Transit Gateway と組み合わせて多数の VPC へ接続できます。",
+    "examples": [
+      "基幹システムと AWS を安定した専用回線でつなぐ",
+      "Direct Connect を主回線、VPN を予備にする"
+    ],
+    "related_services": [
+      "svc-direct-connect",
+      "svc-site-to-site-vpn",
+      "svc-transit-gateway"
+    ],
+    "related_terms": [
+      "trm-vpn",
+      "trm-bandwidth",
+      "trm-hybrid-cloud",
+      "trm-latency"
+    ],
+    "sources": [
+      {
+        "title": "AWS Direct Connect とは",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "AWS Direct Connect",
+        "url": "https://aws.amazon.com/directconnect/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-peering",
+    "term": "VPC Peering",
+    "reading": "ピアリング",
+    "translation": "VPC ピアリング",
+    "simple_explanation": "2 つの VPC を直接つなぎ、同じネットワークのように通信できるようにすることです。",
+    "detailed_explanation": "VPC ピアリングは、2 つの VPC 間にプライベート IP で通信できる接続を作る機能です。異なるアカウントやリージョンの VPC も接続できます。トラフィックは AWS のネットワーク内を通ります。CIDR が重複していると接続できません。また推移的ではなく、A と B、B と C をつないでも A から C へは通信できません。多数の VPC をつなぐ場合は、Transit Gateway のほうが管理しやすくなります。ルートテーブルにも経路の追加が必要です。",
+    "examples": [
+      "開発 VPC と共通サービス VPC をピアリングする",
+      "別アカウントの VPC と接続する"
+    ],
+    "related_services": [
+      "svc-vpc-peering",
+      "svc-transit-gateway",
+      "svc-vpc"
+    ],
+    "related_terms": [
+      "trm-transit-hub",
+      "trm-cidr",
+      "trm-route-table",
+      "trm-private-link-term"
+    ],
+    "sources": [
+      {
+        "title": "VPC ピアリングとは",
+        "url": "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
+        "type": "docs",
+        "note": "公式ガイド"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-transit-hub",
+    "term": "Transit Hub",
+    "reading": "トランジット ハブ",
+    "translation": "トランジットハブ（中継の拠点）",
+    "simple_explanation": "たくさんのネットワークをまとめてつなぐ、駅のハブのような中継点です（たとえ）。",
+    "detailed_explanation": "ハブ・アンド・スポーク型は、中心（ハブ）に各ネットワーク（スポーク）をつなぎ、ハブを経由して通信させる構成です。AWS では AWS Transit Gateway がこの役割を担い、複数の VPC、VPN、Direct Connect を 1 か所に集約できます。VPC ピアリングのように 1 対 1 の接続を網目状に増やす必要がなくなり、管理が簡単になります。ルートテーブルで通信の可否も制御できます。多数の VPC やオンプレミス拠点を接続する場合に選びます。",
+    "examples": [
+      "10 個の VPC とオンプレミスを Transit Gateway でまとめる",
+      "共通サービス VPC を全 VPC から使えるようにする"
+    ],
+    "related_services": [
+      "svc-transit-gateway",
+      "svc-direct-connect",
+      "svc-site-to-site-vpn"
+    ],
+    "related_terms": [
+      "trm-peering",
+      "trm-vpn",
+      "trm-route-table",
+      "trm-hybrid-cloud"
+    ],
+    "sources": [
+      {
+        "title": "Transit Gateway とは",
+        "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+        "type": "docs",
+        "note": "公式ガイド"
+      },
+      {
+        "title": "AWS Transit Gateway",
+        "url": "https://aws.amazon.com/transit-gateway/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-endpoint",
+    "term": "VPC Endpoint",
+    "reading": "エンドポイント",
+    "translation": "VPC エンドポイント",
+    "simple_explanation": "インターネットに出ずに、VPC の中から AWS のサービスへつなぐ専用の出入口です。",
+    "detailed_explanation": "VPC エンドポイントは、インターネットゲートウェイや NAT を使わずに、VPC から AWS サービスへプライベートに接続する仕組みです。ゲートウェイエンドポイント（S3 と DynamoDB 対応、無料）と、インターフェイスエンドポイント（多くのサービス対応、PrivateLink を利用、有料）があります。通信は AWS ネットワーク内に留まり、安全性が高まり、NAT のデータ処理費用も減らせます。エンドポイントポリシーで許可する操作を絞れます。",
+    "examples": [
+      "プライベートサブネットの EC2 から S3 へ、ゲートウェイエンドポイントで接続する",
+      "インターフェイスエンドポイントで SQS にプライベート接続する"
+    ],
+    "related_services": [
+      "svc-vpc-endpoints",
+      "svc-privatelink",
+      "svc-s3",
+      "svc-dynamodb"
+    ],
+    "related_terms": [
+      "trm-private-link-term",
+      "trm-egress",
+      "trm-nat",
+      "trm-resource-policy"
+    ],
+    "sources": [
+      {
+        "title": "VPC エンドポイント（AWS PrivateLink）",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints.html",
+        "type": "docs",
+        "note": "公式ガイド"
+      },
+      {
+        "title": "ゲートウェイエンドポイント",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+        "type": "docs",
+        "note": "公式ガイド"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-private-link-term",
+    "term": "PrivateLink",
+    "reading": "プライベートリンク",
+    "translation": "AWS PrivateLink（プライベート接続）",
+    "simple_explanation": "サービスを、公開せずに特定の VPC にだけ安全に提供できる仕組みです。",
+    "detailed_explanation": "AWS PrivateLink は、VPC 内のインターフェイスエンドポイントを通じて、サービスにプライベート接続する技術です。AWS のサービス、他社が提供するサービス、自分で作ったサービスを、インターネットに出さずに利用できます。提供側は NLB の背後にサービスを置いてエンドポイントサービスとして公開します。VPC ピアリングと異なり、VPC 全体ではなく特定のサービスだけを公開でき、CIDR が重複していても使えます。",
+    "examples": [
+      "SaaS ベンダーのサービスを VPC 内からプライベートに使う",
+      "自社のアプリを他アカウントの VPC にだけ公開する"
+    ],
+    "related_services": [
+      "svc-privatelink",
+      "svc-vpc-endpoints",
+      "svc-elb"
+    ],
+    "related_terms": [
+      "trm-endpoint",
+      "trm-peering",
+      "trm-cidr"
+    ],
+    "sources": [
+      {
+        "title": "AWS PrivateLink とは",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+        "type": "docs",
+        "note": "公式ガイド"
+      },
+      {
+        "title": "AWS PrivateLink",
+        "url": "https://aws.amazon.com/privatelink/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-data-lake",
+    "term": "Data Lake",
+    "reading": "データ レイク",
+    "translation": "データレイク",
+    "simple_explanation": "いろいろな種類のデータを、そのままの形で大量にためておく大きな置き場です。",
+    "detailed_explanation": "データレイクは、構造化・半構造化・非構造化のデータを、元の形式のまま低コストで大量に保存し、後から分析に使えるようにした仕組みです。AWS では Amazon S3 が中心の保存先になり、Glue でカタログ化・変換、Athena でクエリ、Lake Formation でアクセス管理、QuickSight で可視化を行います。事前にスキーマを固定しないため柔軟ですが、整理しないと使いにくくなります。データウェアハウスは整形済みのデータを高速に集計する用途で、役割が異なります。",
+    "examples": [
+      "ログとセンサーデータを S3 に集めて Athena で分析する",
+      "Lake Formation で部署ごとにアクセス権を分ける"
+    ],
+    "related_services": [
+      "svc-s3",
+      "svc-glue",
+      "svc-athena",
+      "svc-lake-formation",
+      "svc-redshift"
+    ],
+    "related_terms": [
+      "trm-etl",
+      "trm-parquet",
+      "trm-columnar-storage",
+      "trm-data-classification"
+    ],
+    "sources": [
+      {
+        "title": "Amazon S3 ドキュメント",
+        "url": "https://docs.aws.amazon.com/s3/",
+        "type": "docs",
+        "note": "入口ページ"
+      },
+      {
+        "title": "Amazon S3 サービスページ",
+        "url": "https://aws.amazon.com/s3/",
+        "type": "service-page",
+        "note": "入口ページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-etl",
+    "term": "ETL (Extract, Transform, Load)",
+    "reading": "イーティーエル",
+    "translation": "抽出・変換・書き出し",
+    "simple_explanation": "データを取り出し、使いやすく整え、保管場所に入れる一連の作業です。",
+    "detailed_explanation": "ETL は、元のシステムからデータを抽出（Extract）し、形式や内容を変換（Transform）し、分析用の保存先へ書き込む（Load）処理です。AWS Glue はサーバーレスの ETL サービスで、データカタログやジョブ、クローラーを備えます。変換後にロードする ETL に対し、先にロードしてから変換する ELT もあります。大規模処理では EMR も使えます。出力に Parquet などの列指向形式を使うと、分析が速く安くなります。",
+    "examples": [
+      "Glue で CSV を Parquet に変換して S3 に保存する",
+      "業務 DB のデータを日次で Redshift に取り込む"
+    ],
+    "related_services": [
+      "svc-glue",
+      "svc-emr",
+      "svc-redshift",
+      "svc-s3"
+    ],
+    "related_terms": [
+      "trm-data-lake",
+      "trm-parquet",
+      "trm-batch-processing",
+      "trm-csv"
+    ],
+    "sources": [
+      {
+        "title": "AWS Glue 開発者ガイド",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+        "type": "docs",
+        "note": "サービス概要"
+      },
+      {
+        "title": "AWS Glue",
+        "url": "https://aws.amazon.com/glue/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-parquet",
+    "term": "Apache Parquet",
+    "reading": "パーケット",
+    "translation": "Parquet（列指向ファイル形式）",
+    "simple_explanation": "分析に向いた、データを列ごとにまとめて圧縮して保存するファイルの形式です。",
+    "detailed_explanation": "Parquet は、データを列単位で保存するオープンな列指向ファイル形式で、圧縮率が高く、必要な列だけ読めます。Athena や Redshift Spectrum はスキャンしたデータ量に応じて課金されるため、CSV や JSON から Parquet に変換すると、速度向上とコスト削減が見込めます。パーティション分割と組み合わせるとさらに効果的です。1 行ずつ頻繁に読み書きする用途には向きません。",
+    "examples": [
+      "Athena のクエリ費用を下げるため CSV を Parquet に変換する",
+      "Glue ジョブで Parquet を出力する"
+    ],
+    "related_services": [
+      "svc-athena",
+      "svc-glue",
+      "svc-s3",
+      "svc-redshift"
+    ],
+    "related_terms": [
+      "trm-columnar-storage",
+      "trm-csv",
+      "trm-json",
+      "trm-etl",
+      "trm-data-lake"
+    ],
+    "sources": [
+      {
+        "title": "Amazon Athena ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+        "type": "docs",
+        "note": "サービス概要"
+      },
+      {
+        "title": "Amazon Athena",
+        "url": "https://aws.amazon.com/athena/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "trm-columnar-storage",
+    "term": "Columnar Storage",
+    "reading": "カラムナー ストレージ",
+    "translation": "列指向ストレージ",
+    "simple_explanation": "表のデータを、行ごとでなく列ごとにまとめて保存する方法です。集計が速くなります。",
+    "detailed_explanation": "列指向ストレージは、同じ列の値を連続して保存する方式です。集計や分析で必要な列だけを読めば済み、同種の値は圧縮しやすいため、I/O が減ります。Amazon Redshift は列指向のデータウェアハウスで、大量データの集計（OLAP）に向きます。反対に、行を頻繁に更新する OLTP には、行指向の RDS や Aurora が向きます。ファイル形式では Parquet が列指向です。",
+    "examples": [
+      "Redshift で数億行の売上を集計する",
+      "行指向の RDS は注文の登録・更新に使う"
+    ],
+    "related_services": [
+      "svc-redshift",
+      "svc-athena"
+    ],
+    "related_terms": [
+      "trm-parquet",
+      "trm-olap",
+      "trm-oltp",
+      "trm-rdbms"
+    ],
+    "sources": [
+      {
+        "title": "What is Amazon Redshift?",
+        "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
+        "type": "docs",
+        "note": "公式管理ガイド"
+      },
+      {
+        "title": "Amazon Redshift",
+        "url": "https://aws.amazon.com/redshift/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  }
+]

@@ -1,0 +1,891 @@
+[
+  {
+    "id": "svc-serverless-app-repo",
+    "name": "AWS Serverless Application Repository",
+    "official_name": "AWS Serverless Application Repository",
+    "abbreviation": "SAR",
+    "reading": "サーバーレス アプリケーション リポジトリ",
+    "category": "compute",
+    "overview": "**一言でいうと**、Lambda などのサーバーレスアプリを社内や公開で共有・再利用するためのカタログです。\n\nアプリストアのように、公開されている構成を選んで自分のアカウントにデプロイできます。自分で作った構成をチームに配布するのにも使います。",
+    "problems_solved": [
+      "同じサーバーレス構成を毎回ゼロから作っている",
+      "承認済みの構成を組織内で配布したい",
+      "公開アプリをすぐ試したい"
+    ],
+    "use_cases": [
+      "社内の標準サーバーレステンプレート配布",
+      "公開サーバーレスアプリの検証",
+      "Lambda + API Gateway + DynamoDB 構成の再利用"
+    ],
+    "how_it_works": "アプリは CloudFormation テンプレートとメタデータのパッケージとして登録します。利用者はコンソールや CLI からデプロイし、自分のアカウント内にリソースを作成します。公開アプリは AWS の審査を経て掲載されます。",
+    "features": [
+      "サーバーレスアプリの公開・検索",
+      "CloudFormation によるデプロイ",
+      "IAM による公開範囲の制御",
+      "バージョン管理"
+    ],
+    "benefits": [
+      "構成の再利用で開発が速い",
+      "標準化しやすい",
+      "公開アプリをすぐ試せる"
+    ],
+    "limitations": [
+      "アプリの実行基盤ではない",
+      "公開には審査がある",
+      "デプロイ先のリソースは利用者アカウントに作られる"
+    ],
+    "availability": "カタログサービス。デプロイしたアプリの可用性は各リソース次第。",
+    "durability": "アプリの定義を保存。データは保存しない。",
+    "security": "IAM でデプロイ権限を制御。公開アプリでも内容を確認してからデプロイする。",
+    "performance": "該当なし。デプロイ後の性能は Lambda 等に依存。",
+    "scaling": "該当なし。",
+    "cost": "SAR 自体は追加料金なし。デプロイしたリソースの料金がかかる。",
+    "integrations": [
+      "[[svc-lambda]]",
+      "[[svc-api-gateway]]",
+      "[[svc-cloudformation]]",
+      "[[svc-dynamodb]]"
+    ],
+    "comparisons": [
+      "SAR と [[svc-ecr]]: SAR はアプリ構成のカタログ、ECR はコンテナイメージのレジストリ",
+      "SAR と [[svc-service-catalog-others]]: どちらも再利用の仕組み。SAR はサーバーレスアプリ特化"
+    ],
+    "exam_points": [
+      "サーバーレス構成の共有・再利用 → SAR",
+      "実行サービスではない",
+      "CloudFormation でデプロイされる"
+    ],
+    "common_mistakes": [
+      "SAR を Lambda の実行環境だと考える",
+      "公開アプリを内容確認せずデプロイする",
+      "SAR にデータを保存させる"
+    ],
+    "example_architecture": "社内標準の「API Gateway + Lambda + DynamoDB」テンプレートを SAR に登録し、各チームが自分のアカウントへデプロイする。",
+    "related_comparisons": [
+      "cmp-lambda-ec2-ecs-eks"
+    ],
+    "related_lessons": [
+      "les-d2-serverless-patterns",
+      "les-d2-immutable-automation"
+    ],
+    "related_terms": [
+      "trm-serverless",
+      "trm-infrastructure-as-code"
+    ],
+    "sources": [
+      {
+        "title": "What Is the AWS Serverless Application Repository?",
+        "url": "https://docs.aws.amazon.com/serverlessrepo/latest/devguide/what-is-serverlessrepo.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "AWS Serverless Application Repository",
+        "url": "https://aws.amazon.com/serverless/serverlessrepo/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "svc-ecs-anywhere",
+    "name": "Amazon ECS Anywhere",
+    "official_name": "Amazon ECS Anywhere",
+    "abbreviation": "ECS Anywhere",
+    "reading": "イーシーエス エニウェア",
+    "category": "compute",
+    "overview": "**一言でいうと**、AWS の外にあるオンプレミスや他社クラウドのサーバーも、ECS のクラスターの一部としてコンテナを動かせる機能です。\n\nAWS の管理画面はそのままに、手元のサーバーへタスクを配置できます。",
+    "problems_solved": [
+      "オンプレミスのコンテナをクラウドと同じ運用にしたい",
+      "データを拠点に置いたままコンテナを動かしたい",
+      "ハイブリッド環境の運用を統一したい"
+    ],
+    "use_cases": [
+      "工場・店舗のオンプレミスサーバー",
+      "データ主権の要件がある拠点",
+      "AWS とオンプレミスのハイブリッドコンテナ"
+    ],
+    "how_it_works": "外部インスタンスに ECS エージェントと SSM エージェントをインストールし、ECS クラスターに登録します。タスク定義は AWS 側で管理し、外部インスタンスで実行します。IAM ロールは外部インスタンス用に別途用意します。",
+    "features": [
+      "外部インスタンスの ECS クラスター登録",
+      "AWS からのタスク管理",
+      "SSM による接続管理",
+      "ハイブリッド運用"
+    ],
+    "benefits": [
+      "クラウドと同じ ECS の操作感",
+      "拠点のデータを近くで処理できる",
+      "既存サーバーを活用できる"
+    ],
+    "limitations": [
+      "外部インスタンスの管理は利用者の責任",
+      "AWS マネージドの機能制限がある",
+      "ネットワーク要件とエージェントの運用が必要"
+    ],
+    "availability": "外部インスタンスの可用性は利用者が設計する。",
+    "durability": "データは外部インスタンス側。AWS はタスク定義を管理。",
+    "security": "IAM ロール、SSM、TLS。外部インスタンスの OS  hardening は利用者責任。",
+    "performance": "外部ハードウェアの性能に依存。",
+    "scaling": "外部インスタンスの追加・削除で対応。",
+    "cost": "ECS Anywhere 自体の追加料金はなく、外部サーバーと AWS 側の利用料金。",
+    "integrations": [
+      "[[svc-ecs]]",
+      "[[svc-systems-manager]]",
+      "[[svc-iam]]",
+      "[[svc-ecr]]"
+    ],
+    "comparisons": [
+      "ECS Anywhere と [[svc-eks-anywhere]]: ECS のタスクを外部へ、EKS Anywhere は Kubernetes を外部へ",
+      "ECS Anywhere と [[svc-outposts]]: Outposts は AWS のハードウェアを拠点に設置。ECS Anywhere は既存サーバーを利用"
+    ],
+    "exam_points": [
+      "既存のオンプレミスサーバーで ECS タスク → ECS Anywhere",
+      "AWS 管理のハードウェアを拠点に置く → Outposts",
+      "エージェントのインストールが必要"
+    ],
+    "common_mistakes": [
+      "Outposts と ECS Anywhere を混同する",
+      "外部インスタンスの OS 管理も AWS がやると思う",
+      "すべての ECS 機能が使えると思う"
+    ],
+    "example_architecture": "店舗のサーバーに ECS エージェントを入れ、ECS Anywhere クラスターへ登録。本社の ECR からイメージを取得し、店舗内で在庫処理コンテナを実行する。",
+    "related_comparisons": [
+      "cmp-ecs-eks"
+    ],
+    "related_lessons": [
+      "les-d2-microservices-containers",
+      "les-d3-hybrid-connectivity"
+    ],
+    "related_terms": [
+      "trm-container",
+      "trm-orchestration",
+      "trm-hybrid-cloud"
+    ],
+    "sources": [
+      {
+        "title": "Amazon ECS Anywhere",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon ECS Anywhere",
+        "url": "https://aws.amazon.com/ecs/anywhere/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "svc-eks-anywhere",
+    "name": "Amazon EKS Anywhere",
+    "official_name": "Amazon EKS Anywhere",
+    "abbreviation": "EKS Anywhere",
+    "reading": "イーケーエス エニウェア",
+    "category": "compute",
+    "overview": "**一言でいうと**、Kubernetes クラスターをオンプレミスやエッジで、EKS に近い運用で作れるソフトウェアです。\n\nAWS のマネージド EKS そのものではなく、自分の環境に Kubernetes を構築し、AWS のツールやエコシステムとつなげます。",
+    "problems_solved": [
+      "オンプレミスで Kubernetes を運用したい",
+      "クラウドと同じツールでハイブリッド運用したい",
+      "エッジ拠点でコンテナを動かしたい"
+    ],
+    "use_cases": [
+      "オンプレミスの Kubernetes",
+      "エッジ拠点",
+      "ハイブリッドクラウド"
+    ],
+    "how_it_works": "EKS Anywhere の CLI でクラスターを作成し、管理します。VMware vSphere やベアメタルなどに対応します。コントロールプレーンは利用者側で管理します。AWS の EKS コンソールで管理するマネージドサービスではありません。",
+    "features": [
+      "オンプレミス Kubernetes",
+      "vSphere / ベアメタル対応",
+      "EKS と近い CLI 体験",
+      "GitOps 連携"
+    ],
+    "benefits": [
+      "クラウドとオンプレミスで運用を揃えやすい",
+      "既存ハードウェアを活用できる",
+      "Kubernetes の標準エコシステムを使える"
+    ],
+    "limitations": [
+      "コントロールプレーンの運用は利用者責任",
+      "AWS マネージド EKS とは別物",
+      "サポート範囲と構成に制約がある"
+    ],
+    "availability": "利用者がクラスターを設計・運用する。",
+    "durability": "利用者のストレージとバックアップ設計に依存。",
+    "security": "利用者の Kubernetes セキュリティ設計。IAM 連携は構成次第。",
+    "performance": "利用者のハードウェアに依存。",
+    "scaling": "ノード追加で対応。",
+    "cost": "EKS Anywhere 自体は無料。ハードウェアと運用コストが中心。",
+    "integrations": [
+      "[[svc-eks]]",
+      "[[svc-ecr]]",
+      "[[svc-iam]]",
+      "[[svc-direct-connect]]"
+    ],
+    "comparisons": [
+      "EKS Anywhere と [[svc-eks]]: EKS は AWS マネージド、EKS Anywhere は利用者環境でセルフ管理",
+      "EKS Anywhere と [[svc-ecs-anywhere]]: Kubernetes か ECS か",
+      "EKS Anywhere と [[svc-eks-distro]]: Anywhere はクラスター構築ツール、Distro は Kubernetes ディストリビューション"
+    ],
+    "exam_points": [
+      "オンプレミスに EKS 相当の Kubernetes → EKS Anywhere",
+      "マネージド EKS ではない",
+      "コントロールプレーンは利用者管理"
+    ],
+    "common_mistakes": [
+      "EKS Anywhere が AWS のマネージドサービスだと思う",
+      "EKS Distro との違いを混同する",
+      "コントロールプレーンの運用を AWS がやると思う"
+    ],
+    "example_architecture": "工場の vSphere 上に EKS Anywhere クラスターを作り、ECR からイメージを取得。AWS 側の EKS と GitOps で構成を統一する。",
+    "related_comparisons": [
+      "cmp-ecs-eks"
+    ],
+    "related_lessons": [
+      "les-d2-microservices-containers",
+      "les-d3-hybrid-connectivity"
+    ],
+    "related_terms": [
+      "trm-container",
+      "trm-orchestration",
+      "trm-hybrid-cloud"
+    ],
+    "sources": [
+      {
+        "title": "EKS Anywhere documentation",
+        "url": "https://anywhere.eks.amazonaws.com/docs/",
+        "type": "docs",
+        "note": "公式ドキュメント"
+      },
+      {
+        "title": "Amazon EKS Anywhere",
+        "url": "https://aws.amazon.com/eks/eks-anywhere/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "svc-eks-distro",
+    "name": "Amazon EKS Distro",
+    "official_name": "Amazon EKS Distro",
+    "abbreviation": "EKS-D",
+    "reading": "イーケーエス ディストロ",
+    "category": "compute",
+    "overview": "**一言でいうと**、EKS で使われている Kubernetes の構成を、自分で運用できる形で配布しているディストリビューションです。\n\n「EKS と同じ部品を自分で組み立てる」イメージで、クラウド外でも同じ Kubernetes バージョンを使いたいときに役立ちます。",
+    "problems_solved": [
+      "EKS と同じ Kubernetes を自環境で使いたい",
+      "Kubernetes のバージョンを自分で管理したい",
+      "ベンダーロックインを避けたい"
+    ],
+    "use_cases": [
+      "自前の Kubernetes 基盤",
+      "オンプレミス・エッジ",
+      "EKS と揃えた検証環境"
+    ],
+    "how_it_works": "EKS で検証済みの Kubernetes コンポーネントを、ソースとコンテナイメージとして提供します。クラスターの構築・運用は利用者が行います。EKS Anywhere の基盤にもなっています。",
+    "features": [
+      "EKS 互換の Kubernetes",
+      "ソースとイメージの提供",
+      "バージョン追跡",
+      "CNCF 準拠"
+    ],
+    "benefits": [
+      "EKS と同じ部品を使える",
+      "自分で運用できる",
+      "クラウド外でも利用可能"
+    ],
+    "limitations": [
+      "マネージドサービスではない",
+      "構築・更新・監視は利用者責任",
+      "サポートは構成次第"
+    ],
+    "availability": "利用者の設計に依存。",
+    "durability": "利用者の設計に依存。",
+    "security": "利用者の Kubernetes セキュリティ設計。",
+    "performance": "利用者のハードウェアに依存。",
+    "scaling": "利用者の設計に依存。",
+    "cost": "無料。ハードウェアと運用コスト。",
+    "integrations": [
+      "[[svc-eks-anywhere]]",
+      "[[svc-eks]]",
+      "[[svc-ecr]]"
+    ],
+    "comparisons": [
+      "EKS Distro と [[svc-eks]]: Distro はセルフ管理の部品、EKS はマネージド",
+      "EKS Distro と [[svc-eks-anywhere]]: Distro は Kubernetes 本体、Anywhere はクラスター構築ツール"
+    ],
+    "exam_points": [
+      "EKS と同じ Kubernetes を自前運用 → EKS Distro",
+      "マネージドではない",
+      "EKS Anywhere の基盤"
+    ],
+    "common_mistakes": [
+      "Distro をマネージド EKS だと思う",
+      "Anywhere と Distro を同じものだと思う",
+      "自動で高可用になると考える"
+    ],
+    "example_architecture": "自社データセンターの Kubernetes に EKS Distro を採用し、EKS と同じバージョンでアプリを検証する。",
+    "related_comparisons": [
+      "cmp-ecs-eks"
+    ],
+    "related_lessons": [
+      "les-d2-microservices-containers"
+    ],
+    "related_terms": [
+      "trm-container",
+      "trm-orchestration"
+    ],
+    "sources": [
+      {
+        "title": "What is Amazon EKS Distro?",
+        "url": "https://docs.aws.amazon.com/eks/latest/userguide/eks-distro.html",
+        "type": "docs",
+        "note": "公式ドキュメント"
+      },
+      {
+        "title": "Amazon EKS Distro",
+        "url": "https://aws.amazon.com/eks/eks-distro/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": "2026-12-02",
+    "review_status": "researched"
+  },
+  {
+    "id": "svc-device-farm",
+    "name": "AWS Device Farm",
+    "official_name": "AWS Device Farm",
+    "abbreviation": "Device Farm",
+    "reading": "デバイス ファーム",
+    "category": "other",
+    "overview": "**一言でいうと**、実機のスマートフォンやタブレットで、アプリのテストを自動または手動で実行できるサービスです。\n\nたくさんの機種を自分で用意しなくても、クラウド上の実機で動作確認できます。",
+    "problems_solved": [
+      "多数の実機でアプリをテストしたい",
+      "特定機種だけで起きる不具合を再現したい",
+      "テスト端末の調達・管理を減らしたい"
+    ],
+    "use_cases": [
+      "iOS / Android アプリの実機テスト",
+      "Web アプリのモバイルブラウザテスト",
+      "リモートでの手動操作確認"
+    ],
+    "how_it_works": "テスト対象のアプリをアップロードし、テストの種類と対象デバイスを選んで実行します。自動テスト（Appium など）と、リモートアクセスによる手動テストに対応します。",
+    "features": [
+      "実機デバイスのクラウド提供",
+      "自動テスト",
+      "リモート手動テスト",
+      "ビデオ・ログの記録"
+    ],
+    "benefits": [
+      "端末調達が不要",
+      "多機種を短時間で確認",
+      "テスト結果を記録できる"
+    ],
+    "limitations": [
+      "本番アプリの実行基盤ではない",
+      "利用可能な端末や時間に制限",
+      "テスト設計は利用者側"
+    ],
+    "availability": "AWS マネージド。",
+    "durability": "テスト結果を保存。アプリの本番データは扱わない。",
+    "security": "アップロードしたアプリとテストデータを分離。機密情報の扱いに注意。",
+    "performance": "テスト実行時間はデバイスとテスト内容に依存。",
+    "scaling": "多数のデバイスを同時利用可能。",
+    "cost": "デバイス利用時間に応じた従量課金。",
+    "integrations": [
+      "CI/CD ツールとの連携",
+      "テスト自動化フレームワーク"
+    ],
+    "comparisons": [
+      "Device Farm と [[svc-amplify]]: Device Farm はテスト、Amplify はアプリのビルド・ホスティング",
+      "Device Farm と [[svc-ec2]]: 実機テストは Device Farm、サーバーは EC2"
+    ],
+    "exam_points": [
+      "実機でのモバイルアプリテスト → Device Farm",
+      "本番配信サービスではない",
+      "端末管理を減らせる"
+    ],
+    "common_mistakes": [
+      "アプリのホスティングに使う",
+      "すべての実機が無制限に使えると思う",
+      "テスト自動化まで AWS が作ると思う"
+    ],
+    "example_architecture": "CI でビルドした Android アプリを Device Farm にアップロードし、主要 10 機種で自動テストを実行。結果をレポートとして保存する。",
+    "related_comparisons": [],
+    "related_lessons": [],
+    "related_terms": [
+      "trm-immutable-infrastructure"
+    ],
+    "sources": [
+      {
+        "title": "AWS Device Farm とは",
+        "url": "https://docs.aws.amazon.com/devicefarm/latest/developerguide/welcome.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "AWS Device Farm",
+        "url": "https://aws.amazon.com/device-farm/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "svc-managed-grafana",
+    "name": "Amazon Managed Grafana",
+    "official_name": "Amazon Managed Grafana",
+    "abbreviation": "AMG",
+    "reading": "マネージド グラファナ",
+    "category": "management",
+    "overview": "**一言でいうと**、人気の可視化ツール Grafana を、サーバー管理なしで使えるマネージドサービスです。\n\nCloudWatch、Prometheus、OpenSearch などのデータを 1 つのダッシュボードにまとめられます。",
+    "problems_solved": [
+      "複数の監視データを 1 画面で見たい",
+      "Grafana のサーバー運用を減らしたい",
+      "SSO でダッシュボードへのアクセスを制御したい"
+    ],
+    "use_cases": [
+      "運用ダッシュボード",
+      "コンテナ監視",
+      "ビジネスメトリクスの可視化"
+    ],
+    "how_it_works": "ワークスペースを作成し、IAM Identity Center や SAML でユーザーを認証します。データソースを追加してダッシュボードを作成します。Grafana のプラグインや API も利用できます。",
+    "features": [
+      "マネージド Grafana",
+      "SSO 連携",
+      "複数データソース",
+      "ダッシュボードの共有",
+      "API"
+    ],
+    "benefits": [
+      "サーバー運用が不要",
+      "複数ソースを統合できる",
+      "SSO で管理しやすい"
+    ],
+    "limitations": [
+      "対応リージョン・データソースに制限",
+      "Grafana の全機能が使えるわけではない",
+      "ユーザー数やワークスペースの料金"
+    ],
+    "availability": "AWS マネージドで高可用。",
+    "durability": "ダッシュボード設定を保存。監視データはデータソース側。",
+    "security": "IAM Identity Center / SAML、IAM ロール、VPC 接続。",
+    "performance": "大規模ダッシュボードではデータソースの性能に依存。",
+    "scaling": "ワークスペース単位で利用。",
+    "cost": "ワークスペースとユーザー数に応じた料金。",
+    "integrations": [
+      "[[svc-cloudwatch]]",
+      "[[svc-managed-prometheus]]",
+      "[[svc-opensearch]]",
+      "[[svc-iam-identity-center]]"
+    ],
+    "comparisons": [
+      "Managed Grafana と [[svc-quicksight]]: Grafana は時系列・運用監視、QuickSight は BI 分析",
+      "Managed Grafana と [[svc-cloudwatch]]: CloudWatch は監視基盤、Grafana は可視化"
+    ],
+    "exam_points": [
+      "Grafana をマネージドで使う → Managed Grafana",
+      "複数データソースの可視化",
+      "SSO 連携"
+    ],
+    "common_mistakes": [
+      "BI ツールの代わりに使う",
+      "Grafana 自体がメトリクスを保存すると思う",
+      "すべてのプラグインが使えると思う"
+    ],
+    "example_architecture": "EKS のメトリクスを Managed Prometheus に集め、CloudWatch のログと合わせて Managed Grafana でダッシュボード表示。IAM Identity Center で SSO。",
+    "related_comparisons": [
+      "cmp-cloudwatch-cloudtrail-config"
+    ],
+    "related_lessons": [
+      "les-d2-proxy-quotas-observability"
+    ],
+    "related_terms": [
+      "trm-audit-log"
+    ],
+    "sources": [
+      {
+        "title": "What is Amazon Managed Grafana?",
+        "url": "https://docs.aws.amazon.com/grafana/latest/userguide/what-is-Amazon-Managed-Service-Grafana.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "Amazon Managed Grafana",
+        "url": "https://aws.amazon.com/grafana/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "svc-managed-prometheus",
+    "name": "Amazon Managed Service for Prometheus",
+    "official_name": "Amazon Managed Service for Prometheus",
+    "abbreviation": "AMP",
+    "reading": "マネージド プロメテウス",
+    "category": "management",
+    "overview": "**一言でいうと**、Prometheus 互換のメトリクス収集・保存をマネージドで提供するサービスです。\n\nEKS などのコンテナ環境のメトリクスを、 PromQL で検索・可視化できます。",
+    "problems_solved": [
+      "Prometheus のストレージと運用を任せたい",
+      "EKS のメトリクスを長期保存したい",
+      "PromQL をそのまま使いたい"
+    ],
+    "use_cases": [
+      "EKS / ECS のメトリクス監視",
+      "Prometheus からの移行",
+      "Grafana との組み合わせ"
+    ],
+    "how_it_works": "ワークスペースを作成し、Prometheus サーバーやエージェントからリモート書き込みでメトリクスを送ります。PromQL でクエリし、Grafana などで可視化します。IAM と VPC で保護します。",
+    "features": [
+      "Prometheus 互換",
+      "リモート書き込み",
+      "PromQL",
+      "長期保存",
+      "IAM / VPC 対応"
+    ],
+    "benefits": [
+      "Prometheus の運用負荷を削減",
+      "スケールしやすい",
+      "既存の PromQL 資産を活用"
+    ],
+    "limitations": [
+      "Prometheus の全機能と完全一致ではない",
+      "取り込み量に応じた課金",
+      "クエリの同時実行に制限"
+    ],
+    "availability": "AWS マネージドで高可用。",
+    "durability": "メトリクスを保存。保持期間は設定による。",
+    "security": "IAM、VPC エンドポイント、TLS。",
+    "performance": "大規模なメトリクス取り込みに対応。クエリ性能はデータ量に依存。",
+    "scaling": "ワークスペース単位で自動スケール。",
+    "cost": "取り込んだメトリクス量と保存量、クエリ量に応じた課金。",
+    "integrations": [
+      "[[svc-eks]]",
+      "[[svc-managed-grafana]]",
+      "[[svc-cloudwatch]]",
+      "[[svc-iam]]"
+    ],
+    "comparisons": [
+      "AMP と [[svc-cloudwatch]]: Prometheus 互換が必要なら AMP、AWS ネイティブの監視は CloudWatch",
+      "AMP と [[svc-opensearch]]: メトリクスは AMP、ログ検索は OpenSearch"
+    ],
+    "exam_points": [
+      "Prometheus 互換のマネージドメトリクス → AMP",
+      "EKS の監視",
+      "PromQL"
+    ],
+    "common_mistakes": [
+      "CloudWatch の完全な代替だと思う",
+      "Prometheus の全機能が使えると思う",
+      "ログ保存に使う"
+    ],
+    "example_architecture": "EKS の Prometheus エージェントから AMP へリモート書き込みし、Managed Grafana で PromQL ダッシュボードを表示する。",
+    "related_comparisons": [
+      "cmp-cloudwatch-cloudtrail-config"
+    ],
+    "related_lessons": [
+      "les-d2-proxy-quotas-observability"
+    ],
+    "related_terms": [
+      "trm-audit-log"
+    ],
+    "sources": [
+      {
+        "title": "What is Amazon Managed Service for Prometheus?",
+        "url": "https://docs.aws.amazon.com/prometheus/latest/userguide/what-is-Amazon-Managed-Service-Prometheus.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "Amazon Managed Service for Prometheus",
+        "url": "https://aws.amazon.com/prometheus/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "svc-management-console",
+    "name": "AWS Management Console",
+    "official_name": "AWS Management Console",
+    "abbreviation": "Console",
+    "reading": "マネジメント コンソール",
+    "category": "management",
+    "overview": "**一言でいうと**、AWS のサービスをブラウザから操作する Web 画面です。\n\nコマンドを覚えていなくても、クリックで設定できます。ただし、本番の自動化には CLI や IaC を使うのが基本です。",
+    "problems_solved": [
+      "GUI で AWS を操作したい",
+      "設定内容を視覚的に確認したい",
+      "初心者が AWS を学びたい"
+    ],
+    "use_cases": [
+      "学習・調査",
+      "手動での設定確認",
+      "緊急時の操作"
+    ],
+    "how_it_works": "ブラウザでサインインし、IAM ユーザー / ロール / Identity Center の権限で操作します。リージョンを切り替え、各サービスの画面を開きます。操作履歴は CloudTrail に記録されます。",
+    "features": [
+      "Web GUI",
+      "リージョン切替",
+      "サービス検索",
+      "CloudShell",
+      "IAM 連携"
+    ],
+    "benefits": [
+      "直感的に操作できる",
+      "設定を目で確認できる",
+      "学習に向く"
+    ],
+    "limitations": [
+      "大量・反復作業には不向き",
+      "手作業はミスしやすい",
+      "自動化・再現性は IaC が優れる"
+    ],
+    "availability": "AWS が提供する Web サービス。",
+    "durability": "該当なし。",
+    "security": "IAM、MFA、Identity Center、CloudTrail。ルートユーザーの日常利用は避ける。",
+    "performance": "画面操作のため、大量操作には向かない。",
+    "scaling": "該当なし。",
+    "cost": "コンソール自体は無料。操作したリソースに料金。",
+    "integrations": [
+      "[[svc-iam]]",
+      "[[svc-cloudtrail]]",
+      "[[svc-iam-identity-center]]",
+      "[[svc-cloudformation]]"
+    ],
+    "comparisons": [
+      "Console と [[svc-cloudformation]]: Console は手動、CloudFormation はコードで再現",
+      "Console と AWS CLI: どちらも操作手段。自動化は CLI / IaC"
+    ],
+    "exam_points": [
+      "GUI 操作は Console",
+      "本番の再現性・自動化は IaC",
+      "操作監査は CloudTrail"
+    ],
+    "common_mistakes": [
+      "Console の操作が自動的にコード化されると思う",
+      "Console に独自の権限があると思う",
+      "本番の大量変更を手作業で行う"
+    ],
+    "example_architecture": "学習時は Console で VPC を作り、本番では同じ構成を CloudFormation テンプレートで再現する。",
+    "related_comparisons": [
+      "cmp-cloudwatch-cloudtrail-config"
+    ],
+    "related_lessons": [
+      "les-f-aws-overview",
+      "les-d1-iam-users-roles-policies"
+    ],
+    "related_terms": [
+      "trm-infrastructure-as-code",
+      "trm-audit-log"
+    ],
+    "sources": [
+      {
+        "title": "What is the AWS Management Console?",
+        "url": "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "AWS Management Console",
+        "url": "https://aws.amazon.com/console/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "svc-elastic-transcoder",
+    "name": "Amazon Elastic Transcoder",
+    "official_name": "Amazon Elastic Transcoder",
+    "abbreviation": "Elastic Transcoder",
+    "reading": "エラスティック トランスコーダー",
+    "category": "other",
+    "overview": "**一言でいうと**、動画ファイルを、再生端末に合わせた形式・解像度・ビットレートに変換するサービスです。\n\nスマートフォン向け、Web 向けなど、複数の出力を S3 に生成できます。ただし **2025年11月13日でサポート終了** となりました。新規設計では後継の AWS Elemental MediaConvert を使います。",
+    "problems_solved": [
+      "動画を端末ごとに変換したい",
+      "大量の動画を自動変換したい",
+      "S3 の動画を配信用に変換したい"
+    ],
+    "use_cases": [
+      "動画配信のエンコード",
+      "アーカイブ動画の形式変換",
+      "モバイル向けの低ビットレート生成"
+    ],
+    "how_it_works": "入力ファイルを S3 に置き、パイプラインとジョブを作成して変換します。出力は S3 に保存されます。ジョブの状態は API / コンソールで確認できます。",
+    "features": [
+      "動画・音声の変換",
+      "プリセット",
+      "パイプライン",
+      "S3 入出力",
+      "ジョブ管理"
+    ],
+    "benefits": [
+      "サーバー管理なしで変換",
+      "大量ジョブを並列処理",
+      "S3 と直接連携"
+    ],
+    "limitations": [
+      "2025年11月13日でサポート終了（新規利用不可）",
+      "後継は AWS Elemental MediaConvert",
+      "試験では歴史的サービスとして出題される可能性がある"
+    ],
+    "availability": "2025年11月13日でサポート終了。現行の動画変換は MediaConvert。",
+    "durability": "入出力は S3 に保存。",
+    "security": "IAM、S3、KMS。入力ファイルの権限に注意。",
+    "performance": "ジョブを並列に実行。動画の長さと解像度に依存。",
+    "scaling": "パイプラインとジョブでスケール。",
+    "cost": "変換した動画の分数・解像度に応じた課金。",
+    "integrations": [
+      "[[svc-s3]]",
+      "[[svc-lambda]]",
+      "[[svc-cloudwatch]]",
+      "[[svc-iam]]"
+    ],
+    "comparisons": [
+      "Elastic Transcoder と AWS Elemental MediaConvert: 高度な配信向けは MediaConvert",
+      "Elastic Transcoder と [[svc-s3]]: S3 は保存、Transcoder は変換"
+    ],
+    "exam_points": [
+      "動画変換の現行サービス → AWS Elemental MediaConvert",
+      "Elastic Transcoder は 2025年11月13日で終了",
+      "S3 と組み合わせる点は MediaConvert でも同じ"
+    ],
+    "common_mistakes": [
+      "動画の配信CDNだと考える",
+      "すべての最新コーデックに対応すると思う",
+      "画像変換に使う"
+    ],
+    "example_architecture": "S3 にアップロードされた動画を Lambda で検知し、Elastic Transcoder で 1080p / 720p / 480p に変換。出力を CloudFront で配信する。",
+    "related_comparisons": [],
+    "related_lessons": [
+      "les-d3-data-transfer"
+    ],
+    "related_terms": [
+      "trm-object-storage"
+    ],
+    "sources": [
+      {
+        "title": "Amazon Elastic Transcoder とは",
+        "url": "https://aws.amazon.com/elastictranscoder/details/",
+        "type": "service-page",
+        "note": "公式プロダクト詳細（終了告知を含む）"
+      },
+      {
+        "title": "Amazon Elastic Transcoder",
+        "url": "https://aws.amazon.com/elastictranscoder/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": "2026-12-02",
+    "review_status": "researched"
+  },
+  {
+    "id": "svc-kinesis-video-streams",
+    "name": "Amazon Kinesis Video Streams",
+    "official_name": "Amazon Kinesis Video Streams",
+    "abbreviation": "KVS",
+    "reading": "キネシス ビデオ ストリームズ",
+    "category": "analytics",
+    "overview": "**一言でいうと**、カメラや IoT デバイスから映像を安全に取り込み、リアルタイムまたは後から分析できるサービスです。\n\n映像をクラウドに送り、機械学習や再生、監視に使います。WebRTC による双方向の低遅延通信にも対応します。",
+    "problems_solved": [
+      "多数のカメラ映像をクラウドに集めたい",
+      "映像をリアルタイムに分析したい",
+      "低遅延の映像コミュニケーションを作りたい"
+    ],
+    "use_cases": [
+      "防犯カメラ",
+      "工場の映像監視",
+      "映像の機械学習",
+      "WebRTC の映像通話"
+    ],
+    "how_it_works": "デバイスから Kinesis Video Streams に映像を送信し、ストリームとして保存します。コンシューマーアプリケーションで読み出して処理したり、Lambda や SageMaker で分析したりします。WebRTC ではシグナリングとメディア中継を提供します。",
+    "features": [
+      "映像ストリームの取り込み",
+      "保存と再生",
+      "WebRTC",
+      "機械学習連携",
+      "暗号化"
+    ],
+    "benefits": [
+      "大量の映像をマネージドで扱える",
+      "リアルタイム分析に連携",
+      "低遅延の双方向通信"
+    ],
+    "limitations": [
+      "映像以外の汎用データには向かない",
+      "保持期間と料金に注意",
+      "デバイス側の実装が必要"
+    ],
+    "availability": "AWS マネージドで複数 AZ。",
+    "durability": "ストリームを保存。保持期間は設定による。",
+    "security": "IAM、KMS、TLS。映像のプライバシーに注意。",
+    "performance": "低遅延の映像取り込みと再生。帯域に依存。",
+    "scaling": "ストリーム単位でスケール。",
+    "cost": "取り込み量、保存量、再生量に応じた課金。",
+    "integrations": [
+      "[[svc-ai-ml-services]]",
+      "[[svc-kinesis]]",
+      "[[svc-s3]]"
+    ],
+    "comparisons": [
+      "KVS と [[svc-kinesis]]: KVS は映像、Kinesis Data Streams は汎用ストリーム",
+      "KVS と [[svc-cloudfront]]: KVS は映像の取り込み・処理、CloudFront は配信"
+    ],
+    "exam_points": [
+      "カメラ映像の取り込み・分析 → Kinesis Video Streams",
+      "WebRTC 対応",
+      "汎用データは Kinesis Data Streams"
+    ],
+    "common_mistakes": [
+      "通常の Kinesis と混同する",
+      "映像の配信CDNだと思う",
+      "保存期間を無制限だと思う"
+    ],
+    "example_architecture": "工場のカメラから KVS に映像を送り、Lambda で異常を検知。映像は S3 にアーカイブし、監視画面で再生する。",
+    "related_comparisons": [
+      "cmp-kinesis-streams-firehose-sqs"
+    ],
+    "related_lessons": [
+      "les-d3-streaming-ingestion"
+    ],
+    "related_terms": [
+      "trm-stream-processing",
+      "trm-streaming"
+    ],
+    "sources": [
+      {
+        "title": "What is Amazon Kinesis Video Streams?",
+        "url": "https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon Kinesis Video Streams",
+        "url": "https://aws.amazon.com/kinesis/video-streams/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  }
+]

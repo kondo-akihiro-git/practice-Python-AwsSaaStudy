@@ -1,0 +1,31 @@
+[
+{"id":"q-d4-031","domain":4,"task":"4.2","category":"一括請求","difficulty":"advanced","question_type":"single",
+"question":"ある会社は、AWS Organizationsで開発・本番・分析の3つのアカウントを使っています。本番アカウントで購入したSavings Plansの未使用分が余っている一方、分析アカウントはオンデマンドで課金されています。追加の購入なしで、組織全体の割引の使用効率を上げたいです。最も適切な方法はどれですか。",
+"choices":[{"id":"A","text":"アカウントを1つに統合して、すべてを本番アカウントに移す"},{"id":"B","text":"アカウントごとに別々にSavings Plansを追加購入する"},{"id":"C","text":"Savings Plansを解約して、すべてオンデマンドにする"},{"id":"D","text":"Organizationsの一括請求（コンソリデーティッドビリング）を使い、割引の共有を有効のままにする"}],
+"correct_answers":["D"],
+"explanation":"一括請求を使うと、組織内の全アカウントの使用量が合算され、Savings PlansやRIの割引は、既定ではメンバーアカウント間で共有されます。余った分が他アカウントの対象使用量に自動で適用されます。共有設定が無効になっていないか確認するのがポイントです。",
+"choice_explanations":{"A":"アカウント分離のメリットを失い、不要な大掛かりな変更です。","B":"追加購入なしの条件に反し、さらにコストが増えます。","C":"割引を捨てることになり、コストが増えます。","D":"正しい。追加購入なしで、アカウントをまたいで割引を活用できます。"},
+"key_conditions":["Organizations配下の3アカウント","本番のSavings Plans未使用分","追加購入なし"],
+"related_lessons":["les-d4-cost-management-tools","les-d4-purchasing-options"],"related_services":["svc-organizations","svc-savings-plans-ri"],"related_terms":["trm-consolidated-billing","trm-savings-plan"],
+"sources":[{"title":"一括請求","url":"https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html","type":"docs","note":""}],"last_verified":null,"review_status":"draft"},
+
+{"id":"q-d4-032","domain":4,"task":"4.2","category":"コンテナコスト","difficulty":"advanced","question_type":"multiple",
+"question":"ECSで動かす2種類のワークロードがあります。(1) 24時間稼働するAPIサービス、(2) 中断されても再試行できるバッチタスク。サーバー（EC2）の管理負担を減らしながら、コストを最小にしたいです。適切な選択を2つ選択してください。",
+"choices":[{"id":"A","text":"(1)のAPIにFargateを使い、Compute Savings Plansで使用量をコミットする"},{"id":"B","text":"(2)のバッチにオンデマンドのFargateを使い続ける"},{"id":"C","text":"(2)のバッチをFargate Spotで実行する"},{"id":"D","text":"(1)のAPIをFargate Spotで実行する"},{"id":"E","text":"(2)のバッチ用に専有ホストを借りる"}],
+"correct_answers":["A","C"],
+"explanation":"安定して常時動くワークロードには、Compute Savings PlansがFargateにも適用できます。中断を許容できるバッチには、Fargate Spotで大幅な割引を受けられます（中断されうる）。常時稼働のAPIをSpotにすると、中断で可用性が下がります。",
+"choice_explanations":{"A":"正しい。安定した常時利用に割引が適用されます。","B":"割引なしで、中断を許容できる条件を活かせていません。","C":"正しい。再試行できるバッチはSpotの割引が使えます。","D":"中断される可能性があり、24時間稼働のAPIには不向きです。","E":"専有ホストはFargateとは無関係で、追加費用です。"},
+"key_conditions":["常時稼働のAPI","中断可の再試行バッチ","EC2管理を減らす","コスト最小"],
+"related_lessons":["les-d4-compute-cost","les-d4-purchasing-options"],"related_services":["svc-fargate","svc-ecs","svc-savings-plans-ri"],"related_terms":["trm-spot-instance","trm-savings-plan","trm-container"],
+"sources":[{"title":"AWS Fargate の料金","url":"https://aws.amazon.com/fargate/pricing/","type":"service-page","note":"Fargate Spotの仕様は公式で確認"}],"last_verified":null,"review_status":"draft"},
+
+{"id":"q-d4-033","domain":4,"task":"4.2","category":"コンピューティング選択","difficulty":"advanced","question_type":"single",
+"question":"毎時0分に、1回あたり約20分かかるデータ変換ジョブを実行します。処理はコンテナイメージとして用意済みで、ジョブの間（残りの40分）はコンピューティングを使いたくありません。サーバー管理はしたくなく、コストを最小にしたいです。最も適切な方法はどれですか。",
+"choices":[{"id":"A","text":"EventBridgeのスケジュールでAWS Lambdaを起動する"},{"id":"B","text":"常時稼働のEC2インスタンスでcronを実行する"},{"id":"C","text":"常に1タスクを実行し続けるFargateサービスにする"},{"id":"D","text":"EventBridgeのスケジュールでFargateのタスクを起動し、完了したら終了させる"}],
+"correct_answers":["D"],
+"explanation":"Lambdaの最大実行時間は15分のため、20分のジョブは完走できません。EventBridgeのスケジュールでFargateタスクを起動し、終わったら停止させれば、実行中の20分だけ課金され、サーバー管理も不要です。",
+"choice_explanations":{"A":"Lambdaの最大実行時間（15分）を超えるため、完了できません。","B":"待機の40分も課金され、OSの管理も必要です。","C":"常時課金され、使わない時間にも支払います。","D":"正しい。必要な時間だけ課金され、管理不要で、時間制限にも収まります。"},
+"key_conditions":["毎時1回、約20分","コンテナ化済み","待機時は課金したくない","サーバー管理なし"],
+"related_lessons":["les-d4-compute-cost","les-d3-lambda-sizing-decoupling"],"related_services":["svc-fargate","svc-eventbridge","svc-lambda"],"related_terms":["trm-container","trm-serverless"],
+"sources":[{"title":"AWS Lambda の制限","url":"https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html","type":"docs","note":""}],"last_verified":null,"review_status":"draft"}
+]

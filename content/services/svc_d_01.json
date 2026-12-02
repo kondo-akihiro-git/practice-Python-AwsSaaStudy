@@ -1,0 +1,828 @@
+[
+  {
+    "id": "svc-elasticache",
+    "name": "Amazon ElastiCache",
+    "official_name": "Amazon ElastiCache",
+    "abbreviation": "ElastiCache",
+    "reading": "エラスティキャッシュ",
+    "category": "database",
+    "overview": "**一言でいうと**、マネージドなインメモリキャッシュを提供するサービスです。データベースへの問い合わせ結果やセッション情報をメモリに置き、何度も同じ計算をしないようにします。\n\n図書館の司書が、よく聞かれる質問の答えを手元のメモに置いておくイメージ（たとえ）です。エンジンは **Redis** 系（Valkey）と **Memcached** から選べます。",
+    "problems_solved": [
+      "RDBMS への同じ問い合わせが多く、データベースがボトルネックになっている",
+      "アプリケーションの応答時間（レイテンシ）をミリ秒未満まで下げたい",
+      "複数サーバー間でセッションを共有したい",
+      "ランキングやカウンタなど、高速に更新するデータを扱いたい"
+    ],
+    "use_cases": [
+      "データベースの読み取り結果をキャッシュする（キャッシュアサイド）",
+      "Web アプリのセッションストア",
+      "リアルタイムランキング（Redis の Sorted Set）",
+      "Pub/Sub やレート制限のカウンタ",
+      "ゲームのリーダーボード"
+    ],
+    "how_it_works": "アプリはまずキャッシュに問い合わせ、ヒットすればその値を返します。ミスした場合だけデータベースへ問い合わせ、結果をキャッシュに書き込みます（[[trm-cache-hit]]）。\n\n- **Redis（Valkey）**: 文字列だけでなくリスト・セット・Sorted Set・Pub/Sub などを扱える。永続化やレプリケーション、クラスターモードに対応。\n- **Memcached**: シンプルなキー・バリュー型。マルチスレッドでスケールしやすい。\n- **ノード**を複数 AZ に配置でき、自動フェイルオーバーも設定できる。\n- キャッシュなので、消えても再取得できるデータを置くのが原則。",
+    "features": [
+      "マネージドな Redis / Memcached",
+      "マルチ AZ と自動フェイルオーバー（Redis）",
+      "読み取りレプリカによる読み取りスケール",
+      "クラスターモードによるシャーディング（Redis）",
+      "保管時の暗号化と転送時の暗号化",
+      "バックアップと復元（Redis）"
+    ],
+    "benefits": [
+      "データベースの負荷を大幅に下げられる",
+      "応答時間を短縮できる",
+      "アプリをステートレスに保ちやすい（セッションを外出し）",
+      "運用負荷が小さいマネージドサービス"
+    ],
+    "limitations": [
+      "キャッシュミス時は結局データベースへ行くため、根本的な DB 性能問題は別途解決が必要",
+      "メモリ容量に上限があり、追い出し（eviction）戦略の設計が必要",
+      "永続データの唯一の保存先には向かない",
+      "VPC 内に配置するため、ネットワーク設計が必要"
+    ],
+    "availability": "Redis はマルチ AZ の自動フェイルオーバーを構成できる。Memcached はノード単位で、アプリ側で複数ノードを意識する。",
+    "durability": "インメモリのキャッシュ。Redis はバックアップを取得できるが、消えても再生成できるデータを置くのが基本。",
+    "security": "VPC 内に配置し、セキュリティグループで制御する。保管時・転送時の暗号化、IAM 認証（Redis）に対応する。",
+    "performance": "マイクロ秒〜ミリ秒未満の応答。読み取りが多い処理の短縮に効果が大きい。",
+    "scaling": "ノードのサイズ変更、読み取りレプリカの追加、Redis クラスターモードでのシャーディング。",
+    "cost": "ノードの時間料金とデータ転送。Reserved Nodes や Savings Plans で割引できる。使っていない大きなノードはコストの無駄になりやすい。",
+    "integrations": [
+      "[[svc-rds]] / [[svc-aurora]] の前段キャッシュ",
+      "[[svc-lambda]] からのセッション・キャッシュ利用",
+      "[[svc-cloudwatch]] による監視",
+      "[[svc-vpc]] 内のアプリから接続"
+    ],
+    "comparisons": [
+      "ElastiCache と [[svc-dynamodb]]: ElastiCache はキャッシュ専用。DynamoDB は永続データベース",
+      "Redis と Memcached: 豊富なデータ型・永続化・Pub/Sub は Redis、単純さとマルチスレッドは Memcached",
+      "ElastiCache と [[svc-cloudfront]]: ElastiCache はアプリ内キャッシュ、CloudFront はエッジでのコンテンツ配信"
+    ],
+    "exam_points": [
+      "「読み取りが多い」「同じクエリの繰り返し」「セッション共有」→ ElastiCache",
+      "Redis は Sorted Set によるランキング、Pub/Sub、リーダーボードに使える",
+      "Memcached はマルチスレッドでシンプル、永続化なし",
+      "マルチ AZ 自動フェイルオーバーは Redis",
+      "キャッシュは永続ストレージではない"
+    ],
+    "common_mistakes": [
+      "永続データの保存先として ElastiCache を選ぶ",
+      "Memcached で自動フェイルオーバーやレプリケーションを期待する",
+      "キャッシュを入れれば DB の書き込み性能も上がると考える",
+      "セッションを各 EC2 のローカルに持ったままにする"
+    ],
+    "example_architecture": "Web 層の EC2 / Lambda が Aurora の読み取り結果を ElastiCache for Redis にキャッシュ。セッションも Redis に保存し、複数 AZ のアプリから共有。Redis はマルチ AZ で自動フェイルオーバーを有効にする。",
+    "related_comparisons": [
+      "cmp-rds-aurora-dynamodb",
+      "cmp-multi-az-read-replica"
+    ],
+    "related_lessons": [
+      "les-d3-elasticache-caching",
+      "les-f-database-basics",
+      "les-d2-caching-edge",
+      "les-d4-database-cost"
+    ],
+    "related_terms": [
+      "trm-in-memory-cache",
+      "trm-cache-hit",
+      "trm-ttl",
+      "trm-read-replica",
+      "trm-connection-pooling",
+      "trm-sticky-session"
+    ],
+    "sources": [
+      {
+        "title": "What is Amazon ElastiCache?",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon ElastiCache",
+        "url": "https://aws.amazon.com/elasticache/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "svc-redshift",
+    "name": "Amazon Redshift",
+    "official_name": "Amazon Redshift",
+    "abbreviation": "Redshift",
+    "reading": "レッドシフト",
+    "category": "analytics",
+    "overview": "**一言でいうと**、大量のデータを列方向にまとめて高速に集計する、マネージドなデータウェアハウスです。\n\n売上明細を 1 件ずつ探すのではなく、「地域別・月別の合計」を一気に計算するのが得意です（[[trm-olap]]）。S3 のデータレイクを直接問い合わせる **Redshift Spectrum** もあります。",
+    "problems_solved": [
+      "数百万〜数十億行のデータを BI ツールで高速に集計したい",
+      "S3 のデータレイクと DWH を組み合わせて分析したい",
+      "複数のデータソースを統合した分析基盤を作りたい",
+      "定期的なレポート作成を高速化したい"
+    ],
+    "use_cases": [
+      "企業のデータウェアハウス",
+      "BI ダッシュボードのバックエンド",
+      "S3 のログ・イベントデータの分析（Spectrum）",
+      "データレイク上の Parquet データの集計"
+    ],
+    "how_it_works": "列指向（[[trm-columnar-storage]]）のストレージにデータを保持し、MPP（Massively Parallel Processing）で複数ノードに分散して並列に処理します。\n\n- **プロビジョニング型**: RA3 ノードなどをクラスターとして構成。\n- **サーバーレス型**: ワークロードに応じて自動でスケール。\n- **Redshift Spectrum**: クラスターから S3 の外部テーブルを直接読む。\n- **AQUA** や **Result Cache** でさらに高速化。\n- 取り込みは COPY コマンドや [[svc-glue]]、[[svc-kinesis]] など。",
+    "features": [
+      "列指向ストレージと MPP",
+      "Redshift Spectrum による S3 直接分析",
+      "サーバーレス版",
+      "自動的なテーブル設計支援（Sort Key / Distribution Key）",
+      "マテリアライズドビュー",
+      "マルチ AZ（RA3 の一部構成）",
+      "IAM・KMS・VPC と統合"
+    ],
+    "benefits": [
+      "大規模な集計クエリが速い",
+      "S3 データレイクとシームレスに連携できる",
+      "マネージドで運用負荷が小さい",
+      "BI ツールとの接続が豊富"
+    ],
+    "limitations": [
+      "1 行ずつの更新・削除が多い OLTP には向かない",
+      "ノードサイズや分散キーの設計がperformanceに影響する",
+      "アイドル状態でもプロビジョニング型はコストがかかる",
+      "同時実行数やクエリの種類によってはチューニングが必要"
+    ],
+    "availability": "RA3 のマルチ AZ 構成や、スナップショットからの復元で可用性を確保する。サーバーレスは AWS が管理する。",
+    "durability": "自動バックアップとスナップショット。S3 に保存される。クロスリージョンスナップショットも可能。",
+    "security": "VPC 内に配置、IAM、KMS による暗号化、SSL 接続、監査ログ。",
+    "performance": "列指向 + 並列処理 + 圧縮で、巨大な集計を高速化する。分散キーとソートキーの設計が重要。",
+    "scaling": "ノード追加（Elastic Resize）、RA3 のストレージとコンピュートの分離、サーバーレスの自動スケール。",
+    "cost": "ノードの時間料金（プロビジョニング型）または処理量（サーバーレス）。使わない時間は停止やサーバーレスを検討する。",
+    "integrations": [
+      "[[svc-s3]] のデータレイク（Spectrum）",
+      "[[svc-glue]] による ETL とカタログ",
+      "[[svc-quicksight]] による可視化",
+      "[[svc-kinesis]] / [[svc-dms]] からの取り込み",
+      "[[svc-lake-formation]] による権限管理"
+    ],
+    "comparisons": [
+      "Redshift と [[svc-athena]]: Redshift は DWH で高速・常時利用向け。Athena は S3 へのサーバーレス問い合わせで従量課金",
+      "Redshift と [[svc-rds]]: Redshift は分析（OLAP）、RDS は業務処理（OLTP）",
+      "Redshift と [[svc-opensearch]]: Redshift は集計分析、OpenSearch は全文検索・ログ検索"
+    ],
+    "exam_points": [
+      "大規模な集計・DWH・BI → Redshift",
+      "S3 のデータを直接 SQL で分析 → Redshift Spectrum または Athena",
+      "列指向・MPP・圧縮 → Redshift",
+      "OLTP の代わりに Redshift を選ばない",
+      "常時使わない分析ならサーバーレスや Athena を比較"
+    ],
+    "common_mistakes": [
+      "頻繁な単一行更新が必要な業務 DB として Redshift を選ぶ",
+      "Redshift が自動で全てのクエリを最適化すると考える",
+      "S3 のデータを Redshift に必ずロードしないと分析できないと考える（Spectrum がある）",
+      "アイドル時のコストを無視する"
+    ],
+    "example_architecture": "S3 に日次の売上・ログを Parquet で蓄積し、Glue でカタログ化。Redshift Spectrum で S3 を直接集計し、Quicksight でダッシュボード表示。重い集計は Redshift のマテリアライズドビューに持つ。",
+    "related_comparisons": [
+      "cmp-rds-aurora-dynamodb",
+      "cmp-s3-ebs-efs"
+    ],
+    "related_lessons": [
+      "les-d3-database-selection",
+      "les-d3-data-lake-analytics",
+      "les-f-database-basics",
+      "les-d4-database-cost"
+    ],
+    "related_terms": [
+      "trm-olap",
+      "trm-columnar-storage",
+      "trm-data-lake",
+      "trm-etl",
+      "trm-parquet"
+    ],
+    "sources": [
+      {
+        "title": "What is Amazon Redshift?",
+        "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
+        "type": "docs",
+        "note": "公式管理ガイド"
+      },
+      {
+        "title": "Amazon Redshift",
+        "url": "https://aws.amazon.com/redshift/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "svc-documentdb",
+    "name": "Amazon DocumentDB",
+    "official_name": "Amazon DocumentDB (with MongoDB compatibility)",
+    "abbreviation": "DocumentDB",
+    "reading": "ドキュメントディービー",
+    "category": "database",
+    "overview": "**一言でいうと**、JSON のようなドキュメントをそのまま保存できる、MongoDB 互換のマネージドデータベースです。\n\n紙の書類を項目ごとに分解して表に入れるのではなく、1 枚の書類として丸ごと保存するイメージです。柔軟なスキーマが必要なアプリに向きます。",
+    "problems_solved": [
+      "項目が頻繁に変わるデータを柔軟に保存したい",
+      "MongoDB のアプリをマネージド環境へ移行したい",
+      "ネストした JSON 構造をそのまま検索したい",
+      "RDBMS の固定スキーマが合わない"
+    ],
+    "use_cases": [
+      "コンテンツ管理（CMS）",
+      "ユーザープロフィールやカタログ",
+      "モバイル・Web アプリのバックエンド",
+      "MongoDB からの移行"
+    ],
+    "how_it_works": "ドキュメント（JSON に似た BSON）をコレクションに保存します。MongoDB の API と互換性があり、既存のドライバーやツールをある程度そのまま使えます。\n\n- ストレージとコンピュートが分離されたクラスター構成。\n- 6 方向に 3 つの AZ へ複製する耐久性設計。\n- 読み取りレプリカを最大 15 台追加できる。\n- 自動バックアップ、ポイントインタイム復元。\n- ストレージは自動で拡張される。",
+    "features": [
+      "MongoDB 互換 API",
+      "マルチ AZ の自動複製",
+      "最大 15 の読み取りレプリカ",
+      "自動バックアップとポイントインタイム復元",
+      "保管時・転送時の暗号化",
+      "VPC 内での分離"
+    ],
+    "benefits": [
+      "スキーマレスな柔軟性",
+      "マネージドで運用が楽",
+      "読み取りスケールが容易",
+      "MongoDB 資産を活かしやすい"
+    ],
+    "limitations": [
+      "MongoDB の全機能・全バージョンと完全互換ではない",
+      "複雑な JOIN やトランザクション中心の処理は RDBMS が向く",
+      "インスタンスサイズの変更に時間がかかる場合がある",
+      "書き込み性能は設定とワークロード次第"
+    ],
+    "availability": "3 つの AZ に 6 方向で複製し、自動フェイルオーバーする。",
+    "durability": "複数 AZ への複製と自動バックアップ。",
+    "security": "VPC、セキュリティグループ、IAM、KMS、TLS。",
+    "performance": "読み取りレプリカで読み取りを分散。インデックス設計が重要。",
+    "scaling": "インスタンスサイズの変更、レプリカ追加、ストレージ自動拡張。",
+    "cost": "インスタンス時間料金、ストレージ、I/O、バックアップ。",
+    "integrations": [
+      "[[svc-lambda]] / [[svc-ecs]] からのアプリ接続",
+      "[[svc-dms]] による MongoDB からの移行",
+      "[[svc-cloudwatch]] 監視",
+      "[[svc-secrets-manager]] で認証情報管理"
+    ],
+    "comparisons": [
+      "DocumentDB と [[svc-dynamodb]]: DocumentDB は MongoDB 互換のドキュメント DB。DynamoDB はキー・バリュー/ドキュメントでサーバーレス",
+      "DocumentDB と [[svc-rds]]: 柔軟な JSON は DocumentDB、複雑な JOIN と厳密なスキーマは RDS",
+      "DocumentDB と [[svc-neptune]]: グラフ関係の探索は Neptune"
+    ],
+    "exam_points": [
+      "MongoDB 互換のドキュメント DB → DocumentDB",
+      "柔軟なスキーマ + JSON → DocumentDB または DynamoDB",
+      "グラフ探索 → Neptune",
+      "完全マネージドの MongoDB が必要 → DocumentDB",
+      "複雑な JOIN が必要なら RDS/Aurora"
+    ],
+    "common_mistakes": [
+      "DocumentDB が MongoDB と完全互換だと思う",
+      "JOIN が多い業務システムに DocumentDB を選ぶ",
+      "DynamoDB と DocumentDB の違いを曖昧にする",
+      "グラフデータベースの代わりに使う"
+    ],
+    "example_architecture": "商品カタログを DocumentDB に JSON ドキュメントとして保存。Web 層の ECS から読み取り、読み取りレプリカで参照負荷を分散。画像は S3、検索は OpenSearch に任せる。",
+    "related_comparisons": [
+      "cmp-rds-aurora-dynamodb"
+    ],
+    "related_lessons": [
+      "les-d3-database-selection",
+      "les-f-database-basics",
+      "les-d3-db-migration"
+    ],
+    "related_terms": [
+      "trm-nosql",
+      "trm-json",
+      "trm-read-replica",
+      "trm-eventual-consistency"
+    ],
+    "sources": [
+      {
+        "title": "What is Amazon DocumentDB?",
+        "url": "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon DocumentDB",
+        "url": "https://aws.amazon.com/documentdb/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "svc-neptune",
+    "name": "Amazon Neptune",
+    "official_name": "Amazon Neptune",
+    "abbreviation": "Neptune",
+    "reading": "ネプチューン",
+    "category": "database",
+    "overview": "**一言でいうと**、人と人、商品と購入、道路と道路など「つながり」を高速にたどるグラフデータベースです。\n\n友達の友達の友達、のように関係を何段もたどる処理が得意です。Gremlin と SPARQL に対応し、グラフ分析にも使えます。",
+    "problems_solved": [
+      "関係の深さを何段もたどりたい",
+      "推薦や不正検知の関係分析をしたい",
+      "ナレッジグラフを構築したい",
+      "SQL の JOIN では遅くなる多段の関係探索をしたい"
+    ],
+    "use_cases": [
+      "ソーシャルグラフ・友達の友達",
+      "商品レコメンド",
+      "不正検知（送金・アカウントの関係）",
+      "ナレッジグラフ・オントロジー",
+      "ネットワーク・物流の経路分析"
+    ],
+    "how_it_works": "頂点（ノード）と辺（エッジ）でデータを表現し、隣接関係をたどるクエリを高速に実行します。\n\n- **プロパティグラフ**: Apache TinkerPop Gremlin で問い合わせ。\n- **RDF グラフ**: SPARQL で問い合わせ。\n- 最大 15 の読み取りレプリカ。\n- 3 つの AZ にまたがる複製。\n- Neptune Analytics でグラフ分析を高速化できる。",
+    "features": [
+      "プロパティグラフと RDF の両対応",
+      "Gremlin / SPARQL",
+      "マルチ AZ と読み取りレプリカ",
+      "ポイントインタイム復元",
+      "Neptune Analytics",
+      "IAM・KMS・VPC 統合"
+    ],
+    "benefits": [
+      "多段の関係探索が速い",
+      "マネージドで運用が楽",
+      "推薦・不正検知などの分析に強い",
+      "標準的なグラフクエリ言語を利用できる"
+    ],
+    "limitations": [
+      "単純なキー・バリューや集計処理は DynamoDB / Redshift が向く",
+      "グラフ以外の一般的な業務データには過剰",
+      "大規模グラフの設計とクエリのチューニングが必要",
+      "東京リージョンなど一部リージョンの提供状況に注意"
+    ],
+    "availability": "複数 AZ に複製し、自動フェイルオーバーする。",
+    "durability": "6 方向の複製と自動バックアップ、ポイントインタイム復元。",
+    "security": "VPC、IAM、KMS、TLS。",
+    "performance": "隣接関係をたどるクエリに最適化。インメモリキャッシュも利用。",
+    "scaling": "読み取りレプリカの追加、インスタンスサイズの変更、Neptune Analytics。",
+    "cost": "インスタンス時間料金、ストレージ、I/O。",
+    "integrations": [
+      "[[svc-lambda]] / [[svc-ecs]] からのアプリ接続",
+      "[[svc-s3]] からの一括ロード",
+      "[[svc-glue]] によるデータ変換",
+      "[[svc-cloudwatch]] 監視"
+    ],
+    "comparisons": [
+      "Neptune と [[svc-documentdb]]: 関係探索は Neptune、ドキュメント保存は DocumentDB",
+      "Neptune と [[svc-redshift]]: 集計分析は Redshift、関係の探索は Neptune",
+      "Neptune と [[svc-dynamodb]]: 単純なアクセスは DynamoDB、多段の関係は Neptune"
+    ],
+    "exam_points": [
+      "「関係」「つながり」「何段もたどる」→ Neptune",
+      "ソーシャル・推薦・不正検知のグラフ → Neptune",
+      "Gremlin / SPARQL → Neptune",
+      "単純な KVS に Neptune を選ばない",
+      "グラフ分析の高速化 → Neptune Analytics"
+    ],
+    "common_mistakes": [
+      "ドキュメント DB とグラフ DB を混同する",
+      "単純な検索に Neptune を選ぶ",
+      "Neptune が SQL の完全な代替になると考える",
+      "リージョン提供状況を確認しない"
+    ],
+    "example_architecture": "ユーザーと商品の購入履歴を Neptune のグラフとして保持。Lambda から Gremlin で「この商品を買った人は次にこれを買う」を多段探索し、推薦 API を返す。",
+    "related_comparisons": [
+      "cmp-rds-aurora-dynamodb"
+    ],
+    "related_lessons": [
+      "les-d3-database-selection",
+      "les-f-database-basics"
+    ],
+    "related_terms": [
+      "trm-nosql",
+      "trm-sharding",
+      "trm-eventual-consistency"
+    ],
+    "sources": [
+      {
+        "title": "What is Amazon Neptune?",
+        "url": "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "Amazon Neptune",
+        "url": "https://aws.amazon.com/neptune/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "svc-keyspaces",
+    "name": "Amazon Keyspaces",
+    "official_name": "Amazon Keyspaces (for Apache Cassandra)",
+    "abbreviation": "Keyspaces",
+    "reading": "キースペーシズ",
+    "category": "database",
+    "overview": "**一言でいうと**、Apache Cassandra と互換性のある、サーバーレスのワイドカラムデータベースです。\n\n大量の書き込みを複数ノードに分散する Cassandra の考え方を、サーバー管理なしで使えます。CQL（Cassandra Query Language）で操作します。",
+    "problems_solved": [
+      "大量の時系列データや IoT データを高い書き込み性能で保存したい",
+      "Cassandra の運用負荷をなくしたい",
+      "リージョン障害に備えたマルチリージョン構成を取りたい",
+      "キャパシティ計画をせずに自動スケールしたい"
+    ],
+    "use_cases": [
+      "IoT のセンサーデータ",
+      "メッセージ・イベントの履歴",
+      "高書き込みのアプリケーションデータ",
+      "Cassandra からの移行",
+      "マルチリージョンの低遅延アクセス"
+    ],
+    "how_it_works": "テーブルはパーティションキーでデータを分散し、クラスタリングキーで並び順を決めます（[[trm-partition-key]]）。\n\n- **オンデマンド**と**プロビジョンド**のキャパシティモード。\n- サーバーレスで、ノードの管理が不要。\n- 最大 3 つのリージョンにまたがるマルチリージョン複製。\n- CQL と Cassandra ドライバーに対応。\n- 暗号化は既定で有効。",
+    "features": [
+      "Cassandra 互換（CQL）",
+      "サーバーレス",
+      "オンデマンド / プロビジョンド",
+      "マルチリージョン複製",
+      "自動スケール",
+      "保管時暗号化が既定",
+      "ポイントインタイム復元"
+    ],
+    "benefits": [
+      "書き込みを水平にスケールしやすい",
+      "サーバー管理が不要",
+      "マルチリージョンで低遅延",
+      "Cassandra の資産を活かせる"
+    ],
+    "limitations": [
+      "JOIN や複雑なトランザクションは苦手",
+      "クエリはパーティションキー中心に設計する必要がある",
+      "集計・分析は Athena / Redshift などに任せる",
+      "Cassandra の全機能と完全互換ではない"
+    ],
+    "availability": "マルチ AZ に自動複製。マルチリージョン複製も可能。",
+    "durability": "複数 AZ への複製とポイントインタイム復元。",
+    "security": "IAM、VPC エンドポイント、KMS、TLS。",
+    "performance": "パーティションキー設計により書き込みを分散。単一桁ミリ秒の応答を目指せる。",
+    "scaling": "サーバーレスで自動。プロビジョンドはキャパシティを調整。",
+    "cost": "オンデマンドは読み書きとストレージの従量課金。プロビジョンドはキャパシティ単位の時間料金。",
+    "integrations": [
+      "[[svc-lambda]] / [[svc-ecs]] からの CQL 接続",
+      "[[svc-glue]] による ETL",
+      "[[svc-athena]] による分析",
+      "[[svc-dms]] による Cassandra 移行"
+    ],
+    "comparisons": [
+      "Keyspaces と [[svc-dynamodb]]: どちらもサーバーレス NoSQL。Keyspaces は Cassandra/CQL 互換、DynamoDB は独自 API",
+      "Keyspaces と [[svc-rds]]: 柔軟なクエリと JOIN は RDS、大量書き込みは Keyspaces",
+      "Keyspaces と [[svc-timestream]]: 時系列特化は Timestream、汎用ワイドカラムは Keyspaces"
+    ],
+    "exam_points": [
+      "Cassandra 互換 + サーバーレス → Keyspaces",
+      "大量書き込み + マルチリージョン → Keyspaces",
+      "CQL → Keyspaces",
+      "JOIN が必要なら RDS/Aurora",
+      "時系列特化なら Timestream も比較"
+    ],
+    "common_mistakes": [
+      "JOIN が多い処理に Keyspaces を選ぶ",
+      "DynamoDB と Keyspaces の互換性を混同する",
+      "パーティションキー設計を無視する",
+      "分析クエリを Keyspaces だけで完結させようとする"
+    ],
+    "example_architecture": "IoT デバイスから毎秒大量のイベントを Keyspaces に書き込み、パーティションキーをデバイス ID、クラスタリングキーを時刻にする。分析は Glue で S3 に出力し Athena で集計。",
+    "related_comparisons": [
+      "cmp-rds-aurora-dynamodb"
+    ],
+    "related_lessons": [
+      "les-d3-database-selection",
+      "les-f-database-basics"
+    ],
+    "related_terms": [
+      "trm-nosql",
+      "trm-partition-key",
+      "trm-sharding",
+      "trm-eventual-consistency"
+    ],
+    "sources": [
+      {
+        "title": "What is Amazon Keyspaces?",
+        "url": "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon Keyspaces",
+        "url": "https://aws.amazon.com/keyspaces/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "svc-qldb",
+    "name": "Amazon QLDB",
+    "official_name": "Amazon Quantum Ledger Database",
+    "abbreviation": "QLDB",
+    "reading": "キューエルディービー",
+    "category": "database",
+    "overview": "**一言でいうと**、データの変更履歴を改ざんできない形で記録する、台帳（レジャー）型のデータベースです。\n\n会計の帳簿のように「いつ、誰が、何を変えたか」をすべて残します。**注意: QLDB は 2025年7月31日にサポートを終了しており、新規利用はできません。** 現在は Aurora PostgreSQL や DynamoDB などへの移行が案内されています。試験では「台帳・監査履歴」という用途の理解にとどめ、現行サービスを選ぶようにしてください。",
+    "problems_solved": [
+      "データの変更履歴を改ざん検知可能な形で残したい",
+      "監査やコンプライアンスの証跡が必要",
+      "複数システム間の記録の一貫性を証明したい"
+    ],
+    "use_cases": [
+      "金融・会計の台帳",
+      "サプライチェーンの履歴",
+      "監査証跡が必要な業務"
+    ],
+    "how_it_works": "追記専用（append-only）のジャーナルに変更を記録し、ハッシュチェーンで改ざんを検知します。\n\n- 現在はサポート終了済み。\n- 新規設計では Aurora PostgreSQL の履歴テーブル、DynamoDB Streams、CloudTrail などで代替する。",
+    "features": [
+      "追記専用の台帳",
+      "暗号学的ハッシュチェーン",
+      "SQL ライクな PartiQL",
+      "サーバーレス",
+      "（サポート終了済み）"
+    ],
+    "benefits": [
+      "履歴の完全性を証明しやすい",
+      "運用がマネージド"
+    ],
+    "limitations": [
+      "2025年7月31日にサポート終了",
+      "新規利用不可",
+      "現行の設計では代替サービスを選ぶ",
+      "一般的な検索・集計には向かない"
+    ],
+    "availability": "サポート終了済み。",
+    "durability": "サポート終了済み。",
+    "security": "サポート終了済み。",
+    "performance": "サポート終了済み。",
+    "scaling": "サポート終了済み。",
+    "cost": "サポート終了済み。",
+    "integrations": [
+      "Aurora PostgreSQL / DynamoDB への移行を検討"
+    ],
+    "comparisons": [
+      "QLDB と [[svc-aurora]]: 現行の台帳用途は Aurora PostgreSQL の履歴設計で代替",
+      "QLDB と [[svc-dynamodb]]: DynamoDB Streams で変更履歴を記録できる",
+      "QLDB と [[svc-cloudtrail]]: CloudTrail は API 操作の監査ログ、QLDB はデータ自体の台帳"
+    ],
+    "exam_points": [
+      "「台帳」「改ざんできない履歴」というキーワードは QLDB の概念",
+      "QLDB はサポート終了済みのため、現行の設計では代替を選ぶ",
+      "API 監査は CloudTrail、データ変更履歴はアプリ設計で記録",
+      "新規に QLDB を採用する問題は出ないと考える"
+    ],
+    "common_mistakes": [
+      "QLDB が現在も新規利用できると思う",
+      "CloudTrail と QLDB の役割を混同する",
+      "台帳用途で RDS の通常テーブルだけを使い履歴を残さない",
+      "サポート終了を無視して設計する"
+    ],
+    "example_architecture": "（参考）監査が必要な取引履歴は Aurora PostgreSQL に追記専用テーブルとハッシュ列を用意し、更新前後の値を記録する。API 操作は CloudTrail、データ変更はアプリの監査ログで残す。",
+    "related_comparisons": [
+      "cmp-rds-aurora-dynamodb",
+      "cmp-cloudwatch-cloudtrail-config"
+    ],
+    "related_lessons": [
+      "les-d3-database-selection",
+      "les-f-database-basics",
+      "les-d1-data-governance"
+    ],
+    "related_terms": [
+      "trm-acid",
+      "trm-audit-log"
+    ],
+    "sources": [
+      {
+        "title": "Amazon QLDB end of support",
+        "url": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html",
+        "type": "docs",
+        "note": "公式ドキュメント（サポート終了の案内を含む）"
+      },
+      {
+        "title": "Amazon QLDB",
+        "url": "https://aws.amazon.com/qldb/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": "2026-12-02",
+    "review_status": "researched"
+  },
+  {
+    "id": "svc-rds-proxy",
+    "name": "Amazon RDS Proxy",
+    "official_name": "Amazon RDS Proxy",
+    "abbreviation": "RDS Proxy",
+    "reading": "アールディーエス プロキシ",
+    "category": "database",
+    "overview": "**一言でいうと**、アプリと RDS / Aurora の間に立って、データベース接続をまとめて再利用するマネージドプロキシです。\n\nたくさんの客が窓口に並ぶ代わりに、受付が代表して用件をまとめるイメージです。Lambda のように接続を大量に作るアプリで特に効果があります。",
+    "problems_solved": [
+      "Lambda の同時実行が増えて DB の接続数が上限に達する",
+      "接続の確立・切断に時間がかかる",
+      "フェイルオーバー時にアプリの接続が切れて復旧が遅い",
+      "認証情報をアプリに持たせたくない"
+    ],
+    "use_cases": [
+      "Lambda から RDS / Aurora への接続",
+      "接続数が多い Web アプリ",
+      "Aurora のフェイルオーバーを短時間で終えたい",
+      "IAM 認証や Secrets Manager と組み合わせたい"
+    ],
+    "how_it_works": "アプリは RDS Proxy のエンドポイントに接続し、Proxy がバックエンドの DB へ接続をプールして再利用します（[[trm-connection-pooling]]）。\n\n- フェイルオーバーを検知して新しい DB へ接続を振り直す。\n- **IAM 認証**と **Secrets Manager** の認証情報を代行できる。\n- Aurora / RDS のマルチ AZ 構成で利用。\n- プロキシ自体もマルチ AZ で高可用。",
+    "features": [
+      "接続プーリング",
+      "高速フェイルオーバー",
+      "IAM 認証",
+      "Secrets Manager 連携",
+      "マルチ AZ",
+      "VPC 内のプライベート接続"
+    ],
+    "benefits": [
+      "DB の接続数を抑えられる",
+      "Lambda の接続オーバーヘッドを削減",
+      "フェイルオーバー時間を短縮",
+      "認証情報の管理を集中できる"
+    ],
+    "limitations": [
+      "対応エンジン・バージョンに制限がある",
+      "プロキシ自体の料金が追加でかかる",
+      "すべての接続問題を解決するわけではない",
+      "プロキシの最大接続数などのクォータに注意"
+    ],
+    "availability": "プロキシは複数 AZ にまたがって高可用に構成される。",
+    "durability": "データを保存しない。DB 側の耐久性に依存する。",
+    "security": "IAM 認証、Secrets Manager、TLS、VPC、セキュリティグループ。",
+    "performance": "接続確立のコストを削減し、フェイルオーバーを高速化する。クエリ自体は速くしない。",
+    "scaling": "プロキシが接続をプールしてスケール。DB 側の性能は別途確保する。",
+    "cost": "プロキシの時間料金と、DB インスタンスの料金が別にかかる。",
+    "integrations": [
+      "[[svc-rds]] / [[svc-aurora]]",
+      "[[svc-lambda]]",
+      "[[svc-secrets-manager]]",
+      "[[svc-iam]]",
+      "[[svc-cloudwatch]]"
+    ],
+    "comparisons": [
+      "RDS Proxy とアプリ側の接続プール: Proxy はマネージドで Lambda に向く。アプリ側プールは一般のサーバーアプリで使える",
+      "RDS Proxy と [[svc-elasticache]]: Proxy は接続管理、ElastiCache はデータキャッシュ",
+      "RDS Proxy と [[svc-elb]]: ELB は HTTP/TCP の負荷分散、Proxy は DB 接続のプール"
+    ],
+    "exam_points": [
+      "Lambda + RDS の接続数問題 → RDS Proxy",
+      "フェイルオーバー短縮 → RDS Proxy",
+      "IAM 認証 / Secrets Manager 連携 → RDS Proxy",
+      "クエリの高速化ではなく接続の最適化",
+      "プロキシにも料金がかかる"
+    ],
+    "common_mistakes": [
+      "RDS Proxy がクエリ結果をキャッシュすると考える",
+      "すべての DB エンジンで使えると思う",
+      "プロキシを入れれば DB の CPU 不足も解決すると思う",
+      "Lambda 以外では不要と決めつける"
+    ],
+    "example_architecture": "API Gateway → Lambda → RDS Proxy → Aurora。Lambda の同時実行が増えても Proxy が接続をプールし、Aurora の接続上限を超えない。認証情報は Secrets Manager から Proxy が取得する。",
+    "related_comparisons": [
+      "cmp-rds-aurora-dynamodb",
+      "cmp-lambda-ec2-ecs-eks"
+    ],
+    "related_lessons": [
+      "les-d2-proxy-quotas-observability",
+      "les-d3-rds-aurora-replicas",
+      "les-d3-lambda-sizing-decoupling",
+      "les-d2-serverless-patterns"
+    ],
+    "related_terms": [
+      "trm-connection-pooling",
+      "trm-read-replica",
+      "trm-throttling"
+    ],
+    "sources": [
+      {
+        "title": "Using Amazon RDS Proxy",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+        "type": "docs",
+        "note": "公式ユーザーガイド"
+      },
+      {
+        "title": "Amazon RDS Proxy",
+        "url": "https://aws.amazon.com/rds/proxy/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  },
+  {
+    "id": "svc-timestream",
+    "name": "Amazon Timestream",
+    "official_name": "Amazon Timestream",
+    "abbreviation": "Timestream",
+    "reading": "タイムストリーム",
+    "category": "database",
+    "overview": "**一言でいうと**、時刻とともに増え続ける時系列データを、自動で階層化して保存・分析するサーバーレスの時系列データベースです。\n\n温度センサーの記録のように「いつ、どの値だったか」を大量に保存し、直近は細かく、古いデータは粗く集計して保持できます。",
+    "problems_solved": [
+      "IoT センサーの時系列データが大量に増え続ける",
+      "直近データは細かく、長期データは集計して安く保存したい",
+      "時系列の集計クエリを高速に実行したい",
+      "サーバー管理なしで時系列 DB を使いたい"
+    ],
+    "use_cases": [
+      "IoT センサーデータ",
+      "アプリケーションのメトリクス",
+      "設備監視・異常検知",
+      "時系列のダッシュボード"
+    ],
+    "how_it_works": "時系列データを **メモリストア**（直近・高速）と **磁気ストア**（長期・低コスト）に自動で階層化します。\n\n- 時間範囲に応じて自動でデータを集計する（時間ベースの保持期間）。\n- SQL ライクなクエリ。\n- サーバーレスで自動スケール。\n- Timestream for InfluxDB は別の提供形態。",
+    "features": [
+      "時系列特化のサーバーレス DB",
+      "メモリ / 磁気ストアの自動階層化",
+      "時間範囲の自動集計",
+      "SQL ライクなクエリ",
+      "自動スケール",
+      "暗号化と VPC 対応"
+    ],
+    "benefits": [
+      "時系列データを安く長期保存できる",
+      "集計クエリが速い",
+      "サーバー管理が不要",
+      "IoT やメトリクスに最適"
+    ],
+    "limitations": [
+      "汎用のトランザクション DB ではない",
+      "JOIN や複雑な業務処理には向かない",
+      "時系列以外のデータには過剰",
+      "リージョンごとの提供状況に注意"
+    ],
+    "availability": "マネージドで複数 AZ に保存。",
+    "durability": "自動で複数 AZ に複製。",
+    "security": "IAM、KMS、VPC エンドポイント、TLS。",
+    "performance": "時系列の書き込みと時間範囲集計に最適化。",
+    "scaling": "サーバーレスで自動スケール。",
+    "cost": "書き込み量、保存量、クエリ量の従量課金。階層化により長期保存を抑えられる。",
+    "integrations": [
+      "IoT デバイスやアプリからの時系列データ",
+      "[[svc-kinesis]] / [[svc-lambda]] からの取り込み",
+      "[[svc-quicksight]] での可視化",
+      "[[svc-cloudwatch]] 監視"
+    ],
+    "comparisons": [
+      "Timestream と [[svc-keyspaces]]: 時系列特化は Timestream、汎用ワイドカラムは Keyspaces",
+      "Timestream と [[svc-redshift]]: 大規模な業務分析は Redshift、時系列メトリクスは Timestream",
+      "Timestream と [[svc-dynamodb]]: 単純な KVS は DynamoDB、時間範囲集計は Timestream"
+    ],
+    "exam_points": [
+      "IoT / メトリクスの時系列データ → Timestream",
+      "自動階層化で長期保存コストを下げる",
+      "サーバーレスで自動スケール",
+      "汎用 OLTP には使わない",
+      "時系列集計が中心なら Timestream を検討"
+    ],
+    "common_mistakes": [
+      "通常の業務データベースとして Timestream を選ぶ",
+      "DynamoDB で時系列を扱う場合とのコスト比較をしない",
+      "JOIN が必要な分析に使う",
+      "Timestream for InfluxDB との違いを混同する"
+    ],
+    "example_architecture": "工場のセンサーが Kinesis → Lambda 経由で Timestream に書き込み。直近 7 日はメモリストア、それ以前は磁気ストアで集計保持。Grafana でダッシュボード表示し、異常値を EventBridge で通知する。",
+    "related_comparisons": [
+      "cmp-rds-aurora-dynamodb",
+      "cmp-kinesis-streams-firehose-sqs"
+    ],
+    "related_lessons": [
+      "les-d3-database-selection",
+      "les-d3-streaming-ingestion",
+      "les-d3-data-lake-analytics"
+    ],
+    "related_terms": [
+      "trm-stream-processing",
+      "trm-olap",
+      "trm-partition-key"
+    ],
+    "sources": [
+      {
+        "title": "What is Amazon Timestream?",
+        "url": "https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html",
+        "type": "docs",
+        "note": "公式デベロッパーガイド"
+      },
+      {
+        "title": "Amazon Timestream",
+        "url": "https://aws.amazon.com/timestream/",
+        "type": "service-page",
+        "note": "サービスページ"
+      }
+    ],
+    "last_verified": null,
+    "review_status": "draft"
+  }
+]

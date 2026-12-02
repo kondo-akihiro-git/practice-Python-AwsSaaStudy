@@ -1,0 +1,520 @@
+[
+ {
+  "id": "q-d4-043",
+  "domain": 4,
+  "task": "4.3",
+  "category": "Redshift",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "ある会社は、数 TB の分析データを持ち、BI ツールから 24 時間 365 日、多数の利用者が複雑な結合クエリを実行しています。この使い方は今後 3 年間続く見込みです。クエリ性能を保ちながら、分析基盤のコストを最も下げたいと考えています。最も適切な選択肢はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "RDS for MySQL の大きなインスタンスに分析データを置く"
+   },
+   {
+    "id": "B",
+    "text": "Redshift をオンデマンドで運用する"
+   },
+   {
+    "id": "C",
+    "text": "Athena で、すべてのクエリを S3 に対して直接実行する"
+   },
+   {
+    "id": "D",
+    "text": "Redshift のリザーブドノードを購入して運用する"
+   }
+  ],
+  "correct_answers": [
+   "D"
+  ],
+  "explanation": "常時、大量の複雑なクエリが続く用途はデータウェアハウスである Redshift が向きます。使い続けることが確実なら、リザーブドノードの確約で、オンデマンドより割引を受けられます。\n\nクエリが少ないなら Athena、トランザクション処理なら RDS、というように用途で選びます。",
+  "choice_explanations": {
+   "A": "RDS は OLTP 向けです。大規模な分析・複雑な結合には向きません。",
+   "B": "動作はしますが、3 年使い続ける条件で割引を受けていないため、最もコストを下げる選択ではありません。",
+   "C": "常時の大量クエリではスキャン量課金が積み上がり、性能面でも不利になり得ます。",
+   "D": "正解。用途に合うサービスで、長期利用が確実なので確約の割引も効きます。"
+  },
+  "key_conditions": [
+   "24 時間 365 日の複雑な分析クエリ",
+   "多数の利用者",
+   "3 年間の継続利用が確実"
+  ],
+  "related_lessons": [
+   "les-d4-database-cost"
+  ],
+  "related_services": [
+   "svc-redshift",
+   "svc-savings-plans-ri"
+  ],
+  "related_terms": [
+   "trm-olap",
+   "trm-reserved-instance",
+   "trm-columnar-storage"
+  ],
+  "sources": [
+   {
+    "title": "Amazon Redshift pricing",
+    "url": "https://aws.amazon.com/redshift/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-044",
+  "domain": 4,
+  "task": "4.3",
+  "category": "Timestream",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "多数の IoT センサーが時刻付きの測定値を送ってきます。新しいデータは頻繁に検索し、古いデータはあまり使わないため、データを自動で古い順に低コストな層へ移したいと考えています。サーバー管理はしたくありません。最も適切なデータベースはどれですか。（提供状況は最新の公式ドキュメントで確認が必要です）",
+  "choices": [
+   {
+    "id": "A",
+    "text": "Amazon Neptune"
+   },
+   {
+    "id": "B",
+    "text": "Amazon RDS for MySQL"
+   },
+   {
+    "id": "C",
+    "text": "Amazon ElastiCache"
+   },
+   {
+    "id": "D",
+    "text": "Amazon Timestream"
+   }
+  ],
+  "correct_answers": [
+   "D"
+  ],
+  "explanation": "Timestream は時系列データ向けのサーバーレスなデータベースです。新しいデータは高速な層に、古いデータは低コストな層に自動で移せ、保持期間も設定できます。\n\n注意: 提供状況・対象サービスは更新されることがあるため、最新の公式ドキュメントで確認してください。",
+  "choice_explanations": {
+   "A": "グラフデータベースで、時系列の大量データの保管には用途が違います。",
+   "B": "汎用の RDB で、時系列の自動階層化の機能はなく、サーバー管理も必要です。",
+   "C": "インメモリのキャッシュで、永続的な時系列データの長期保管には向きません。",
+   "D": "正解。時系列用で、データ階層化と保持期間の管理が組み込まれています。"
+  },
+  "key_conditions": [
+   "時系列データ",
+   "古いデータを自動で低コスト層へ",
+   "サーバー管理をしない"
+  ],
+  "related_lessons": [
+   "les-d4-database-cost"
+  ],
+  "related_services": [
+   "svc-timestream"
+  ],
+  "related_terms": [
+   "trm-nosql"
+  ],
+  "sources": [
+   {
+    "title": "Amazon Timestream pricing",
+    "url": "https://aws.amazon.com/timestream/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-045",
+  "domain": 4,
+  "task": "4.3",
+  "category": "DMS",
+  "difficulty": "advanced",
+  "question_type": "single",
+  "question": "オンプレミスの Oracle から Aurora PostgreSQL へ、本番データを移行します。業務停止は数分に抑える必要があります。移行は 1 回だけで、移行に失敗しても最初から再実行できます。移行作業のためのコストはできるだけ抑えたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "データをダンプして一括で取り込み直し、数日の停止を許容する"
+   },
+   {
+    "id": "B",
+    "text": "EC2 上に独自のレプリケーション基盤を作って永続的に運用する"
+   },
+   {
+    "id": "C",
+    "text": "AWS SCT と DMS（フルロード＋CDC）で移行し、レプリケーションインスタンスは単一 AZ で作成して、切り替え後に削除する"
+   },
+   {
+    "id": "D",
+    "text": "DMS のレプリケーションインスタンスを Multi-AZ で作成し、移行後も 1 年間動かし続ける"
+   }
+  ],
+  "correct_answers": [
+   "C"
+  ],
+  "explanation": "異種間の移行で停止を短くするには、スキーマ変換の SCT とデータ移行の DMS（フルロード＋変更データキャプチャ）を使います。移行は 1 回限りで再実行できるため、レプリケーションインスタンスは単一 AZ で十分で、切り替え後は削除すればインスタンス料金を止められます。\n\n継続的に同期し続ける用途で止められないなら、Multi-AZ のレプリケーションインスタンスも検討します。",
+  "choice_explanations": {
+   "A": "数日の停止は、数分に抑える条件に反します。",
+   "B": "独自基盤は構築・運用の費用が大きく、コストを抑える条件に反します。",
+   "C": "正解。停止時間の条件を満たし、移行専用の一時的なコストだけで済みます。",
+   "D": "再実行が可能な 1 回限りの移行に Multi-AZ や長期稼働は不要で、無駄な費用です。"
+  },
+  "key_conditions": [
+   "異種 DB 間の移行",
+   "停止は数分",
+   "1 回限り・再実行可能",
+   "移行コストを抑える"
+  ],
+  "related_lessons": [
+   "les-d4-database-cost"
+  ],
+  "related_services": [
+   "svc-dms",
+   "svc-aurora"
+  ],
+  "related_terms": [
+   "trm-heterogeneous-migration"
+  ],
+  "sources": [
+   {
+    "title": "AWS DMS pricing",
+    "url": "https://aws.amazon.com/dms/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-046",
+  "domain": 4,
+  "task": "4.4",
+  "category": "NAT Gateway",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "開発環境の VPC には 3 つの AZ にプライベートサブネットがあり、ソフトウェア更新のためにインターネットへ出る通信だけが必要です。この環境は止まっても業務に影響せず、可用性は求められていません。NAT Gateway のコストを最小にしたいと考えています。最も適切な構成はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "NAT Gateway を作らず、プライベートサブネットのインスタンスにパブリック IP を付ける"
+   },
+   {
+    "id": "B",
+    "text": "1 つの AZ に NAT Gateway を 1 つだけ作り、全プライベートサブネットから共有する"
+   },
+   {
+    "id": "C",
+    "text": "AZ ごとの NAT Gateway に加え、予備の NAT Gateway も作る"
+   },
+   {
+    "id": "D",
+    "text": "各 AZ に 1 つずつ、合計 3 つの NAT Gateway を作る"
+   }
+  ],
+  "correct_answers": [
+   "B"
+  ],
+  "explanation": "NAT Gateway には、存在する時間ごとの料金と、処理したデータ量の料金があります。可用性が不要な開発環境なら、1 つを共有して台数を減らすのがコスト最小です。\n\n本番では、その AZ が止まったときの影響を避けるため、AZ ごとに作るのが基本です。",
+  "choice_explanations": {
+   "A": "パブリック IP を付けるとインスタンスが外部から到達可能になり、プライベートサブネットの目的に反します。",
+   "B": "正解。台数が最小で、可用性不要の条件に合います。",
+   "C": "さらに台数が増え、最もコストが高い構成です。",
+   "D": "AZ ごとの構成は可用性が高いですが、台数が増えコストが高くなります。条件に合いません。"
+  },
+  "key_conditions": [
+   "開発環境で可用性は不要",
+   "NAT Gateway のコスト最小化"
+  ],
+  "related_lessons": [
+   "les-d4-nat-cost"
+  ],
+  "related_services": [
+   "svc-nat-gateway",
+   "svc-vpc"
+  ],
+  "related_terms": [
+   "trm-nat"
+  ],
+  "sources": [
+   {
+    "title": "Amazon VPC pricing",
+    "url": "https://aws.amazon.com/vpc/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-047",
+  "domain": 4,
+  "task": "4.4",
+  "category": "NAT Gateway",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "本番環境が 2 つの AZ にまたがっており、プライベートサブネットの EC2 はインターネットへ出る必要があります。1 つの AZ が停止しても、もう一方の AZ のインターネット通信を続けられることが要件です。あわせて、AZ をまたぐデータ転送料金を増やしたくありません。最も適切な構成はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "各 AZ に NAT Gateway を作り、各 AZ のルートテーブルは同じ AZ の NAT Gateway を指す"
+   },
+   {
+    "id": "B",
+    "text": "インターネットゲートウェイを両方のプライベートサブネットのルートに直接追加する"
+   },
+   {
+    "id": "C",
+    "text": "1 つの AZ にだけ NAT Gateway を作り、両方のサブネットから使う"
+   },
+   {
+    "id": "D",
+    "text": "NAT Gateway を 1 つ作り、片方の AZ には NAT インスタンスを置く"
+   }
+  ],
+  "correct_answers": [
+   "A"
+  ],
+  "explanation": "AZ ごとに NAT Gateway を作り、同じ AZ 内で通信させれば、AZ 障害の影響を限定でき、AZ 間のデータ転送料金も避けられます。可用性とコストの両方の条件を満たします。\n\n1 つを共有する構成は安いですが、その AZ が止まると全体が止まり、他 AZ からの通信には AZ 間転送も発生します。",
+  "choice_explanations": {
+   "A": "正解。耐障害性と AZ 間転送回避の両方を満たします。",
+   "B": "プライベートサブネットにインターネットゲートウェイを直接向けても、プライベート IP のままでは通信できません。",
+   "C": "その AZ の障害で全体のインターネット通信が止まり、片方からは AZ 間転送も発生します。",
+   "D": "構成が不均一で、可用性の要件も満たしにくく、運用も複雑です。"
+  },
+  "key_conditions": [
+   "2 つの AZ で一方が止まっても継続",
+   "AZ 間データ転送料金を増やさない"
+  ],
+  "related_lessons": [
+   "les-d4-nat-cost"
+  ],
+  "related_services": [
+   "svc-nat-gateway"
+  ],
+  "related_terms": [
+   "trm-nat",
+   "trm-availability-zone",
+   "trm-data-transfer-cost"
+  ],
+  "sources": [
+   {
+    "title": "Amazon VPC pricing",
+    "url": "https://aws.amazon.com/vpc/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-048",
+  "domain": 4,
+  "task": "4.4",
+  "category": "NAT Gateway",
+  "difficulty": "intermediate",
+  "question_type": "single",
+  "question": "検証用の小さな VPC で、プライベートサブネットの EC2 数台が 1 日に数回、少量のパッチをダウンロードするだけです。通信量はごくわずかで、高帯域や高可用性は不要です。チームは OS の設定やパッチ適用を自分で管理することを問題としません。NAT のコストを最小にしたいと考えています。最も適切な選択肢はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "小さなインスタンスタイプの NAT インスタンスを使う"
+   },
+   {
+    "id": "B",
+    "text": "AZ ごとに NAT Gateway を作る"
+   },
+   {
+    "id": "C",
+    "text": "NAT Gateway を作り、Elastic IP を複数付ける"
+   },
+   {
+    "id": "D",
+    "text": "NAT Gateway の代わりに Direct Connect を導入する"
+   }
+  ],
+  "correct_answers": [
+   "A"
+  ],
+  "explanation": "通信量がごく少なく、可用性・帯域が不要で、運用の手間を許容できるなら、小さな NAT インスタンスのほうが安く済みます。ただし、OS 管理、ソース/宛先チェックの無効化、障害対応は自分で行います。\n\nNAT Gateway はマネージドで高帯域・高可用ですが、時間課金があります。本番や運用負荷を避けたいときの選択肢です。",
+  "choice_explanations": {
+   "A": "正解。条件（少量・運用許容・コスト最小）に合います。",
+   "B": "AZ ごとの NAT Gateway は時間課金が台数分かかり、条件に対して過剰です。",
+   "C": "Elastic IP を増やすと費用が増えるだけで、削減になりません。",
+   "D": "Direct Connect はインターネット向けの NAT の代わりにならず、費用も大きいです。"
+  },
+  "key_conditions": [
+   "通信量がごくわずか",
+   "運用負荷は許容",
+   "NAT コスト最小"
+  ],
+  "related_lessons": [
+   "les-d4-nat-cost"
+  ],
+  "related_services": [
+   "svc-nat-gateway",
+   "svc-ec2"
+  ],
+  "related_terms": [
+   "trm-nat"
+  ],
+  "sources": [
+   {
+    "title": "Amazon VPC pricing",
+    "url": "https://aws.amazon.com/vpc/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   },
+   {
+    "title": "Amazon EC2 pricing",
+    "url": "https://aws.amazon.com/ec2/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-049",
+  "domain": 4,
+  "task": "4.4",
+  "category": "VPC Endpoint",
+  "difficulty": "beginner",
+  "question_type": "single",
+  "question": "プライベートサブネットの EC2 が、毎日大量のデータを同じリージョンの S3 バケットへアップロードしています。現在は NAT Gateway 経由で、NAT Gateway のデータ処理料金が高くなっています。S3 へのアクセスだけ、コストを下げたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "S3 のバケットを別リージョンに移動する"
+   },
+   {
+    "id": "B",
+    "text": "インターフェイス型エンドポイントを AZ ごとに作る"
+   },
+   {
+    "id": "C",
+    "text": "NAT Gateway をより大きなものに置き換える"
+   },
+   {
+    "id": "D",
+    "text": "S3 用のゲートウェイ型 VPC エンドポイントを作り、ルートテーブルに追加する"
+   }
+  ],
+  "correct_answers": [
+   "D"
+  ],
+  "explanation": "S3 と DynamoDB には、ゲートウェイ型 VPC エンドポイントがあり、追加の時間料金やデータ処理料金がかかりません。S3 向けの通信を NAT Gateway から外せば、NAT Gateway のデータ処理料金を減らせます。\n\n他のサービスのプライベート接続にはインターフェイス型を使い、時間料金とデータ処理料金が発生します。",
+  "choice_explanations": {
+   "A": "リージョンをまたぐとデータ転送料金が増え、さらに高くなります。",
+   "B": "動作しますが、時間料金とデータ処理料金がかかり、ゲートウェイ型より高くなります。",
+   "C": "NAT Gateway にはサイズ別の料金はなく、置き換えてもデータ処理料金は減りません。",
+   "D": "正解。S3 への通信を無料のエンドポイント経由にでき、NAT 費用を減らせます。"
+  },
+  "key_conditions": [
+   "S3 への大量アップロード",
+   "NAT 経由のデータ処理料金が高い",
+   "同じリージョンの S3"
+  ],
+  "related_lessons": [
+   "les-d4-nat-cost",
+   "les-d4-data-transfer-costs"
+  ],
+  "related_services": [
+   "svc-vpc-endpoints",
+   "svc-nat-gateway",
+   "svc-s3"
+  ],
+  "related_terms": [
+   "trm-endpoint",
+   "trm-data-transfer-cost"
+  ],
+  "sources": [
+   {
+    "title": "Amazon VPC pricing",
+    "url": "https://aws.amazon.com/vpc/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   },
+   {
+    "title": "Amazon S3 pricing",
+    "url": "https://aws.amazon.com/s3/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ },
+ {
+  "id": "q-d4-050",
+  "domain": 4,
+  "task": "4.4",
+  "category": "VPC Endpoint",
+  "difficulty": "beginner",
+  "question_type": "multiple",
+  "question": "プライベートサブネット内のアプリが S3、DynamoDB、SQS、SNS、Kinesis Data Streams を NAT Gateway 経由で利用しています。追加の時間料金・データ処理料金がかからないゲートウェイ型 VPC エンドポイントが使えるサービスを2つ選択してください。",
+  "choices": [
+   {
+    "id": "A",
+    "text": "Amazon Kinesis Data Streams"
+   },
+   {
+    "id": "B",
+    "text": "Amazon S3"
+   },
+   {
+    "id": "C",
+    "text": "Amazon DynamoDB"
+   },
+   {
+    "id": "D",
+    "text": "Amazon SQS"
+   },
+   {
+    "id": "E",
+    "text": "Amazon SNS"
+   }
+  ],
+  "correct_answers": [
+   "B",
+   "C"
+  ],
+  "explanation": "ゲートウェイ型 VPC エンドポイントに対応するのは、S3 と DynamoDB の 2 つです。ルートテーブルにエントリを追加して使い、追加料金はかかりません。\n\nSQS・SNS・Kinesis などは、インターフェイス型エンドポイント（AWS PrivateLink）で接続します。こちらは料金が発生します。",
+  "choice_explanations": {
+   "A": "インターフェイス型エンドポイントが必要で、料金も発生します。",
+   "B": "正解。ゲートウェイ型に対応します。",
+   "C": "正解。ゲートウェイ型に対応します。",
+   "D": "インターフェイス型エンドポイントが必要で、料金も発生します。",
+   "E": "インターフェイス型エンドポイントが必要で、料金も発生します。"
+  },
+  "key_conditions": [
+   "追加料金のないゲートウェイ型",
+   "対象サービスを 2 つ"
+  ],
+  "related_lessons": [
+   "les-d4-nat-cost"
+  ],
+  "related_services": [
+   "svc-vpc-endpoints",
+   "svc-privatelink"
+  ],
+  "related_terms": [
+   "trm-endpoint",
+   "trm-private-link-term"
+  ],
+  "sources": [
+   {
+    "title": "Amazon VPC pricing",
+    "url": "https://aws.amazon.com/vpc/pricing/",
+    "type": "service-page",
+    "note": "料金は最新の公式ページで確認"
+   }
+  ],
+  "last_verified": null,
+  "review_status": "draft"
+ }
+]
