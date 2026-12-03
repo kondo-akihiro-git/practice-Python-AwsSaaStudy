@@ -59,8 +59,19 @@ class ContentIntegrity(unittest.TestCase):
         for q in items["question"]:
             counts[q["task"]] = counts.get(q["task"], 0) + 1
         for t in guide["tasks"]:
-            self.assertIn(f'"{t["id"]}":', notes_src, f"ノート {t['id']} がありません")
+            self.assertIn(f'id: "{t["id"]}"', notes_src, f"ノート {t['id']} がありません")
             self.assertGreaterEqual(counts.get(t["id"], 0), 5, f"タスク {t['id']} の問題が少なすぎます")
+        # 各ポイントに「なぜ・何・どう動く・たとえ・試験」の5項目がある
+        import re
+        blocks = re.split(r'id: "', notes_src)[1:]
+        self.assertEqual(len(blocks), 15, "ノートは15冊")
+        for block in blocks:
+            for key in ("why:", "what:", "how:", "example:", "exam:"):
+                self.assertIn(key, block)
+            self.assertGreaterEqual(block.count("why:"), 5, "1冊あたり5ポイント以上")
+        for key in ("why:", "what:", "how:", "example:", "exam:"):
+            self.assertEqual(notes_src.count(key), notes_src.count("why:"), f"{key} の数が points と不一致")
+        self.assertGreaterEqual(notes_src.count("why:"), 90, "全体で90ポイント以上")
 
     def test_question_sources_are_official_aws(self):
         items, _ = vc.load_all()

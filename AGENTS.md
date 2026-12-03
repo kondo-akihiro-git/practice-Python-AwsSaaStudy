@@ -1,10 +1,10 @@
 # AGENTS.md
 
 ## システムの目的
-AWS SAA (SAA-C03) 合格のための日本語学習システム。教材・問題・解説・学習管理をローカルで完結。
+AWS SAA (SAA-C03) 合格のための日本語学習システム。AWSをまったく知らない小学6年生でも読めるノートをローカルで完結して提供する。
 
 ## 技術構成
-HTML/CSS/JS + Python標準ライブラリ (http.server)。学習データは localStorage に保存（IndexedDBは使わない）。外部API・外部サイト依存なし。
+HTML/CSS/JS + Python標準ライブラリ (http.server)。学習データ（チェック済みポイント）は localStorage に保存（IndexedDBは使わない）。外部API・外部サイト依存なし。
 
 ## ディレクトリ構成
 docs/, app/, content/, launcher/, scripts/, tests/, reports/
@@ -15,7 +15,10 @@ docs/, app/, content/, launcher/, scripts/, tests/, reports/
 - 出典情報を必ず付与
 - 未レビュー内容を検証済みにしない
 - 小学6年生でも理解できる日本語（むずかしい語は短い言い換えを添える）
-- 各画面はスクロールせず1画面に収める
+- ノートの各ポイントは why / what / how / example / exam の5項目で書く
+- 1ポイント＝1画面。PCではスクロールせず、幅900px以下では縦スクロールを許可する
+- ポイントのチェック状態は localStorage（`awsSaaStudy.v2`）に保存する
+- 問題演習・模擬試験・マイページ・直前暗記はUIに出さない（JSONデータは保持）
 
 ## コンテンツ作成ルール
 - AWS公式情報に基づく

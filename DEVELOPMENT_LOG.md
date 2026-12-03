@@ -42,3 +42,16 @@
 - `python3 -m unittest discover tests`: 13 tests OK
 - ブラウザ確認: 全15ノート・全スライド、演習、模擬試験、用語ポップアップ、localStorage 保持、自動停止
 - VERSION 1.1.0
+
+## 2026-12-03 v2.0.0
+- 画面をノート一覧とノートの2つに再設計。問題演習・模擬試験・マイページ・直前暗記のUIとJSを削除（JSONは保持）
+- ノートを15冊・96ポイントへ全面執筆。各ポイントに why / what / how / example / exam を追加
+- 1ポイント＝1画面のスライド形式。← → キーで移動、最後は一覧へ戻る
+- ポイントごとの「覚えた」チェック、ノート別・全体（96）の進捗バーを実装
+- チェック状態を localStorage `awsSaaStudy.v2` に保存し、再読み込み後に復元
+- `util.js` / `store.js` / `views.js` / `app.js` / `index.html` / `style.css` を新UI向けに整理、`stats.js` を削除
+- PC（1366×700 / 1280×720 / 1024×768）で1画面表示、幅900px以下は縦スクロールを確認
+- 全96ポイントの表示・空欄なし、チェック保存、進捗更新をブラウザで確認
+- `python3 scripts/validate_content.py`: エラー 0 / 警告 0
+- `python3 -m unittest discover tests`: 13 tests OK
+- VERSION 2.0.0

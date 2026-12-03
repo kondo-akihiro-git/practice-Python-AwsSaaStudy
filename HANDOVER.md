@@ -13,8 +13,8 @@
 4. 未完了作業（TODO.md の継続作業）を確認する
 
 ## 現在の状況
-Phase 8 まで完了。アプリ・コンテンツ・ランチャー・テスト・ドキュメントは一式そろっている。
-VERSION 1.1.0。GitHub は private の `practice-Python-AwsSaaStudy`（master）。
+Phase 10 まで完了。ノート中心のUIへ再設計し、VERSION 2.0.0。
+GitHub は private の `practice-Python-AwsSaaStudy`（master）。
 
 ## 構成
 - `app/`: SPA 本体（`index.html`, `assets/css`, `assets/js`）。ビルド不要
@@ -26,8 +26,9 @@ VERSION 1.1.0。GitHub は private の `practice-Python-AwsSaaStudy`（master）
 - `docs/`: 設計・品質・引き継ぎ資料
 
 ## データの保存場所
-ブラウザの localStorage（キー `awsSaaStudy.v1`）。ポートが変わると保存領域も変わるため、引っ越しは
-マイページのエクスポート/インポートを使う。IndexedDB は使わないので Mac でも同じように動く。
+ブラウザの localStorage（キー `awsSaaStudy.v2`）。「覚えた」チェックだけを配列で保存する。
+ポートが変わると保存領域も変わる。IndexedDB は使わないので Mac でも同じように動く。
+v1 の学習履歴・問題演習データは引き継がない（UIごと廃止）。
 
 ## 注意
 - コンテンツの大半は `draft`（QLDB / Elastic Transcoder / EKS Distro のみ `researched`）。
