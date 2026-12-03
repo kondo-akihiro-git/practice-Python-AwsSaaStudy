@@ -51,6 +51,17 @@ class ContentIntegrity(unittest.TestCase):
         texts = [q["question"] for q in items["question"]]
         self.assertEqual(len(texts), len(set(texts)))
 
+    def test_every_exam_task_has_note_and_questions(self):
+        guide = json.loads((ROOT / "content/exam/exam_guide.json").read_text(encoding="utf-8"))
+        notes_src = (ROOT / "app/assets/js/notes.js").read_text(encoding="utf-8")
+        items, _ = vc.load_all()
+        counts = {}
+        for q in items["question"]:
+            counts[q["task"]] = counts.get(q["task"], 0) + 1
+        for t in guide["tasks"]:
+            self.assertIn(f'"{t["id"]}":', notes_src, f"ノート {t['id']} がありません")
+            self.assertGreaterEqual(counts.get(t["id"], 0), 5, f"タスク {t['id']} の問題が少なすぎます")
+
     def test_question_sources_are_official_aws(self):
         items, _ = vc.load_all()
         for q in items["question"]:
@@ -58,10 +69,12 @@ class ContentIntegrity(unittest.TestCase):
                 self.assertTrue(s["url"].startswith(("https://docs.aws.amazon.com/", "https://aws.amazon.com/")), f"{q['id']}: {s['url']}")
 
     def test_launcher_scripts_are_executable(self):
-        for name in ("start.sh", "stop.sh", "install_desktop.sh"):
+        for name in ("start.sh", "install_desktop.sh"):
             path = ROOT / "launcher" / name
             self.assertTrue(path.is_file(), name)
             self.assertTrue(path.stat().st_mode & 0o111, f"{name} に実行権限がありません")
+        # 停止はブラウザを閉じると自動で行われるため、停止スクリプトは持たない
+        self.assertFalse((ROOT / "launcher" / "stop.sh").exists())
 
 
 class ServerApi(unittest.TestCase):
@@ -84,6 +97,9 @@ class ServerApi(unittest.TestCase):
     def test_health_and_index(self):
         self.assertIn(b"aws-saa-study-system", self.get("/api/health").read())
         self.assertIn("AWS SAA", self.get("/").read().decode())
+
+    def test_ping_ok(self):
+        self.assertIn(b'"status":"ok"', self.get("/api/ping").read())
 
     def test_content_api(self):
         d = json.loads(self.get("/api/content").read())

@@ -3,7 +3,8 @@
 
 - 127.0.0.1 のみで待ち受ける（外部公開しない）
 - /api/content : content/ 配下のJSONを結合して返す
-- 学習履歴はブラウザ(IndexedDB)に保存される。オリジン(ポート)が変わると履歴が見えなくなるため、
+- /api/ping    : ブラウザからの生存通知。一定時間来なくなったら自動終了する
+- 学習履歴はブラウザ(localStorage)に保存される。オリジン(ポート)が変わると履歴が見えなくなるため、
   既定ポートを固定し、使用中なら起動を失敗させず代替ポートを使うが警告を出す。
 """
 import argparse
@@ -14,6 +15,7 @@ import signal
 import socket
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -24,6 +26,22 @@ CONTENT = ROOT / "content"
 RUN = ROOT / ".run"
 DEFAULT_PORT = 8765
 HOST = "127.0.0.1"
+IDLE_TIMEOUT = int(os.environ.get("SAA_IDLE_TIMEOUT", "180"))  # 秒。ブラウザからの ping がこれ以上来なければ終了する
+
+_last_ping = None
+_ping_lock = threading.Lock()
+
+
+def mark_alive():
+    global _last_ping
+    with _ping_lock:
+        _last_ping = time.monotonic()
+
+
+def idle_seconds():
+    with _ping_lock:
+        return None if _last_ping is None else time.monotonic() - _last_ping
+
 
 KIND_DIRS = {
     "lessons": ["fundamentals", "domains"],
@@ -79,6 +97,9 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/api/health":
             return self._send(200, b'{"status":"ok","app":"aws-saa-study-system"}', "application/json")
+        if path == "/api/ping":
+            mark_alive()
+            return self._send(200, b'{"status":"ok"}', "application/json")
         if path == "/api/content":
             try:
                 body = json.dumps(load_content(), ensure_ascii=False).encode("utf-8")
@@ -134,8 +155,19 @@ def main():
         # デッドロックする。別スレッドから呼ぶ。
         threading.Thread(target=httpd.shutdown, daemon=True).start()
 
+    def watchdog():
+        # ブラウザを閉じると /api/ping が来なくなる。そのまま一定時間たったら終了する。
+        while True:
+            time.sleep(5)
+            idle = idle_seconds()
+            if idle is not None and idle > IDLE_TIMEOUT:
+                threading.Thread(target=httpd.shutdown, daemon=True).start()
+                return
+
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
+    mark_alive()
+    threading.Thread(target=watchdog, daemon=True).start()
     print(f"AWS SAA 学習システム: http://{HOST}:{port}/", flush=True)
     try:
         httpd.serve_forever()

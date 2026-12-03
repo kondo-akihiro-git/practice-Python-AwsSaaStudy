@@ -14,25 +14,24 @@
 
 ## 現在の状況
 Phase 8 まで完了。アプリ・コンテンツ・ランチャー・テスト・ドキュメントは一式そろっている。
-VERSION 1.0.0。GitHub は private の `practice-Python-AwsSaaStudy`（master）。
+VERSION 1.1.0。GitHub は private の `practice-Python-AwsSaaStudy`（master）。
 
 ## 構成
 - `app/`: SPA 本体（`index.html`, `assets/css`, `assets/js`）。ビルド不要
 - `content/`: 教材・サービス・用語・比較・構成・問題・試験ガイド（JSON）
-- `launcher/`: `server.py`（127.0.0.1、ポート自動フォールバック）、`start.sh`、`stop.sh`、`install_desktop.sh`
+- `launcher/`: `server.py`（127.0.0.1、ポート自動フォールバック、ping監視で自動停止）、`start.sh`、`install_desktop.sh`
 - `scripts/`: 検証・レポート・出典チェック
 - `tests/`: データ整合性・API・ランチャーのテスト
 - `reports/`: 網羅レポート・出典 URL チェック結果
 - `docs/`: 設計・品質・引き継ぎ資料
 
 ## データの保存場所
-ブラウザの IndexedDB。ポートが変わると保存領域も変わるため、引っ越しは
-設定画面のエクスポート/インポートを使う。
+ブラウザの localStorage（キー `awsSaaStudy.v1`）。ポートが変わると保存領域も変わるため、引っ越しは
+マイページのエクスポート/インポートを使う。IndexedDB は使わないので Mac でも同じように動く。
 
 ## 注意
 - コンテンツの大半は `draft`（QLDB / Elastic Transcoder / EKS Distro のみ `researched`）。
   出典 URL は全件到達確認済みだが、本文と公式情報の突合は未完了。
   `researched` 以上にするときは実際に確認する（`docs/CONTENT_REVIEW.md`）。
-- `snap` の Brave などは AppArmor の関係でエージェントから終了できない場合がある。
-  デスクトップの「停止」アイコンは gnome-shell 側で動くため終了できる。
+- 停止アイコンと `stop.sh` は廃止した。ブラウザを閉じれば `/api/ping` が途切れ、約3分後にサーバーが終了する。
 - ポート 8765 が使用中なら 8766 以降で起動する（起動ログに表示）。

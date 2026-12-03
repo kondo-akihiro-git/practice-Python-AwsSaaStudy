@@ -27,3 +27,18 @@
 - `python3 -m unittest discover tests`: 11 tests OK
 - ブラウザで全主要画面・演習・模擬試験・エクスポート/インポート・起動停止を確認
 - VERSION 1.0.0
+
+## 2026-12-03
+- 小学6年生向けにUIを再設計。メニューを5画面（ホーム / 攻略ノート / 問題演習 / 模擬試験 / マイページ）へ削減
+- 攻略ノート15枚（14タスク＋基礎）と直前暗記20項目を新設
+- 全画面スクロールなし。赤太字・黄色マーカー・下線で重要点を強調
+- 出典・関連教材を学習画面から非表示（データには保持）
+- IndexedDB を廃止し localStorage へ移行（`app/assets/js/store.js`、Mac対応）
+- 停止アイコン・`stop.sh` を廃止。`/api/ping` の監視でブラウザ終了から約3分後に自動停止
+- 旧 `db.js` / `diagram.js` を削除
+- ノートの専門語に小学6年生向けの短い言い換えを追加
+- 全14タスクのノート存在と問題5問以上をテストで保証
+- `python3 scripts/validate_content.py`: エラー 0 / 警告 0
+- `python3 -m unittest discover tests`: 13 tests OK
+- ブラウザ確認: 全15ノート・全スライド、演習、模擬試験、用語ポップアップ、localStorage 保持、自動停止
+- VERSION 1.1.0

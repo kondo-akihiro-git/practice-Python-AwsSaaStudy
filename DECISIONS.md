@@ -8,14 +8,14 @@ practice-Python-AwsSaaStudy（既存 CopilotWork 規約に従う）
 
 ## 技術選定
 HTML/CSS/JS + Python 標準ライブラリ（`http.server`）。フレームワーク不使用。
-ビルド不要で、`launcher/start.sh` から起動する。学習履歴は IndexedDB。
+ビルド不要で、`launcher/start.sh` から起動する。学習データは localStorage。
 
 ## サーバー
 `127.0.0.1` のみにバインド。既定ポート 8765、使用中なら 8766 以降へ自動フォールバック。
 `/api/content` で content/ の JSON を集約して返す。外部 API・CDN には依存しない。
 
 ## データ
-コンテンツは `content/` の JSON を正とする。学習履歴はブラウザ内 IndexedDB。
+コンテンツは `content/` の JSON を正とする。学習データはブラウザ内 localStorage。
 バックアップは JSON エクスポート/インポート。回答履歴は取込時に重複判定する。
 
 ## GitHub
@@ -27,8 +27,8 @@ Private リポジトリ。アカウント: kondo-akihiro-git、ブランチ: mas
 未確認を検証済みと表示しない。
 
 ## デスクトップ
-`launcher/install_desktop.sh` が `~/デスクトップ` に起動/停止の `.desktop` を作る。
-アイコンはモノクロの symbolic を使う。停止は PID ファイルを使って対象サーバーだけを止める。
+`launcher/install_desktop.sh` が `~/デスクトップ` に起動の `.desktop` を作る。
+停止アイコンは作らない。ブラウザを閉じると ping が途切れ、サーバーが自動終了する。
 
 ## Mac 対応
 今回は Ubuntu のみ。OS 依存処理は `launcher/` に分離し、将来の Mac 対応を妨げない。

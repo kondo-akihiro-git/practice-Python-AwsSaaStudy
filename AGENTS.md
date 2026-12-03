@@ -4,7 +4,7 @@
 AWS SAA (SAA-C03) 合格のための日本語学習システム。教材・問題・解説・学習管理をローカルで完結。
 
 ## 技術構成
-HTML/CSS/JS + Python標準ライブラリ (http.server)。IndexedDBで学習履歴保存。外部API・外部サイト依存なし。
+HTML/CSS/JS + Python標準ライブラリ (http.server)。学習データは localStorage に保存（IndexedDBは使わない）。外部API・外部サイト依存なし。
 
 ## ディレクトリ構成
 docs/, app/, content/, launcher/, scripts/, tests/, reports/
@@ -14,7 +14,8 @@ docs/, app/, content/, launcher/, scripts/, tests/, reports/
 - ID重複禁止、関連ID存在確認
 - 出典情報を必ず付与
 - 未レビュー内容を検証済みにしない
-- 小中学生でも理解できる日本語
+- 小学6年生でも理解できる日本語（むずかしい語は短い言い換えを添える）
+- 各画面はスクロールせず1画面に収める
 
 ## コンテンツ作成ルール
 - AWS公式情報に基づく
@@ -34,7 +35,7 @@ python3 scripts/check_sources.py   # ネットワークが必要
 ```
 
 ## 起動・停止
-`./launcher/start.sh` / `./launcher/stop.sh`。デスクトップアイコンは `./launcher/install_desktop.sh`。
+`./launcher/start.sh` で起動。停止操作は不要で、ブラウザを閉じると約3分後に自動停止する。デスクトップアイコンは `./launcher/install_desktop.sh`。
 
 ## Git運用
 - コミットは小さな単位で

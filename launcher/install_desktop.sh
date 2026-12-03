@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# デスクトップに起動/停止アイコンを作成する（パスは実行場所から自動解決）
+# デスクトップに起動アイコンを作成する（パスは実行場所から自動解決）
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DESK="$(xdg-user-dir DESKTOP 2>/dev/null)"
 [ -d "$DESK" ] || DESK="$HOME/Desktop"
 mkdir -p "$DESK"
-chmod +x "$DIR/launcher/start.sh" "$DIR/launcher/stop.sh"
+chmod +x "$DIR/launcher/start.sh"
 make() {
   local file="$DESK/$1" name="$2" exec="$3" icon="$4"
   cat > "$file" <<EOF
@@ -22,5 +22,6 @@ EOF
   gio set "$file" metadata::trusted true 2>/dev/null || true
 }
 make "AwsSaaStudy-start.desktop" "AWS SAA 学習システム" "$DIR/launcher/start.sh" "applications-education-symbolic"
-make "AwsSaaStudy-stop.desktop" "AWS SAA 学習システム 停止" "$DIR/launcher/stop.sh" "process-stop-symbolic"
-echo "作成しました: $DESK/AwsSaaStudy-start.desktop, AwsSaaStudy-stop.desktop"
+# 旧バージョンの停止アイコンは不要（ブラウザを閉じれば自動停止する）
+rm -f "$DESK/AwsSaaStudy-stop.desktop"
+echo "作成しました: $DESK/AwsSaaStudy-start.desktop（停止アイコンは削除しました）"
