@@ -68,10 +68,10 @@ class ContentIntegrity(unittest.TestCase):
         for block in blocks:
             for key in ("why:", "what:", "how:", "example:", "exam:"):
                 self.assertIn(key, block)
-            self.assertGreaterEqual(block.count("why:"), 5, "1冊あたり5ポイント以上")
+            self.assertGreaterEqual(block.count("why:"), 8, "1冊あたり8ポイント以上")
         for key in ("why:", "what:", "how:", "example:", "exam:"):
             self.assertEqual(notes_src.count(key), notes_src.count("why:"), f"{key} の数が points と不一致")
-        self.assertGreaterEqual(notes_src.count("why:"), 90, "全体で90ポイント以上")
+        self.assertGreaterEqual(notes_src.count("why:"), 245, "全体で245ポイント以上")
 
     def test_question_sources_are_official_aws(self):
         items, _ = vc.load_all()
