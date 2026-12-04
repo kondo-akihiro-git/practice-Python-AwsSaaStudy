@@ -73,6 +73,27 @@ class ContentIntegrity(unittest.TestCase):
             self.assertEqual(notes_src.count(key), notes_src.count("why:"), f"{key} の数が points と不一致")
         self.assertGreaterEqual(notes_src.count("why:"), 245, "全体で245ポイント以上")
 
+    def test_sections_cover_every_point_once(self):
+        """ページ割りが全ポイントを重複なく覆い、ページ数を抑えていることを確認する。"""
+        import re
+        notes_src = (ROOT / "app/assets/js/notes.js").read_text(encoding="utf-8")
+        sections_src = (ROOT / "app/assets/js/sections.js").read_text(encoding="utf-8")
+        note_blocks = re.split(r'id: "', notes_src)[1:]
+        note_counts = {b.split('"')[0]: b.count("why:") for b in note_blocks}
+        self.assertEqual(len(note_counts), 15)
+
+        sec_blocks = re.findall(r'^  "([^"]+)": \[(.*?)^  \],', sections_src, re.S | re.M)
+        self.assertEqual(len(sec_blocks), 15, "全ノートにページ割りが必要")
+        total_pages = 0
+        for note_id, body in sec_blocks:
+            pages = re.findall(r'points: \[([0-9, ]+)\]', body)
+            total_pages += len(pages)
+            seen = []
+            for page in pages:
+                seen.extend(int(x) for x in page.split(",") if x.strip())
+            self.assertEqual(sorted(seen), list(range(note_counts[note_id])), f"ノート {note_id} のページ割りが全ポイントを覆っていません")
+        self.assertEqual(total_pages, 56, "開くページ数は56に抑える")
+
     def test_question_sources_are_official_aws(self):
         items, _ = vc.load_all()
         for q in items["question"]:

@@ -1,15 +1,14 @@
-/* アプリ本体: ノート一覧と1ポイント1画面のノート。進み具合は localStorage に保存 */
+/* アプリ本体: 左目次＋右ページの構成。チェックはポイント単位で localStorage に保存 */
 const App = {
   checked: new Set(),
   note: null,
-  pointIdx: 0,
+  sectionIdx: 0,
   totalPoints: 0,
   memoryOnly: false,
 
   pointKey(noteId, idx) { return `${noteId}#${idx}`; },
   noteDone(n) { return n.points.reduce((c, _p, i) => c + (this.checked.has(this.pointKey(n.id, i)) ? 1 : 0), 0); },
 
-  // ブラウザが開いている間だけ /api/ping を送る。閉じると送信が止まり、サーバーが自動終了する。
   heartbeat() {
     const ping = () => fetch("/api/ping", { cache: "no-store" }).catch(() => {});
     ping();
@@ -22,105 +21,171 @@ const App = {
     this.memoryOnly = Store.isMemoryOnly();
     this.checked = Store.checked();
     this.totalPoints = NOTES.reduce((n, note) => n + note.points.length, 0);
+
+    document.getElementById("tree").innerHTML = Views.tree();
+    this.updateTotals();
+
     document.body.addEventListener("click", (ev) => {
-      const t = ev.target.closest("[data-action]");
-      if (t) { ev.preventDefault(); return this.onAction(t); }
+      const toggle = ev.target.closest("[data-toggle]");
+      if (toggle) { ev.preventDefault(); return this.toggleNote(toggle.dataset.toggle); }
+      const action = ev.target.closest("[data-action]");
+      if (action) { ev.preventDefault(); return this.onAction(action); }
+      if (ev.target.closest(".s-link, .note-link, .brand, .side-foot a")) this.closeMenu();
     });
     document.body.addEventListener("change", (ev) => {
       const cb = ev.target.closest("[data-check]");
       if (!cb) return;
       this.checked = Store.toggle(cb.dataset.check, cb.checked);
-      this.updateProgress();
+      this.syncPoint(cb.dataset.check, cb.checked);
+      this.updateTotals();
+      this.updateCounts(this.note.id);
     });
     document.addEventListener("keydown", (e) => {
-      if (!this.note || !location.hash.startsWith("#/note/")) return;
-      if (e.key === "ArrowRight") document.querySelector('[data-action="next"]')?.click();
-      if (e.key === "ArrowLeft") document.querySelector('[data-action="prev"]')?.click();
+      if (!this.note) return;
+      if (e.key === "Escape") return this.closeMenu();
+      if (e.target.closest("input, textarea, select")) return;
+      if (e.key === "ArrowRight") this.goSection(this.sectionIdx + 1);
+      if (e.key === "ArrowLeft") this.goSection(this.sectionIdx - 1);
     });
+    document.getElementById("scrim").addEventListener("click", () => this.closeMenu());
     window.addEventListener("hashchange", () => this.render());
     this.render();
   },
 
-  render() {
-    const path = decodeURIComponent(location.hash.replace(/^#/, "") || "/");
-    const parts = path.split("/");
-    const route = parts[1] || "";
-    if (route === "note") {
-      const id = parts[2] || "0";
-      const note = NOTES.find((n) => n.id === id);
-      if (!note) { this.note = null; }
-      else {
-        if (parts[3] !== undefined && parts[3] !== "") {
-          const start = Number(parts[3]);
-          this.pointIdx = Number.isInteger(start) ? Math.max(0, Math.min(note.points.length - 1, start)) : 0;
-        } else if (!this.note || this.note.id !== id) {
-          this.pointIdx = 0;
-        }
-        this.note = note;
+  parse() {
+    const path = decodeURIComponent(location.hash.replace(/^#/, ""));
+    const parts = path.split("/").filter(Boolean);
+    if (parts[0] === "note") {
+      const note = NOTES.find((n) => n.id === parts[1]);
+      if (note) {
+        const secs = Views.sectionsOf(note);
+        const raw = Number(parts[2]);
+        const sIdx = Number.isInteger(raw) ? Math.max(0, Math.min(secs.length - 1, raw)) : 0;
+        return { note, sIdx };
       }
-    } else {
-      this.note = null;
     }
-    let html;
-    if (route === "note") html = this.note ? Views.deck() : Views.notFound();
-    else if (route === "" || route === "notes") html = Views.home();
-    else html = Views.notFound();
-    document.getElementById("view").innerHTML = html;
-    this.updateGlobal();
-    document.title = this.note ? `${this.note.title} | AWS SAA 合格ノート` : "AWS SAA 合格ノート";
-    requestAnimationFrame(() => this.fitAll());
+    return { note: NOTES[0], sIdx: 0 };
   },
 
-  updateGlobal() {
-    const el = document.getElementById("global-progress");
-    if (el) el.textContent = `覚えた ${this.checked.size} / ${this.totalPoints}`;
+  render() {
+    const { note, sIdx } = this.parse();
+    this.note = note;
+    this.sectionIdx = sIdx;
+    const canonical = `#/note/${note.id}/${sIdx}`;
+    if (location.hash !== canonical) history.replaceState(null, "", canonical);
+
+    document.getElementById("view").innerHTML = Views.page(note, sIdx);
+    this.updateCrumb();
+    this.updateTotals();
+    this.markActive();
+    const sec = Views.sectionsOf(note)[sIdx];
+    document.title = `${sec.title} | AWS SAA 合格ノート`;
+    const main = document.querySelector("main");
+    if (main) main.scrollTop = 0;
   },
 
-  updateProgress() {
-    this.updateGlobal();
-    if (!this.note) return;
+  updateCrumb() {
     const n = this.note;
-    const c = this.noteDone(n);
-    const wrap = document.querySelector(".note-progress");
-    if (wrap) {
-      const span = wrap.querySelector("span");
-      if (span) span.textContent = `${c} / ${n.points.length} ポイント覚えた`;
-      const bar = wrap.querySelector(".bar > span");
-      if (bar) bar.style.width = `${Util.pct(c, n.points.length)}%`;
+    const group = Views.GROUPS.find((g) => g.ids.includes(n.id));
+    const secs = Views.sectionsOf(n);
+    document.getElementById("crumb").innerHTML =
+      `<span class="crumb-group">${Util.esc(group ? group.label : n.tag)}</span>
+       <span class="crumb-sep">/</span>
+       <span class="crumb-note">${Util.esc(Views.SHORT[n.id] || n.title)}</span>
+       <span class="crumb-pos">${this.sectionIdx + 1} / ${secs.length}</span>`;
+    document.getElementById("head-progress").textContent = `${this.noteDone(n)} / ${n.points.length} 覚えた`;
+  },
+
+  updateTotals() {
+    const c = this.checked.size;
+    const pct = Util.pct(c, this.totalPoints);
+    document.getElementById("side-count").textContent = `${c} / ${this.totalPoints}`;
+    document.getElementById("side-bar").style.width = `${pct}%`;
+    if (this.note) document.getElementById("head-progress").textContent = `${this.noteDone(this.note)} / ${this.note.points.length} 覚えた`;
+  },
+
+  updateCounts(noteId) {
+    const n = NOTES.find((x) => x.id === noteId);
+    if (!n) return;
+    const noteEl = document.querySelector(`[data-count="${noteId}"]`);
+    if (noteEl) noteEl.textContent = `${this.noteDone(n)}/${n.points.length}`;
+    const secs = Views.sectionsOf(n);
+    secs.forEach((sec, sIdx) => {
+      const el = document.querySelector(`[data-sec-count="${noteId}@${sIdx}"]`);
+      if (el) el.textContent = `${Views.sectionDone(n, sec)}/${sec.points.length}`;
+    });
+  },
+
+  syncPoint(key, on) {
+    for (const cb of document.querySelectorAll(`[data-check="${key}"]`)) cb.checked = on;
+    const wrap = document.querySelector(`[data-point-wrap="${key}"]`);
+    if (wrap) wrap.classList.toggle("checked", on);
+  },
+
+  markActive() {
+    const id = this.note.id;
+    for (const item of document.querySelectorAll(".note-item")) {
+      const on = item.dataset.note === id;
+      item.classList.toggle("open", on);
+      item.querySelector(".chev")?.setAttribute("aria-expanded", String(on));
     }
-    const card = document.querySelector(`.note-card[href="#/note/${n.id}"]`);
-    if (card) {
-      const p = card.querySelector(".bar > span");
-      if (p) p.style.width = `${Util.pct(c, n.points.length)}%`;
-      const line = card.querySelector(".note-foot-line span");
-      if (line) line.textContent = c === n.points.length ? "✓ 完了" : `${c} / ${n.points.length} ポイント`;
-      card.classList.toggle("done", c === n.points.length);
+    for (const a of document.querySelectorAll(".s-link.active")) a.classList.remove("active");
+    const active = document.querySelector(`[data-section="${id}@${this.sectionIdx}"]`);
+    if (active) {
+      active.classList.add("active");
+      active.setAttribute("aria-current", "page");
+      requestAnimationFrame(() => active.scrollIntoView({ block: "nearest" }));
     }
   },
 
-  goTo(idx) {
-    const max = this.note.points.length - 1;
-    this.pointIdx = Math.max(0, Math.min(max, idx));
-    const next = `#/note/${this.note.id}/${this.pointIdx}`;
+  toggleNote(id) {
+    const item = document.querySelector(`.note-item[data-note="${id}"]`);
+    if (!item) return;
+    const open = !item.classList.contains("open");
+    if (open) {
+      for (const other of document.querySelectorAll(".note-item.open")) {
+        if (other !== item) {
+          other.classList.remove("open");
+          other.querySelector(".chev")?.setAttribute("aria-expanded", "false");
+        }
+      }
+      item.classList.add("open");
+      item.querySelector(".chev")?.setAttribute("aria-expanded", "true");
+    } else {
+      item.classList.remove("open");
+      item.querySelector(".chev")?.setAttribute("aria-expanded", "false");
+    }
+  },
+
+  goSection(idx) {
+    const target = Views.neighbor(this.note.id, this.sectionIdx, idx > this.sectionIdx ? 1 : -1);
+    const secs = Views.sectionsOf(this.note);
+    let next;
+    if (target) next = `#/note/${target.noteId}/${target.sIdx}`;
+    else {
+      const clamped = Math.max(0, Math.min(secs.length - 1, idx));
+      next = `#/note/${this.note.id}/${clamped}`;
+    }
     if (location.hash === next) this.render();
     else location.hash = next;
   },
 
   onAction(el) {
-    if (el.dataset.action === "prev") return this.goTo(this.pointIdx - 1);
-    if (el.dataset.action === "next") return this.goTo(this.pointIdx + 1);
+    if (el.dataset.action === "menu") return this.toggleMenu();
   },
 
-  fitAll() {
-    for (const el of document.querySelectorAll(".fit")) {
-      el.style.fontSize = "";
-      let size = parseFloat(getComputedStyle(el).fontSize) || 16;
-      let guard = 0;
-      while (el.scrollHeight > el.clientHeight + 2 && size > 12 && guard++ < 60) {
-        size -= 0.25;
-        el.style.fontSize = size + "px";
-      }
-    }
+  toggleMenu() {
+    const open = document.body.classList.toggle("menu-open");
+    const btn = document.querySelector('[data-action="menu"]');
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    document.getElementById("scrim").hidden = !open;
+  },
+
+  closeMenu() {
+    if (!document.body.classList.contains("menu-open")) return;
+    document.body.classList.remove("menu-open");
+    document.querySelector('[data-action="menu"]')?.setAttribute("aria-expanded", "false");
+    document.getElementById("scrim").hidden = true;
   },
 };
 window.App = App;

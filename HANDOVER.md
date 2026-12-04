@@ -13,7 +13,7 @@
 4. 未完了作業（TODO.md の継続作業）を確認する
 
 ## 現在の状況
-Phase 11 まで完了。ノート中心のUIで全249ポイントを収録し、VERSION 2.1.0。
+Phase 12 まで完了。左目次＋56ページのノートUIで全249ポイントを収録し、VERSION 2.2.0。
 GitHub は private の `practice-Python-AwsSaaStudy`（master）。
 
 ## 構成

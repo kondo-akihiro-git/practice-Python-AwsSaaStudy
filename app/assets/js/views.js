@@ -1,87 +1,132 @@
-/* 画面: ノート一覧と、1ポイント1画面のノート */
+/* 画面: 左の目次（分野 → ノート → ページ）と、右の1ページ表示。
+   1ページには複数のポイントをまとめ、チェックはポイントごとに持つ。 */
 const Views = (() => {
-  const A = () => window.App;
   const esc = Util.esc;
   const inline = Util.inline;
-  const bar = (v) => `<div class="bar"><span style="width:${Math.max(0, Math.min(100, v))}%"></span></div>`;
-
   const pointKey = (noteId, idx) => `${noteId}#${idx}`;
-  const noteDone = (note) => note.points.reduce((n, _p, i) => n + (A().checked.has(pointKey(note.id, i)) ? 1 : 0), 0);
+  const sectionKey = (noteId, sIdx) => `${noteId}@${sIdx}`;
 
-  // ---------- ノート一覧（ホーム） ----------
-  const home = () => {
-    const a = A();
-    const total = a.totalPoints;
-    const done = a.checked.size;
-    const cards = NOTES.map((n) => {
-      const c = noteDone(n);
-      const p = Util.pct(c, n.points.length);
-      return `<a class="note-card ${c === n.points.length ? "done" : ""}" href="#/note/${n.id}">
-        <div class="note-top"><span class="note-tag">${esc(n.tag)}</span><span class="note-id">${n.id === "0" ? "基礎" : n.id}</span></div>
-        <h2>${esc(n.title)}</h2>
-        <p class="note-lead">${esc(n.lead)}</p>
-        ${bar(p)}
-        <div class="note-foot-line"><span>${c === n.points.length ? "✓ 完了" : `${c} / ${n.points.length} ポイント`}</span><span class="go">読む →</span></div>
-      </a>`;
-    }).join("");
-    return `<div class="page list-page">
-      <section class="list-hero">
-        <div class="hero-copy">
-          <p class="kicker">AWS SAA 合格ノート</p>
-          <h1>AWSをゼロから、1ポイントずつ。</h1>
-          <p class="sub">むずかしい言葉は、ぜんぶ意味から説明します。読み終えたポイントにチェックを付けると、進み具合が残ります。</p>
-        </div>
-        <div class="overall">
-          <span class="overall-label">ぜんぶの進み具合</span>
-          <b>${done} <small>/ ${total}</small></b>
-          <span class="overall-pct">${Util.pct(done, total)}%</span>
-          ${bar(Util.pct(done, total))}
-        </div>
-      </section>
-      <div class="note-grid">${cards}</div>
-      <p class="list-note">全${NOTES.length}冊・${total}ポイント。${a.memoryOnly ? "この環境では保存できません。" : "チェックはこのブラウザに保存されます。"}</p>
-    </div>`;
+  const GROUPS = [
+    { label: "基礎", ids: ["0"] },
+    { label: "セキュリティ", ids: ["1.1", "1.2", "1.3"] },
+    { label: "設計と可用性", ids: ["2.1", "2.2"] },
+    { label: "技術の選び方", ids: ["3.1", "3.2", "3.3", "3.4", "3.5"] },
+    { label: "コスト", ids: ["4.1", "4.2", "4.3", "4.4"] },
+  ];
+
+  const SHORT = {
+    "0": "AWSの全体像",
+    "1.1": "IAM：誰に何を許すか",
+    "1.2": "入口・秘密・検知",
+    "1.3": "データを守る",
+    "2.1": "増える・つなぐ",
+    "2.2": "止めない・戻す",
+    "3.1": "保存方法を選ぶ",
+    "3.2": "計算方法を選ぶ",
+    "3.3": "データベースを選ぶ",
+    "3.4": "ネットワークを選ぶ",
+    "3.5": "データを集めて分析する",
+    "4.1": "保存の費用",
+    "4.2": "計算の費用",
+    "4.3": "DBの費用",
+    "4.4": "通信の費用",
   };
 
-  // ---------- ノート（1ポイント1画面） ----------
-  const deck = () => {
-    const a = A();
-    const n = a.note;
-    if (!n) return notFound();
-    const p = n.points[a.pointIdx];
-    const key = pointKey(n.id, a.pointIdx);
-    const isChecked = a.checked.has(key);
-    const last = a.pointIdx + 1 >= n.points.length;
-    const c = noteDone(n);
-    return `<div class="page note-page">
-      <header class="note-head">
-        <a class="back" href="#/">← ノート一覧</a>
-        <span class="note-head-title">${esc(n.title)}</span>
-        <span class="note-head-count">${a.pointIdx + 1} / ${n.points.length}</span>
+  const sectionsOf = (note) => SECTIONS[note.id] || [{ title: note.title, points: note.points.map((_p, i) => i) }];
+
+  const noteDone = (note) => note.points.reduce((n, _p, i) => n + (App.checked.has(pointKey(note.id, i)) ? 1 : 0), 0);
+  const sectionDone = (note, sec) => sec.points.reduce((n, i) => n + (App.checked.has(pointKey(note.id, i)) ? 1 : 0), 0);
+
+  const flatPages = () => {
+    const pages = [];
+    for (const note of NOTES) {
+      sectionsOf(note).forEach((_sec, sIdx) => pages.push({ noteId: note.id, sIdx }));
+    }
+    return pages;
+  };
+
+  const neighbor = (noteId, sIdx, dir) => {
+    const pages = flatPages();
+    const at = pages.findIndex((p) => p.noteId === noteId && p.sIdx === sIdx);
+    const target = pages[at + dir];
+    return target || null;
+  };
+
+  // ---------- 左の目次 ----------
+  const tree = () => {
+    const byId = new Map(NOTES.map((n) => [n.id, n]));
+    return GROUPS.map((g) => {
+      const notes = g.ids.map((id) => byId.get(id)).filter(Boolean);
+      const items = notes.map((n) => {
+        const done = noteDone(n);
+        const secs = sectionsOf(n).map((sec, sIdx) => {
+          const sd = sectionDone(n, sec);
+          return `<li><a class="s-link" href="#/note/${n.id}/${sIdx}" data-section="${sectionKey(n.id, sIdx)}">
+            <span class="s-title">${esc(sec.title)}</span>
+            <span class="s-count" data-sec-count="${sectionKey(n.id, sIdx)}">${sd}/${sec.points.length}</span>
+          </a></li>`;
+        }).join("");
+        return `<li class="note-item" data-note="${n.id}">
+          <div class="note-row">
+            <button class="chev" type="button" data-toggle="${n.id}" aria-expanded="false" aria-label="${esc(SHORT[n.id] || n.title)}を開く">▸</button>
+            <a class="note-link" href="#/note/${n.id}/0">
+              <span class="n-id">${n.id === "0" ? "基礎" : n.id}</span>
+              <span class="n-title">${esc(SHORT[n.id] || n.title)}</span>
+            </a>
+            <span class="n-count" data-count="${n.id}">${done}/${n.points.length}</span>
+          </div>
+          <ul class="section-list">${secs}</ul>
+        </li>`;
+      }).join("");
+      return `<section class="tree-group"><h2 class="tree-label">${esc(g.label)}</h2><ul class="note-list">${items}</ul></section>`;
+    }).join("");
+  };
+
+  // ---------- 右のページ ----------
+  const pointCard = (note, idx) => {
+    const p = note.points[idx];
+    const key = pointKey(note.id, idx);
+    const isChecked = App.checked.has(key);
+    return `<article class="point${isChecked ? " checked" : ""}" data-point-wrap="${esc(key)}">
+      <div class="point-head">
+        <span class="point-no">${idx + 1}</span>
+        <h2 class="point-title">${esc(p.title)}</h2>
+      </div>
+      <div class="blocks">
+        <div class="blk why"><b>なぜ必要？</b><p>${inline(p.why)}</p></div>
+        <div class="blk what"><b>つまり、何？</b><p>${inline(p.what)}</p></div>
+        <div class="blk how"><b>どう動く？</b><p>${inline(p.how)}</p></div>
+        <div class="blk ex"><b>たとえると</b><p>${inline(p.example)}</p></div>
+        <div class="blk exam"><b>試験では</b><p>${inline(p.exam)}</p></div>
+      </div>
+      <label class="check-label"><input type="checkbox" data-check="${esc(key)}" ${isChecked ? "checked" : ""}><span>このポイントを覚えた</span></label>
+    </article>`;
+  };
+
+  const page = (note, sIdx) => {
+    const secs = sectionsOf(note);
+    const sec = secs[sIdx] || secs[0];
+    const prev = neighbor(note.id, sIdx, -1);
+    const next = neighbor(note.id, sIdx, 1);
+    const link = (target, label, cls) => target
+      ? `<a class="btn ${cls}" href="#/note/${target.noteId}/${target.sIdx}">${label}</a>`
+      : `<span class="btn ${cls} disabled" aria-disabled="true">${label}</span>`;
+    return `<div class="page">
+      <header class="page-head">
+        <p class="page-kicker">${esc(SHORT[note.id] || note.title)} ・ ページ ${sIdx + 1} / ${secs.length}</p>
+        <h1 class="page-title">${esc(sec.title)}</h1>
+        <p class="page-sub">このページで覚えること <b>${sec.points.length}</b> ポイント</p>
       </header>
-      <div class="note-progress">${bar(Util.pct(c, n.points.length))}<span>${c} / ${n.points.length} ポイント覚えた</span></div>
-      <section class="point-body fit">
-        <p class="point-kicker">${esc(n.tag)} ・ ポイント ${a.pointIdx + 1}</p>
-        <h1 class="point-title">${esc(p.title)}</h1>
-        <div class="blocks">
-          <div class="blk why"><b>なぜ必要？</b><p>${inline(p.why)}</p></div>
-          <div class="blk what"><b>つまり、何？</b><p>${inline(p.what)}</p></div>
-          <div class="blk how"><b>どう動く？</b><p>${inline(p.how)}</p></div>
-          <div class="blk ex"><b>たとえると</b><p>${inline(p.example)}</p></div>
-          <div class="blk exam"><b>試験では</b><p>${inline(p.exam)}</p></div>
-        </div>
-      </section>
-      <footer class="note-foot">
-        <button class="btn secondary" data-action="prev" ${a.pointIdx === 0 ? "disabled" : ""}>← 前へ</button>
-        <label class="check-label"><input type="checkbox" data-check="${esc(key)}" ${isChecked ? "checked" : ""}><span>このポイントを覚えた</span></label>
-        ${last
-          ? `<a class="btn" href="#/">一覧へ戻る</a>`
-          : `<button class="btn" data-action="next">次へ →</button>`}
+      <div class="points">${sec.points.map((i) => pointCard(note, i)).join("")}</div>
+      <footer class="page-foot">
+        ${link(prev, "← 前のページ", "secondary")}
+        <span class="page-pos">${sIdx + 1} / ${secs.length}</span>
+        ${link(next, "次のページ →", "")}
       </footer>
     </div>`;
   };
 
-  const notFound = () => `<div class="page"><div class="empty"><h1>ページが見つかりません</h1><a class="btn" href="#/">ノート一覧へ</a></div></div>`;
+  const notFound = () => `<div class="empty"><h1>ページが見つかりません</h1><a class="btn" href="#/note/0/0">最初から読む</a></div>`;
 
-  return { home, deck, notFound, pointKey, noteDone };
+  return { tree, page, notFound, pointKey, sectionKey, noteDone, sectionDone, sectionsOf, flatPages, neighbor, GROUPS, SHORT };
 })();

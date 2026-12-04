@@ -9,15 +9,35 @@
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 <div class="app">
-  <header class="topbar">
-    <a class="brand" href="#/"><span class="brand-mark">SAA</span><span class="brand-text">合格ノート<small>AWS Certified Solutions Architect</small></span></a>
-    <span class="global-progress" id="global-progress">覚えた 0 / 0</span>
-  </header>
-  <main id="main" tabindex="-1"><div id="view" class="view"></div></main>
+  <aside class="sidebar" id="sidebar" aria-label="目次">
+    <a class="brand" href="#/note/0/0">
+      <span class="brand-mark">SAA</span>
+      <span class="brand-text">合格ノート<small>全249ポイント・56ページ</small></span>
+    </a>
+    <div class="side-progress">
+      <div class="side-progress-top"><span>ぜんぶの進み具合</span><b id="side-count">0 / 249</b></div>
+      <div class="bar"><span id="side-bar" style="width:0%"></span></div>
+    </div>
+    <nav class="tree" id="tree"></nav>
+    <div class="side-foot">
+      <span>チェックはこのブラウザに保存</span>
+      <a href="#/note/0/0">最初から →</a>
+    </div>
+  </aside>
+  <div class="main-wrap">
+    <header class="main-head">
+      <button class="menu-btn" type="button" data-action="menu" aria-controls="sidebar" aria-expanded="false">☰ 目次</button>
+      <div class="crumb" id="crumb"></div>
+      <div class="head-progress" id="head-progress">0 / 0</div>
+    </header>
+    <main id="main" tabindex="-1"><div id="view" class="view"></div></main>
+  </div>
+  <div class="scrim" id="scrim" hidden></div>
 </div>
 <script src="/assets/js/util.js"></script>
 <script src="/assets/js/store.js"></script>
 <script src="/assets/js/notes.js"></script>
+<script src="/assets/js/sections.js"></script>
 <script src="/assets/js/views.js"></script>
 <script src="/assets/js/app.js"></script>
 </body>
