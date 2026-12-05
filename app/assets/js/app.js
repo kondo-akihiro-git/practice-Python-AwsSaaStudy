@@ -1,8 +1,10 @@
-/* アプリ本体: 左目次＋右ページの構成。チェックはポイント単位で localStorage に保存 */
+/* アプリ本体: 左目次＋右の1画面。チェックはポイント単位で localStorage に保存。
+   URL は #/note/<ノートID>/<ページ番号>/<ページ内のポイント番号>。 */
 const App = {
   checked: new Set(),
   note: null,
   sectionIdx: 0,
+  pointIdx: 0,
   totalPoints: 0,
   memoryOnly: false,
 
@@ -26,11 +28,9 @@ const App = {
     this.updateTotals();
 
     document.body.addEventListener("click", (ev) => {
-      const toggle = ev.target.closest("[data-toggle]");
-      if (toggle) { ev.preventDefault(); return this.toggleNote(toggle.dataset.toggle); }
       const action = ev.target.closest("[data-action]");
       if (action) { ev.preventDefault(); return this.onAction(action); }
-      if (ev.target.closest(".s-link, .note-link, .brand, .side-foot a")) this.closeMenu();
+      if (ev.target.closest(".toc-link, .brand")) this.closeMenu();
     });
     document.body.addEventListener("change", (ev) => {
       const cb = ev.target.closest("[data-check]");
@@ -43,12 +43,14 @@ const App = {
     document.addEventListener("keydown", (e) => {
       if (!this.note) return;
       if (e.key === "Escape") return this.closeMenu();
-      if (e.target.closest("input, textarea, select")) return;
-      if (e.key === "ArrowRight") this.goSection(this.sectionIdx + 1);
-      if (e.key === "ArrowLeft") this.goSection(this.sectionIdx - 1);
+      // チェックを付けた直後でも ←→ で進めるよう、チェックボックスは除外しない
+      if (e.target instanceof Element && e.target.closest('input:not([type="checkbox"]), textarea, select')) return;
+      if (e.key === "ArrowRight") this.step(1);
+      if (e.key === "ArrowLeft") this.step(-1);
     });
     document.getElementById("scrim").addEventListener("click", () => this.closeMenu());
     window.addEventListener("hashchange", () => this.render());
+    window.addEventListener("resize", () => this.fit());
     this.render();
   },
 
@@ -59,41 +61,47 @@ const App = {
       const note = NOTES.find((n) => n.id === parts[1]);
       if (note) {
         const secs = Views.sectionsOf(note);
-        const raw = Number(parts[2]);
-        const sIdx = Number.isInteger(raw) ? Math.max(0, Math.min(secs.length - 1, raw)) : 0;
-        return { note, sIdx };
+        const rawS = Number(parts[2]);
+        const sIdx = Number.isInteger(rawS) ? Math.max(0, Math.min(secs.length - 1, rawS)) : 0;
+        const rawP = Number(parts[3]);
+        const n = secs[sIdx].points.length;
+        const pIdx = Number.isInteger(rawP) ? (rawP < 0 ? n - 1 : Math.min(n - 1, rawP)) : 0;
+        return { note, sIdx, pIdx };
       }
     }
-    return { note: NOTES[0], sIdx: 0 };
+    return { note: NOTES[0], sIdx: 0, pIdx: 0 };
   },
 
   render() {
-    const { note, sIdx } = this.parse();
+    const { note, sIdx, pIdx } = this.parse();
     this.note = note;
     this.sectionIdx = sIdx;
-    const canonical = `#/note/${note.id}/${sIdx}`;
+    this.pointIdx = pIdx;
+    const canonical = `#/note/${note.id}/${sIdx}/${pIdx}`;
     if (location.hash !== canonical) history.replaceState(null, "", canonical);
 
-    document.getElementById("view").innerHTML = Views.page(note, sIdx);
-    this.updateCrumb();
+    document.getElementById("view").innerHTML = Views.page(note, sIdx, pIdx);
     this.updateTotals();
     this.markActive();
     const sec = Views.sectionsOf(note)[sIdx];
     document.title = `${sec.title} | AWS SAA 合格ノート`;
-    const main = document.querySelector("main");
-    if (main) main.scrollTop = 0;
+    this.fit();
   },
 
-  updateCrumb() {
-    const n = this.note;
-    const group = Views.GROUPS.find((g) => g.ids.includes(n.id));
-    const secs = Views.sectionsOf(n);
-    document.getElementById("crumb").innerHTML =
-      `<span class="crumb-group">${Util.esc(group ? group.label : n.tag)}</span>
-       <span class="crumb-sep">/</span>
-       <span class="crumb-note">${Util.esc(Views.SHORT[n.id] || n.title)}</span>
-       <span class="crumb-pos">${this.sectionIdx + 1} / ${secs.length}</span>`;
-    document.getElementById("head-progress").textContent = `${this.noteDone(n)} / ${n.points.length} 覚えた`;
+  /* 1画面に収める: はみ出す間は文字の大きさを少しずつ下げる（縦横スクロールさせない） */
+  fit() {
+    const screen = document.getElementById("screen");
+    const main = document.querySelector("main");
+    if (!screen || !main) return;
+    const fits = () => screen.scrollHeight <= main.clientHeight && screen.scrollWidth <= main.clientWidth;
+    let scale = 1;
+    screen.style.setProperty("--s", scale);
+    while (!fits() && scale > 0.6) {
+      scale = Math.round((scale - 0.04) * 100) / 100;
+      screen.style.setProperty("--s", scale);
+    }
+    // 最小まで下げても収まらない極端に小さい画面だけ、読めなくなるのを避けてスクロールを許す
+    main.classList.toggle("overflow", !fits());
   },
 
   updateTotals() {
@@ -101,36 +109,37 @@ const App = {
     const pct = Util.pct(c, this.totalPoints);
     document.getElementById("side-count").textContent = `${c} / ${this.totalPoints}`;
     document.getElementById("side-bar").style.width = `${pct}%`;
-    if (this.note) document.getElementById("head-progress").textContent = `${this.noteDone(this.note)} / ${this.note.points.length} 覚えた`;
   },
 
   updateCounts(noteId) {
     const n = NOTES.find((x) => x.id === noteId);
     if (!n) return;
-    const noteEl = document.querySelector(`[data-count="${noteId}"]`);
-    if (noteEl) noteEl.textContent = `${this.noteDone(n)}/${n.points.length}`;
-    const secs = Views.sectionsOf(n);
-    secs.forEach((sec, sIdx) => {
+    Views.sectionsOf(n).forEach((sec, sIdx) => {
       const el = document.querySelector(`[data-sec-count="${noteId}@${sIdx}"]`);
-      if (el) el.textContent = `${Views.sectionDone(n, sec)}/${sec.points.length}`;
+      if (!el) return;
+      const done = Views.sectionDone(n, sec);
+      el.textContent = `${done}/${sec.points.length}`;
+      el.closest(".toc-link")?.classList.toggle("done", done === sec.points.length);
     });
   },
 
   syncPoint(key, on) {
-    for (const cb of document.querySelectorAll(`[data-check="${key}"]`)) cb.checked = on;
     const wrap = document.querySelector(`[data-point-wrap="${key}"]`);
     if (wrap) wrap.classList.toggle("checked", on);
+    const tab = document.querySelector(".tab.on");
+    if (tab) {
+      tab.classList.toggle("ck", on);
+      const mark = tab.querySelector(".tab-mark");
+      if (mark) mark.textContent = on ? "✓" : String(this.pointIdx + 1);
+    }
   },
 
   markActive() {
-    const id = this.note.id;
-    for (const item of document.querySelectorAll(".note-item")) {
-      const on = item.dataset.note === id;
-      item.classList.toggle("open", on);
-      item.querySelector(".chev")?.setAttribute("aria-expanded", String(on));
+    for (const a of document.querySelectorAll(".toc-link.active")) {
+      a.classList.remove("active");
+      a.removeAttribute("aria-current");
     }
-    for (const a of document.querySelectorAll(".s-link.active")) a.classList.remove("active");
-    const active = document.querySelector(`[data-section="${id}@${this.sectionIdx}"]`);
+    const active = document.querySelector(`[data-section="${this.note.id}@${this.sectionIdx}"]`);
     if (active) {
       active.classList.add("active");
       active.setAttribute("aria-current", "page");
@@ -138,40 +147,26 @@ const App = {
     }
   },
 
-  toggleNote(id) {
-    const item = document.querySelector(`.note-item[data-note="${id}"]`);
-    if (!item) return;
-    const open = !item.classList.contains("open");
-    if (open) {
-      for (const other of document.querySelectorAll(".note-item.open")) {
-        if (other !== item) {
-          other.classList.remove("open");
-          other.querySelector(".chev")?.setAttribute("aria-expanded", "false");
-        }
-      }
-      item.classList.add("open");
-      item.querySelector(".chev")?.setAttribute("aria-expanded", "true");
-    } else {
-      item.classList.remove("open");
-      item.querySelector(".chev")?.setAttribute("aria-expanded", "false");
-    }
-  },
-
-  goSection(idx) {
-    const target = Views.neighbor(this.note.id, this.sectionIdx, idx > this.sectionIdx ? 1 : -1);
+  /* ←→: ページ内のポイントを進み、端まで来たら前後のページへ */
+  step(dir) {
     const secs = Views.sectionsOf(this.note);
+    const n = secs[this.sectionIdx].points.length;
     let next;
-    if (target) next = `#/note/${target.noteId}/${target.sIdx}`;
-    else {
-      const clamped = Math.max(0, Math.min(secs.length - 1, idx));
-      next = `#/note/${this.note.id}/${clamped}`;
+    if (this.pointIdx + dir >= 0 && this.pointIdx + dir < n) {
+      next = `#/note/${this.note.id}/${this.sectionIdx}/${this.pointIdx + dir}`;
+    } else {
+      const target = Views.neighbor(this.note.id, this.sectionIdx, dir);
+      if (!target) return;
+      next = `#/note/${target.noteId}/${target.sIdx}/${dir > 0 ? 0 : -1}`;
     }
-    if (location.hash === next) this.render();
-    else location.hash = next;
+    location.hash = next;
   },
 
   onAction(el) {
-    if (el.dataset.action === "menu") return this.toggleMenu();
+    const a = el.dataset.action;
+    if (a === "menu") return this.toggleMenu();
+    if (a === "next") return this.step(1);
+    if (a === "prev") return this.step(-1);
   },
 
   toggleMenu() {

@@ -94,6 +94,27 @@ class ContentIntegrity(unittest.TestCase):
             self.assertEqual(sorted(seen), list(range(note_counts[note_id])), f"ノート {note_id} のページ割りが全ポイントを覆っていません")
         self.assertEqual(total_pages, 56, "開くページ数は56に抑える")
 
+    def test_titles_are_clear_one_liners(self):
+        """見出しは「何をするか」が分かる文にする: コロンを使わず、目次のページ名は1行に収まる長さにする。"""
+        import re
+        notes_src = (ROOT / "app/assets/js/notes.js").read_text(encoding="utf-8")
+        sections_src = (ROOT / "app/assets/js/sections.js").read_text(encoding="utf-8")
+
+        def width(s):  # 全角=1、半角=0.55 として目次での見た目の幅を見積もる
+            return sum(0.55 if ord(c) < 0x2E80 else 1 for c in s)
+
+        pages = re.findall(r'\{ title: "([^"]+)", goal: "([^"]+)", points:', sections_src)
+        self.assertEqual(len(pages), 56, "全ページに title と goal が必要")
+        for title, goal in pages:
+            self.assertNotRegex(title, "[:：]", title)
+            self.assertLessEqual(width(title), 18, f"目次で1行に収まらない: {title}")
+            self.assertTrue(goal.endswith("。"), goal)
+        point_titles = re.findall(r'^        title: "([^"]+)",$', notes_src, re.M)
+        self.assertEqual(len(point_titles), notes_src.count("why:"))
+        for t in point_titles:
+            self.assertNotRegex(t, "[:：]", t)
+            self.assertLessEqual(width(t), 40, f"ポイント見出しが長すぎる: {t}")
+
     def test_question_sources_are_official_aws(self):
         items, _ = vc.load_all()
         for q in items["question"]:
