@@ -8,6 +8,12 @@
 - 事実の見直し: KMS と CloudHSM の FIPS 記述、QLDB・Elastic Transcoder の提供終了、クラウド設計原則を Well-Architected の一般原則に修正
 - テスト追加: 見出しのコロン禁止・目次1行・ゴール必須（15 tests OK / 検証 0エラー）
 - ブラウザ確認: 1366×768・1280×680 で全249ポイントが縮小なしで収まる。375×812 は文字80〜88%で収まる。チェック保存、← → のページまたぎ
+- 公式ドキュメント（AWS公式の約100ページ）と主要な数値・仕様を突き合わせ、古くなっていた記述を修正:
+  Lambda の最大実行時間 15分→30分、S3 オブジェクトの最大サイズ 5TB→50TB、Aurora グローバルの切替 1分→数分
+  （隠しデータの教材・サービス・比較・問題にも同じ修正を反映）
+- 公式試験ガイドの対象サービス一覧と照合し、不足していた Directory Service・Client VPN・Detective・Artifact・Audit Manager・
+  Amazon MQ・Migration Hub・Application Discovery・VMware Cloud on AWS・Service Catalog・Grafana・Prometheus・AppFlow・
+  Data Exchange・CUR・Lex・Kendra・S3 Express One Zone を追加（249→259ポイント）
 - VERSION 2.3.0
 
 ## 2026-12-03 v2.2.0

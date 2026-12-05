@@ -20,12 +20,12 @@
 "sources":[{"title":"AWS Fargate の料金","url":"https://aws.amazon.com/fargate/pricing/","type":"service-page","note":"Fargate Spotの仕様は公式で確認"}],"last_verified":null,"review_status":"draft"},
 
 {"id":"q-d4-033","domain":4,"task":"4.2","category":"コンピューティング選択","difficulty":"advanced","question_type":"single",
-"question":"毎時0分に、1回あたり約20分かかるデータ変換ジョブを実行します。処理はコンテナイメージとして用意済みで、ジョブの間（残りの40分）はコンピューティングを使いたくありません。サーバー管理はしたくなく、コストを最小にしたいです。最も適切な方法はどれですか。",
+"question":"毎時0分に、1回あたり約40分かかるデータ変換ジョブを実行します。処理はコンテナイメージとして用意済みで、ジョブの間（残りの20分）はコンピューティングを使いたくありません。サーバー管理はしたくなく、コストを最小にしたいです。最も適切な方法はどれですか。",
 "choices":[{"id":"A","text":"EventBridgeのスケジュールでAWS Lambdaを起動する"},{"id":"B","text":"常時稼働のEC2インスタンスでcronを実行する"},{"id":"C","text":"常に1タスクを実行し続けるFargateサービスにする"},{"id":"D","text":"EventBridgeのスケジュールでFargateのタスクを起動し、完了したら終了させる"}],
 "correct_answers":["D"],
-"explanation":"Lambdaの最大実行時間は15分のため、20分のジョブは完走できません。EventBridgeのスケジュールでFargateタスクを起動し、終わったら停止させれば、実行中の20分だけ課金され、サーバー管理も不要です。",
-"choice_explanations":{"A":"Lambdaの最大実行時間（15分）を超えるため、完了できません。","B":"待機の40分も課金され、OSの管理も必要です。","C":"常時課金され、使わない時間にも支払います。","D":"正しい。必要な時間だけ課金され、管理不要で、時間制限にも収まります。"},
-"key_conditions":["毎時1回、約20分","コンテナ化済み","待機時は課金したくない","サーバー管理なし"],
+"explanation":"Lambdaの最大実行時間は30分のため、40分のジョブは完走できません。EventBridgeのスケジュールでFargateタスクを起動し、終わったら停止させれば、実行中の40分だけ課金され、サーバー管理も不要です。",
+"choice_explanations":{"A":"Lambdaの最大実行時間（30分）を超えるため、完了できません。","B":"待機の40分も課金され、OSの管理も必要です。","C":"常時課金され、使わない時間にも支払います。","D":"正しい。必要な時間だけ課金され、管理不要で、時間制限にも収まります。"},
+"key_conditions":["毎時1回、約40分","コンテナ化済み","待機時は課金したくない","サーバー管理なし"],
 "related_lessons":["les-d4-compute-cost","les-d3-lambda-sizing-decoupling"],"related_services":["svc-fargate","svc-eventbridge","svc-lambda"],"related_terms":["trm-container","trm-serverless"],
 "sources":[{"title":"AWS Lambda の制限","url":"https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html","type":"docs","note":""}],"last_verified":null,"review_status":"draft"}
 ]
