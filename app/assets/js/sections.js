@@ -22,6 +22,7 @@ const SECTIONS = {
     { title: "攻撃と漏えいへの備えを重ねる", goal: "Shield Advanced、秘密の自動入れ替え、Parameter Store、エンドポイント、S3の公開防止を選べる。", points: [10, 11, 12, 13, 14] },
     { title: "回線の保護と調査と監査の道具を知る", goal: "証明書の自動更新、VPNと専用線の違い、Client VPN、防御を重ねる道具、Detective、Artifactを選べる。", points: [15, 16, 17, 18, 19, 20] },
     { title: "踏み台なしの接続と自動修復を覚える", goal: "Session ManagerとInstance Connect Endpoint、Configの自動修復と適合パックを選べる。", points: [21, 22] },
+    { title: "DBとロードバランサーの通信を守る", goal: "IAMデータベース認証と、ALBで複数ドメインの証明書を使うSNIを選べる。", points: [23, 24] },
   ],
   "1.3": [
     { title: "暗号化と公開防止の基本を覚える", goal: "保存時と転送時の暗号化、KMS、署名付きURL、記録とMacieを区別できる。", points: [0, 1, 2, 3] },
@@ -29,6 +30,7 @@ const SECTIONS = {
     { title: "鍵と証明書の管理方法を覚える", goal: "キーポリシー、マルチリージョンキー、証明書の更新、Object Lockのモードを区別できる。", points: [8, 9, 10, 11] },
     { title: "長期保存と記録の守り方を覚える", goal: "別の場所へのバックアップ、ログの改ざん防止、データ共有の権限、CloudHSMの出番を選べる。", points: [12, 13, 14, 15] },
     { title: "鍵の費用と入れ替えと所有者を知る", goal: "封筒型の暗号化とS3バケットキー、鍵の自動の入れ替え、ACLを無効にする理由を説明できる。", points: [16, 17, 18] },
+    { title: "暗号化した複製の共有と一括処理を知る", goal: "暗号化したスナップショットの共有に必要な鍵と、S3の一括処理を選べる。", points: [19, 20] },
   ],
   "2.1": [
     { title: "部品をゆるくつなぐ道具を区別する", goal: "ELBとAuto Scaling、疎結合の意味、SQS・SNS・EventBridgeの違いを説明できる。", points: [0, 1, 2, 3, 4] },
@@ -47,6 +49,7 @@ const SECTIONS = {
     { title: "現実の制約の中で止めない工夫を知る", goal: "変更できないアプリの守り方、守る範囲の決め方、コードでの環境作成、AWS側の障害の知り方を選べる。", points: [15, 16, 17, 18] },
     { title: "サーバーと配信元の切り替えを覚える", goal: "Elastic Disaster Recovery、CloudFrontのオリジンフェイルオーバー、台数を変えるときの待ち時間を選べる。", points: [19, 20, 21] },
     { title: "RDSとS3を別リージョンへ逃がす", goal: "RDSの別リージョンのレプリカとバックアップ複製、S3マルチリージョンアクセスポイントを選べる。", points: [22, 23] },
+    { title: "異常の自動対応と安全な切替を知る", goal: "CloudWatchアラームの動き方と、ブルー/グリーンとカナリアの切り替えを選べる。", points: [24, 25] },
   ],
   "3.1": [
     { title: "S3とEBSとEFSの違いを区別する", goal: "3つの保存形式と、S3・EBS・EFSがそれぞれ向いている使い方を説明できる。", points: [0, 1, 2, 3] },
@@ -61,6 +64,7 @@ const SECTIONS = {
     { title: "起動方法と大量処理の基盤を選ぶ", goal: "起動テンプレート、Lambdaの設定と起動のきっかけ、コンテナの置き場所、BatchとEMRを選べる。", points: [10, 11, 12, 13, 14] },
     { title: "手軽な実行環境と運用の道具を知る", goal: "手軽な公開サービス、Outposts と Snowball Edge、増減の指標、Systems Manager、VMware Cloud on AWS、Service Catalog、Grafana、Prometheusを選べる。", points: [15, 16, 17, 18, 19, 20] },
     { title: "起動の確保と中断と監視の方法を覚える", goal: "容量の予約、スポットの中断への備え、ライフサイクルフック、メモリの監視を選べる。", points: [21, 22, 23, 24] },
+    { title: "LambdaのVPC接続とAMIの複製を覚える", goal: "VPCにつないだLambdaの外向きの通信と、AMIの作成とリージョン間コピーを選べる。", points: [25, 26] },
   ],
   "3.3": [
     { title: "表のDBとキーのDBを選び分ける", goal: "RDBとNoSQLの違い、RDSとAurora、Multi-AZとレプリカ、DynamoDBの強みを説明できる。", points: [0, 1, 2, 3] },
@@ -103,6 +107,7 @@ const SECTIONS = {
   "4.4": [
     { title: "通信料金がかかる場所と減らし方を知る", goal: "料金がかかる境目、NATの二重課金、エンドポイント、CloudFront、専用線、リージョン間複製を説明できる。", points: [0, 1, 2, 3, 4, 5] },
     { title: "置き場所とつなぎ方で通信費を減らす", goal: "同じAZへの配置、AZごとのNAT、ピアリングとTGWの料金、専用線の帯域、原因の調べ方を選べる。", points: [6, 7, 8, 9, 10, 11] },
+    { title: "公開IPv4アドレスの料金を知る", goal: "使用中でも未使用でも公開IPv4に料金がかかることと、減らし方を説明できる。", points: [12] },
   ],
 };
 window.SECTIONS = SECTIONS;

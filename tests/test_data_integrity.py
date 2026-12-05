@@ -61,7 +61,7 @@ class ContentIntegrity(unittest.TestCase):
         for t in guide["tasks"]:
             self.assertIn(f'id: "{t["id"]}"', notes_src, f"ノート {t['id']} がありません")
             self.assertGreaterEqual(counts.get(t["id"], 0), 5, f"タスク {t['id']} の問題が少なすぎます")
-        # 各ポイントに「なぜ・何・どう動く・たとえ・試験」の5項目がある
+        # 各ポイントに「なぜ大事か・要点・具体的には・たとえ・試験」の5項目がある
         import re
         blocks = re.split(r'id: "', notes_src)[1:]
         self.assertEqual(len(blocks), 15, "ノートは15冊")
@@ -92,7 +92,7 @@ class ContentIntegrity(unittest.TestCase):
             for page in pages:
                 seen.extend(int(x) for x in page.split(",") if x.strip())
             self.assertEqual(sorted(seen), list(range(note_counts[note_id])), f"ノート {note_id} のページ割りが全ポイントを覆っていません")
-        self.assertEqual(total_pages, 71, "開くページ数は71")
+        self.assertEqual(total_pages, 76, "開くページ数は76")
 
     def test_titles_are_clear_one_liners(self):
         """見出しは「何をするか」が分かる文にする: コロンを使わず、目次のページ名は1行に収まる長さにする。"""
@@ -104,7 +104,7 @@ class ContentIntegrity(unittest.TestCase):
             return sum(0.55 if ord(c) < 0x2E80 else 1 for c in s)
 
         pages = re.findall(r'\{ title: "([^"]+)", goal: "([^"]+)", points:', sections_src)
-        self.assertEqual(len(pages), 71, "全ページに title と goal が必要")
+        self.assertEqual(len(pages), 76, "全ページに title と goal が必要")
         for title, goal in pages:
             self.assertNotRegex(title, "[:：]", title)
             self.assertLessEqual(width(title), 18, f"目次で1行に収まらない: {title}")

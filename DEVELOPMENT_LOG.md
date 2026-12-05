@@ -1,5 +1,11 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-05 v2.5.0 見出し語の見直しと頻出の不足論点を追加
+- 見出し語を「なぜ必要？/それは何？/どう動く？/たとえると/試験ではこう問われる」から「なぜ大事か/要点/具体的には/身近なたとえ/試験での見分け方」へ。区別・判断型の見出しにも合う語にし、背景（なぜ大事か）を先頭に残した。
+- 頻出なのに無かった論点を優先度順に9ポイント追加（299→308、71→76ページ）: IAMデータベース認証、ALBのSNI、暗号化スナップショットの共有（カスタマー管理キー）、S3 Batch Operations、CloudWatchアラームとメトリクスフィルター、ブルー/グリーンとカナリア、VPC内Lambdaの外向き通信、AMIの作成とリージョン間コピー、公開IPv4の料金。
+- 根拠: 各公式ドキュメント（Lambda VPC、EBS/RDSスナップショット共有、CloudWatch、RDS Blue/Green、CodeDeploy、RDS IAM認証、ALB HTTPSリスナー、S3 Batch Operations、VPC料金、AMIコピー）。
+- 確認: validate 0件、unittest 15件OK、1024×768 と 375×812 で全308ポイントがスクロールなし。
+
 ## 2026-12-05 v2.4.1 提供終了・改名サービスの反映（隠しJSONとノート）
 - 根拠: AWS General Reference の保守段階・完全終了の一覧、Snowball・Data Pipeline・S3 Select・Forecast・Migration Hub・X-Ray・サポートプランの公式ページ。
 - content/ JSON: QuickSight→Quick Sight。Snowball Edge は2026-12-31サポート終了、Snowcone・Snowmobile は終了。

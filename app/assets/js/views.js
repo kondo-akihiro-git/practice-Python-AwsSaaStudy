@@ -15,11 +15,11 @@ const Views = (() => {
   ];
 
   const BLOCKS = [
-    ["why", "なぜ必要？"],
-    ["what", "それは何？"],
-    ["how", "どう動く？"],
-    ["example", "たとえると"],
-    ["exam", "試験ではこう問われる"],
+    ["why", "なぜ大事か"],
+    ["what", "要点"],
+    ["how", "具体的には"],
+    ["example", "身近なたとえ"],
+    ["exam", "試験での見分け方"],
   ];
 
   const sectionsOf = (note) => SECTIONS[note.id] || [{ title: note.title, goal: "", points: note.points.map((_p, i) => i) }];
