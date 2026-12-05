@@ -442,7 +442,7 @@
     },
     {
       "id": "svc-quicksight",
-      "name": "Amazon QuickSight",
+      "name": "Amazon Quick Sight",
       "depth": "core"
     },
     {
@@ -869,7 +869,7 @@
     },
     {
       "id": "les-d3-data-lake-analytics",
-      "title": "データレイクと分析(S3/Glue/Athena/Lake Formation/QuickSight/Redshift/EMR)",
+      "title": "データレイクと分析(S3/Glue/Athena/Lake Formation/Quick Sight/Redshift/EMR)",
       "group": "3.5"
     },
     {

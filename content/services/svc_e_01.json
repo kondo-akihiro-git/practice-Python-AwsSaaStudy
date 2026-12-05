@@ -491,7 +491,7 @@
       "[[svc-iam-identity-center]]"
     ],
     "comparisons": [
-      "Managed Grafana と [[svc-quicksight]]: Grafana は時系列・運用監視、QuickSight は BI 分析",
+      "Managed Grafana と [[svc-quicksight]]: Grafana は時系列・運用監視、Quick Sight は BI 分析",
       "Managed Grafana と [[svc-cloudwatch]]: CloudWatch は監視基盤、Grafana は可視化"
     ],
     "exam_points": [
@@ -773,7 +773,7 @@
       "すべての最新コーデックに対応すると思う",
       "画像変換に使う"
     ],
-    "example_architecture": "S3 にアップロードされた動画を Lambda で検知し、Elastic Transcoder で 1080p / 720p / 480p に変換。出力を CloudFront で配信する。",
+    "example_architecture": "S3 にアップロードされた動画を Lambda で検知し、MediaConvert（以前は Elastic Transcoder）で 1080p / 720p / 480p に変換。出力を CloudFront で配信する。",
     "related_comparisons": [],
     "related_lessons": [
       "les-d3-data-transfer"

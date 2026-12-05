@@ -215,7 +215,7 @@
 "performance":"キャッシュヒット率を高めると最大の効果。キャッシュキー（ヘッダー / クエリ文字列）を絞る。",
 "scaling":"AWS が自動でスケールする。急激なアクセスにも対応できる。",
 "cost":"リクエスト数とエッジからのデータ転送量で課金。価格クラスで配信するエッジの範囲を絞ると安くなる。オリジン → CloudFront の転送は無料。最新は公式ページで確認。",
-"integrations":["[[svc-s3]]（OAC）、ALB / EC2、API Gateway（[[svc-api-gateway]]）、MediaStore などのオリジン","[[svc-route53]] のエイリアスレコード","[[svc-acm]] の証明書","[[svc-waf]] / [[svc-shield]]","CloudWatch / ログ（S3 / Kinesis）"],
+"integrations":["[[svc-s3]]（OAC）、ALB / EC2、API Gateway（[[svc-api-gateway]]）などのオリジン","[[svc-route53]] のエイリアスレコード","[[svc-acm]] の証明書","[[svc-waf]] / [[svc-shield]]","CloudWatch / ログ（S3 / Kinesis）"],
 "comparisons":["CloudFront と [[svc-global-accelerator]]: CloudFront は HTTP(S) のキャッシュ配信（CDN）。Global Accelerator は TCP/UDP をキャッシュせず、固定 Anycast IP で最適経路へ送る","CloudFront と S3 Transfer Acceleration: CloudFront は配信（ダウンロード）が主役。Transfer Acceleration は S3 への高速アップロード","署名付き URL（S3）と CloudFront 署名付き URL: 多数のユーザーに配信・キャッシュ活用なら CloudFront"],
 "exam_points":["世界中のユーザーに静的コンテンツを高速配信 = CloudFront","S3 を非公開にして CloudFront 経由のみ = OAC","有料コンテンツ・期限付き配信 = 署名付き URL / Cookie","特定の国のみ許可 / 拒否 = 地理的制限","オリジン障害対策 = オリジングループ","証明書は us-east-1 の ACM","TCP/UDP や固定 IP が必要 = Global Accelerator","コスト削減: キャッシュヒット率向上、価格クラス"],
 "common_mistakes":["CloudFront を書き込み専用の高速化と考える（主役はキャッシュ配信）","CloudFront 用の証明書を別 Region で作る","S3 のバケットを公開のままにして CloudFront を使う（OAC で閉じるのがよい）","更新したのに反映されない（TTL / 無効化を忘れる）","非 HTTP のゲームトラフィックに CloudFront を選ぶ"],

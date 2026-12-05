@@ -30,7 +30,7 @@
 "overview":"AWS で Microsoft Active Directory (AD) などのディレクトリ（ユーザーやコンピューターの名簿）を使えるようにするサービスです。\n\n社内の AD と AWS 上の Windows サーバー、RDS for SQL Server、WorkSpaces などを連携させたいときに使います。",
 "problems_solved":["AD を使う Windows ワークロードを AWS に移したい","既存のオンプレミス AD と AWS を連携したい","AD の運用負荷を下げたい"],
 "use_cases":["EC2 の Windows サーバーのドメイン参加","オンプレミス AD との信頼関係","IAM Identity Center の ID ソース"],
-"how_it_works":"主な種類は 3 つです。\n\n- **AWS Managed Microsoft AD**: AWS が運用する本物の Microsoft AD。オンプレミス AD と信頼関係を結べる。\n- **AD Connector**: オンプレミスの AD へ要求を中継するプロキシ。AWS 側にユーザー情報を持たない。\n- **Simple AD**: Samba ベースの簡易な互換ディレクトリ（機能は限定的。提供状況は公式ドキュメントで確認）。",
+"how_it_works":"主な種類は 3 つです。\n\n- **AWS Managed Microsoft AD**: AWS が運用する本物の Microsoft AD。オンプレミス AD と信頼関係を結べる。\n- **AD Connector**: オンプレミスの AD へ要求を中継するプロキシ。AWS 側にユーザー情報を持たない。\n- **Simple AD**: Samba ベースの簡易な互換ディレクトリ（機能は限定的。2026年6月から新規受付は終了）。",
 "features":["AWS Managed Microsoft AD（本物の AD）","AD Connector（中継）","オンプレミス AD との信頼関係","複数 AZ への展開"],
 "benefits":["AD のパッチや可用性の運用を AWS に任せられる","既存の AD 資産を活かせる"],
 "limitations":["AD の知識が必要","Managed AD は時間課金が発生する","AD Connector は中継のみ（オンプレミスとの接続が必須）"],

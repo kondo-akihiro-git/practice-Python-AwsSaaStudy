@@ -1,5 +1,14 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-05 v2.4.1 提供終了・改名サービスの反映（隠しJSONとノート）
+- 根拠: AWS General Reference の保守段階・完全終了の一覧、Snowball・Data Pipeline・S3 Select・Forecast・Migration Hub・X-Ray・サポートプランの公式ページ。
+- content/ JSON: QuickSight→Quick Sight。Snowball Edge は2026-12-31サポート終了、Snowcone・Snowmobile は終了。
+  S3 Select・Glacier Vault Lock・FSx File Gateway・Simple AD・Audit Manager・CloudTrail Lake・Data Pipeline・Migration Hub/ADS・
+  Kendra・Forecast・Fraud Detector は新規受付終了。Proton・Pinpoint・MediaStore は終了。Timestream は InfluxDB 版、X-Ray SDK は OpenTelemetry。
+- notes.js: Snowball Edge のサポート終了日、Timestream、Kendra を追記。
+- exam_guide.json は公式試験ガイドの写しなので旧名のまま。問題JSON（UI非表示）の Snowball の正解もそのまま。
+- 確認: validate 0件、unittest 15件OK、1024×768 と 375×812 で全299ポイントがスクロールなし。
+
 ## 2026-12-05 v2.4.0
 - 9割合格を目標に、よく問われる応用論点を40ポイント追加（259→299ポイント、56→71ページ。問題演習は追加しない）:
   ABAC・IAM Roles Anywhere・RCP、Session Manager/Instance Connect Endpoint・Config自動修復、エンベロープ暗号化とS3バケットキー・

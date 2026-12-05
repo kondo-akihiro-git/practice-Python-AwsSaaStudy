@@ -1216,7 +1216,7 @@ const NOTES = [
         what: "ネットワークで送るなら**DataSync**や**S3 Transfer Acceleration**、回線が足りなければ**Snowball**などの機器を送って運ぶ**オフライン転送**を使います。",
         how: "「データ量÷回線速度」で日数を計算し、期限に間に合わなければ、以前はSnowファミリーでしたが、今は新規受付がないので**Direct Connect＋DataSync**や**Data Transfer Terminal**を考えます。",
         example: "荷物が少なければ宅配便、引っ越しほど多ければトラックを借りるのと同じです。",
-        exam: "「数十TB以上・回線が細い・期限が近い」→試験では**Snowball Edge**（今は新規受付なし）。「定期的にオンラインで同期」→**DataSync**。",
+        exam: "「数十TB以上・回線が細い・期限が近い」→試験では**Snowball Edge**（2026年末でサポート終了）。「定期的にオンラインで同期」→**DataSync**。",
       },
       {
         title: "S3の読み書きを速くする工夫を覚える",
@@ -1285,10 +1285,10 @@ const NOTES = [
       {
         title: "DataSyncとSnowファミリーの使い分けを覚える",
         why: "データ移行では、回線で送れる量か、継続して同期するのか、一度に運ぶのかで適した道具が違います。",
-        what: "**DataSync**は社内のNFS・SMBなどからS3・EFS・FSxへ、ネットワーク経由で自動・高速に転送します。**Snowball Edge**はデータを入れて郵送する機器で、現地での処理もできます（**2025年11月から新規の申し込みは終了**、今の利用者は使えます）。",
+        what: "**DataSync**は社内のNFS・SMBなどからS3・EFS・FSxへ、ネットワーク経由で自動・高速に転送します。**Snowball Edge**はデータを入れて郵送する機器で、現地での処理もできます（**2025年11月で販売終了、2026年12月末でサポート終了**）。",
         how: "DataSyncは差分の転送、暗号化、スケジュール実行ができます。Snowは回線が足りない大容量の一括移行に使います。",
         example: "DataSyncは毎日の配送便、Snowballは一度だけ借りる大型トラックです。",
-        exam: "「オンプレのNASからEFSへ定期的に移行」→**DataSync**、「ネット回線なしで数十TBを移行」→試験では**Snowball Edge**（今は新規受付なし）。",
+        exam: "「オンプレのNASからEFSへ定期的に移行」→**DataSync**、「ネット回線なしで数十TBを移行」→試験では**Snowball Edge**（2026年末でサポート終了）。",
       },
       {
         title: "S3アクセスポイントで共有の入口を分ける理由を理解する",
@@ -1470,7 +1470,7 @@ const NOTES = [
         what: "**Outposts**はAWSの機器を自社の建物に置き、AWSと同じサービスを動かします（常時接続が前提）。**Snowball Edge**は持ち運べる機器で、回線のない場所でも計算と保存ができます。",
         how: "Outpostsは低遅延とデータ所在の要件向け、Snowball Edgeは一時的な現場作業やデータの持ち帰り向けです。",
         example: "Outpostsは社内に作った支店、Snowball Edgeは現場に持ち込む移動販売車です。",
-        exam: "「回線が不安定な場所でデータを集めて処理」→試験では**Snowball Edge**（新規受付は終了）、「社内で低遅延にAWSと同じAPI」→**Outposts**。",
+        exam: "「回線が不安定な場所でデータを集めて処理」→試験では**Snowball Edge**（2026年末でサポート終了）、「社内で低遅延にAWSと同じAPI」→**Outposts**。",
       },
       {
         title: "台数を増やす判断に使う指標を選ぶ",
@@ -1593,7 +1593,7 @@ const NOTES = [
       {
         title: "特別な形のデータに向いたDBを覚える",
         why: "人のつながり・時系列のセンサー値・JSON文書などは、表に無理に入れると検索が遅く、設計も複雑になります。",
-        what: "**DocumentDB**はJSON文書（MongoDB互換）、**Neptune**はつながり（グラフ）、**Timestream**は時系列、**Keyspaces**はCassandra互換のDBです（台帳用のQLDBは提供終了）。",
+        what: "**DocumentDB**はJSON文書（MongoDB互換）、**Neptune**はつながり（グラフ）、**Timestream**（今はInfluxDB版が中心）は時系列、**Keyspaces**はCassandra互換のDBです（台帳用のQLDBは提供終了）。",
         how: "データの形に合ったDBを選ぶと、少ない手間で速く検索できます。これを**目的別データベース**と呼びます。",
         example: "名簿はファイル、人間関係は相関図、気温の記録はグラフ帳に書くと見やすいのと同じです。",
         exam: "「SNSの友達関係・おすすめ」→**Neptune**、「IoTの時系列データ」→**Timestream**、「MongoDB互換」→**DocumentDB**。",
@@ -2021,7 +2021,7 @@ const NOTES = [
       {
         title: "AIのサービスを作らずに使う場面を覚える",
         why: "画像認識や翻訳を自分で一から作るには、大量のデータと専門知識が必要です。用途が合えば、完成品のAPIを使うほうが速く安くできます。",
-        what: "**Rekognition**（画像・動画の認識）、**Transcribe**（音声→文字）、**Polly**（文字→音声）、**Translate**（翻訳）、**Comprehend**（文章の感情・意味の分析）、**Textract**（書類の文字読み取り）、**Lex**（チャットボット）、**Kendra**（社内文書の検索）、**Bedrock**（生成AI）などがあります。",
+        what: "**Rekognition**（画像・動画の認識）、**Transcribe**（音声→文字）、**Polly**（文字→音声）、**Translate**（翻訳）、**Comprehend**（文章の感情・意味の分析）、**Textract**（書類の文字読み取り）、**Lex**（チャットボット）、**Kendra**（社内文書の検索。新規受付は終了）、**Bedrock**（生成AI）などがあります。",
         how: "どれもAPIを呼ぶだけで使えます。独自のモデルを作りたいときは**SageMaker**を使います。",
         example: "料理を一から作らず、完成品の総菜を買ってくるのと同じです。",
         exam: "「請求書の文字や表を抽出」→**Textract**、「顔や物体の検出」→**Rekognition**、「通話を文字に」→**Transcribe**、「チャットボット」→**Lex**、「社内文書の検索」→**Kendra**。",

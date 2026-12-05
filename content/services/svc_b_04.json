@@ -127,7 +127,7 @@
 {
 "id":"svc-artifact-audit-manager","name":"AWS Artifact / AWS Audit Manager","official_name":"AWS Artifact / AWS Audit Manager","abbreviation":"Artifact / Audit Manager","reading":"アーティファクト / オーディット マネージャー",
 "category":"management",
-"overview":"**AWS Artifact** は、AWS のコンプライアンスレポート（SOC、ISO、PCI など）や契約書（BAA など）を、ダウンロード・同意できるポータルです。AWS が第三者に監査された証拠を、自社の監査に使えます。\n\n**AWS Audit Manager** は、自社の AWS 利用が規制・基準に沿っているかを示す **監査証拠を、継続的に自動で収集** するサービスです。",
+"overview":"**AWS Artifact** は、AWS のコンプライアンスレポート（SOC、ISO、PCI など）や契約書（BAA など）を、ダウンロード・同意できるポータルです。AWS が第三者に監査された証拠を、自社の監査に使えます。\n\n**AWS Audit Manager** は、自社の AWS 利用が規制・基準に沿っているかを示す **監査証拠を、継続的に自動で収集** するサービスです。ただし 2026年3月から保守の段階で、新しいアカウントでは使い始められません。新規なら AWS Config の適合パックを使います。",
 "problems_solved":["AWS 自体のコンプライアンス状況を監査人に示したい","監査用の証拠集めを手作業でやりたくない"],
 "use_cases":["監査人への AWS の SOC / ISO レポートの提出（Artifact）","PCI DSS、HIPAA などの監査準備での証拠収集（Audit Manager）"],
 "how_it_works":"**Artifact**: コンソールからレポートをダウンロードし、契約（例: BAA）にオンラインで同意します。利用は無料です。\n\n**Audit Manager**: フレームワーク（事前構築または独自）を選び、評価を作成します。CloudTrail、Config、Security Hub などから証拠を自動収集し、レポートにまとめます。",
@@ -142,7 +142,7 @@
 "cost":"Artifact は無料。Audit Manager は評価対象の数に応じた課金（最新は公式ページで確認）。",
 "integrations":["CloudTrail、AWS Config、[[svc-security-hub]]","[[svc-s3]]（証拠の保存）","[[svc-organizations]]"],
 "comparisons":["Artifact と Audit Manager: AWS 自身のレポート入手 ⇔ 自社環境の証拠収集","Audit Manager と [[svc-security-hub]]: 監査証拠の収集 ⇔ 継続的なセキュリティ状態の把握"],
-"exam_points":["AWS のコンプライアンスレポート（SOC / ISO）を入手 = Artifact","監査証拠の自動収集 = Audit Manager","責任共有モデル：AWS 側の準拠は Artifact で確認"],
+"exam_points":["AWS のコンプライアンスレポート（SOC / ISO）を入手 = Artifact","監査証拠の自動収集 = Audit Manager（新規なら Config の適合パック）","責任共有モデル：AWS 側の準拠は Artifact で確認"],
 "common_mistakes":["Artifact で自社環境の準拠が証明できると思う","Audit Manager が準拠を自動で保証すると思う"],
 "example_architecture":"監査人向けに Artifact から SOC レポートを取得。自社のシステムは、Audit Manager で PCI DSS のフレームワークを使って証拠を自動収集し、評価レポートを提出する。",
 "related_comparisons":["cmp-cloudwatch-cloudtrail-config"],"related_lessons":["les-d1-data-governance","les-f-shared-responsibility"],"related_terms":["trm-compliance","trm-audit-log","trm-shared-responsibility-term"],
