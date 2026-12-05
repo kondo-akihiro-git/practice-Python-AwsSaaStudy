@@ -6,7 +6,8 @@
   S3 Select・Glacier Vault Lock・FSx File Gateway・Simple AD・Audit Manager・CloudTrail Lake・Data Pipeline・Migration Hub/ADS・
   Kendra・Forecast・Fraud Detector は新規受付終了。Proton・Pinpoint・MediaStore は終了。Timestream は InfluxDB 版、X-Ray SDK は OpenTelemetry。
 - notes.js: Snowball Edge のサポート終了日、Timestream、Kendra を追記。
-- exam_guide.json は公式試験ガイドの写しなので旧名のまま。問題JSON（UI非表示）の Snowball の正解もそのまま。
+- exam_guide.json: 公式の in_scope_services は原文のまま保持し、service_status_notes に14サービスの現状（終了・新規受付終了・改名）と出典を追加。
+- 問題JSON: Snowball Edge が正解の2問と Timestream が正解の1問の解説に、現在の提供状況を追記（試験の正解は変えない）。
 - 確認: validate 0件、unittest 15件OK、1024×768 と 375×812 で全299ポイントがスクロールなし。
 
 ## 2026-12-05 v2.4.0

@@ -13,7 +13,7 @@
 "question":"オンプレミスにある80TBのデータを、1回限りでS3へ移行します。社内ネットワークの回線は100Mbpsで、他の業務でも使っており、2週間以内に移行を終える必要があります。新しい専用線は引きたくありません。最も適切な方法はどれですか。",
 "choices":[{"id":"A","text":"既存のインターネット回線でS3へ直接アップロードする"},{"id":"B","text":"AWS Snowball Edgeデバイスを使い、物理的にデータをAWSへ送る"},{"id":"C","text":"AWS Direct Connectを新規に契約する"},{"id":"D","text":"S3 Transfer Accelerationを有効にしてアップロードする"}],
 "correct_answers":["B"],
-"explanation":"100Mbpsをフルに使っても、80TBの転送には約2か月以上かかる計算です（実際は他業務と共有のためさらに遅くなります）。期限が2週間・専用線なし・1回限りなので、Snowball Edgeでの物理転送が適切です。",
+"explanation":"100Mbpsをフルに使っても、80TBの転送には約2か月以上かかる計算です（実際は他業務と共有のためさらに遅くなります）。期限が2週間・専用線なし・1回限りなので、Snowball Edgeでの物理転送が適切です。\n\n**現在の状況（2026-12-05確認）**: Snowball Edge は 2025年11月7日で販売終了、2026年12月31日に商用リージョンでのサポートが終了します。試験ではこの条件の正解は今も Snowball Edge ですが、実務の新規移行では AWS Data Transfer Terminal（機器の持ち込み）や DataSync を検討します。",
 "choice_explanations":{"A":"回線が足りず、2週間では終わりません。","B":"正しい。大容量・低帯域・期限ありの1回限りの移行向けです。","C":"開通までに時間がかかり、専用線を引かない条件にも反します。","D":"高速化できるのは回線が空いている範囲に限られ、100Mbpsの上限は変わりません。"},
 "key_conditions":["80TB","100Mbps回線","2週間以内","1回限り・専用線なし"],
 "related_lessons":["les-d4-storage-transfer-cost","les-d3-data-transfer"],"related_services":["svc-snow-family","svc-s3"],"related_terms":["trm-bandwidth","trm-ingress"],

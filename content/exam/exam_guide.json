@@ -541,5 +541,79 @@
    "AWS Storage Gateway"
   ]
  },
- "out_of_scope_notes": "Amazon Lightsail, AWS CDK, CodeBuild/CodeDeploy 等, IoT 全般などは公式ガイドで範囲外。"
+ "out_of_scope_notes": "Amazon Lightsail, AWS CDK, CodeBuild/CodeDeploy 等, IoT 全般などは公式ガイドで範囲外。",
+ "service_status_checked_on": "2026-12-05",
+ "service_status_notes": [
+  {
+   "service": "AWS Data Pipeline",
+   "status": "新規受付終了（保守のみ）。新規は Glue / Step Functions",
+   "source": "https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/what-is-datapipeline.html"
+  },
+  {
+   "service": "Amazon QuickSight",
+   "status": "名前が Amazon Quick Sight に変更",
+   "source": "https://aws.amazon.com/blogs/business-intelligence/reimagine-business-intelligence-amazon-quicksight-evolves-to-amazon-quick-suite"
+  },
+  {
+   "service": "Amazon QLDB",
+   "status": "2025-07-31 提供終了。代替は Aurora PostgreSQL",
+   "source": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+  },
+  {
+   "service": "AWS X-Ray",
+   "status": "X-Ray SDK とデーモンは 2026-02-25 から保守のみ。計装は OpenTelemetry へ",
+   "source": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html"
+  },
+  {
+   "service": "Amazon Pinpoint",
+   "status": "2026-10-30 提供終了",
+   "source": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+  },
+  {
+   "service": "Amazon Forecast",
+   "status": "新規受付終了（2024-07-29 発表）。後継は SageMaker Canvas",
+   "source": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+  },
+  {
+   "service": "Amazon Fraud Detector",
+   "status": "新規受付終了（2025-10-07 発表）",
+   "source": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+  },
+  {
+   "service": "Amazon Kendra",
+   "status": "新規受付終了（2026-06-30 発表）",
+   "source": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+  },
+  {
+   "service": "AWS Proton",
+   "status": "2026-10-07 提供終了",
+   "source": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+  },
+  {
+   "service": "Amazon Elastic Transcoder",
+   "status": "2025-11-13 提供終了。後継は AWS Elemental MediaConvert",
+   "source": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+  },
+  {
+   "service": "AWS Application Discovery Service",
+   "status": "新規受付終了（2025-10-07 発表）。Discovery Connector は 2025-11-17 終了。後継は AWS Transform",
+   "source": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+  },
+  {
+   "service": "AWS Migration Hub",
+   "status": "2025-11-07 から新規受付終了。後継は AWS Transform",
+   "source": "https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html"
+  },
+  {
+   "service": "AWS Snow Family",
+   "status": "Snowball Edge は 2025-11-07 販売終了、2026-12-31 商用リージョンでサポート終了。Snowcone・Snowmobile は終了。新規は DataSync / AWS Data Transfer Terminal",
+   "source": "https://aws.amazon.com/snowball/"
+  },
+  {
+   "service": "AWS Audit Manager",
+   "status": "新規受付終了（2026-03-31 発表）。新規は AWS Config の適合パック",
+   "source": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+  }
+ ],
+ "service_status_policy": "in_scope_services は公式試験ガイドの記載をそのまま保持する。試験に出ても、今の実務では使えないものの現状を service_status_notes に記す。"
 }

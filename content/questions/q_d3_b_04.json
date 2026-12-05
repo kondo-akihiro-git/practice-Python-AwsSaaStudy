@@ -12,7 +12,7 @@
 "question":"拠点から S3 へ、一度だけ 200 TB のデータを移したい。拠点のインターネット回線は 100 Mbps で、他の業務も使っている。移行は 4 週間以内に終えたい。最も適切な方法はどれか。",
 "choices":[{"id":"A","text":"AWS Snowball Edge で物理的にデータを運ぶ"},{"id":"B","text":"DataSync でインターネット経由で転送する"},{"id":"C","text":"S3 Transfer Acceleration を使ってアップロードする"},{"id":"D","text":"Site-to-Site VPN をつないでアップロードする"}],
 "correct_answers":["A"],
-"explanation":"200 TB を 100 Mbps で送ると、理論上でも約 185 日かかります（200TB×8÷100Mbps≒1.6×10^7 秒）。回線を他の業務と共用していることを考えると、4 週間には間に合いません。回線が細い・データが大きい・期限が短い場合は、Snowball Edge で物理的に運ぶのが適切です。",
+"explanation":"200 TB を 100 Mbps で送ると、理論上でも約 185 日かかります（200TB×8÷100Mbps≒1.6×10^7 秒）。回線を他の業務と共用していることを考えると、4 週間には間に合いません。回線が細い・データが大きい・期限が短い場合は、Snowball Edge で物理的に運ぶのが適切です。\n\n**現在の状況（2026-12-05確認）**: Snowball Edge は 2025年11月7日で販売終了、2026年12月31日に商用リージョンでのサポートが終了します。試験ではこの条件の正解は今も Snowball Edge ですが、実務の新規移行では AWS Data Transfer Terminal（機器の持ち込み）や DataSync を検討します。",
 "choice_explanations":{"A":"正しい。回線の速さに依存せず、期限内に大容量を移せます。","B":"誤り。DataSync は速くできますが、回線が 100 Mbps では物理的に間に合いません。","C":"誤り。Transfer Acceleration でも、拠点側の回線の帯域が上限になります。","D":"誤り。VPN の帯域も回線に制限され、むしろ暗号化のオーバーヘッドが付きます。"},
 "key_conditions":["200TB（一度だけ）","回線 100Mbps（共用）","4週間以内"],
 "related_lessons":["les-d3-data-transfer"],"related_services":["svc-snow-family","svc-datasync","svc-s3"],"related_terms":["trm-bandwidth","trm-multipart-upload","trm-transfer-acceleration"],
