@@ -92,7 +92,7 @@ class ContentIntegrity(unittest.TestCase):
             for page in pages:
                 seen.extend(int(x) for x in page.split(",") if x.strip())
             self.assertEqual(sorted(seen), list(range(note_counts[note_id])), f"ノート {note_id} のページ割りが全ポイントを覆っていません")
-        self.assertEqual(total_pages, 56, "開くページ数は56に抑える")
+        self.assertEqual(total_pages, 71, "開くページ数は71")
 
     def test_titles_are_clear_one_liners(self):
         """見出しは「何をするか」が分かる文にする: コロンを使わず、目次のページ名は1行に収まる長さにする。"""
@@ -104,7 +104,7 @@ class ContentIntegrity(unittest.TestCase):
             return sum(0.55 if ord(c) < 0x2E80 else 1 for c in s)
 
         pages = re.findall(r'\{ title: "([^"]+)", goal: "([^"]+)", points:', sections_src)
-        self.assertEqual(len(pages), 56, "全ページに title と goal が必要")
+        self.assertEqual(len(pages), 71, "全ページに title と goal が必要")
         for title, goal in pages:
             self.assertNotRegex(title, "[:：]", title)
             self.assertLessEqual(width(title), 18, f"目次で1行に収まらない: {title}")

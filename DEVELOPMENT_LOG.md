@@ -1,5 +1,23 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-05 v2.4.0
+- 9割合格を目標に、よく問われる応用論点を40ポイント追加（259→299ポイント、56→71ページ。問題演習は追加しない）:
+  ABAC・IAM Roles Anywhere・RCP、Session Manager/Instance Connect Endpoint・Config自動修復、エンベロープ暗号化とS3バケットキー・
+  KMS自動ローテーション・S3オブジェクト所有者、SQS FIFO・大きなメッセージ（上限1 MiB）・SQSとKinesis・CloudFront Functionsと
+  Lambda@Edge・ECSのタスクロール、Elastic Disaster Recovery・オリジンフェイルオーバー・登録解除の遅延と猶予期間・RDSの別リージョン・
+  S3マルチリージョンアクセスポイント、ボリュームゲートウェイ・FSR/ごみ箱・FSx for Lustre、キャパシティ予約・スポット中断・
+  ライフサイクルフック・CloudWatchエージェント、DynamoDBの整合性/トランザクション/エクスポート・Auroraクローン/バックトラック、
+  Route 53 Resolver・署名付きURL/Cookie・Egress-only IGW・DXのVIFとゲートウェイ・VPC共有、Kinesisシャード/拡張ファンアウト・
+  OpenSearch、Storage Lens、RIの種類と範囲・一括請求、DynamoDB Standard-IA、無料の転送経路
+- 全299ポイントを7分割して公式ドキュメントと突き合わせ（2026-12-05時点）。主な修正:
+  サポートプラン（Business Support+/Unified Operations、Developer・Businessは2027-01-01終了）、App Runner→ECS Express Mode、
+  Snowball Edge・FSx File Gateway・Audit Manager・Migration Hubの新規受付終了、SSE-Cは新規バケットで既定無効、
+  X-Ray SDK→OpenTelemetry、QuickSight→Quick Sight、Kinesis Data Analytics SQL終了、Elastic Transcoder終了、
+  Database Savings Plans、EBS gp3a、Global Acceleratorの切替は1分未満、フローログの送り先にFirehose ほか
+- 未修正: 非表示の教材JSON（content/）には一部の旧サービス名が残る（UIには出さない）
+- ブラウザ確認: 1280×680で全299ポイントが収まる（最小縮小0.92）、375×812も最小0.72で収まる。目次71件は全て1行
+- テスト 15 OK / 検証 0エラー。VERSION 2.4.0
+
 ## 2026-12-05 v2.3.0
 - 目次を入れ子にせず、56ページを1列で表示。ページ名は1行に収まる「何を覚える／理解する／区別するか」の文に改訂し、各ページに「ゴール」を追加
 - 全249ポイントの見出しと本文（なぜ必要／それは何／どう動く／たとえ／試験）を全面改訂。コロンを使った見出しを廃止
