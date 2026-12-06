@@ -42,21 +42,26 @@ main.overflow { overflow: auto; }
 .view { height: 100%; }
 
 /* ---------- 左目次（1列・入れ子なし・1行表示） ---------- */
-/* PCの目次は左に引っこめておき、左はしの「目次」にカーソルを合わせると出てくる */
+/* PCの目次は左に引っこめておき、左はしの「目次」の帯を押すと開く。開いている間は帯をつかんで左右に動かすと幅が変わる */
+body { --toc-w: 340px; }
 .sidebar {
-  position: fixed; z-index: 40; inset: 0 auto 0 0; width: 340px; min-height: 0;
+  position: fixed; z-index: 40; inset: 0 auto 0 0; width: var(--toc-w); min-height: 0;
   display: flex; flex-direction: column; background: #fff; border-right: 1px solid var(--line);
-  transform: translateX(-102%); transition: transform .18s ease; box-shadow: 0 0 30px rgba(0, 0, 0, .18);
+  transform: translateX(-102%); transition: transform .18s ease;
 }
-body.toc-peek .sidebar { transform: translateX(0); }
+body.toc-open .sidebar { transform: translateX(0); }
 .toc-edge {
   position: fixed; z-index: 35; left: 0; top: 0; bottom: 0; width: 22px; padding: 0; border: 0;
   border-right: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify-content: center; touch-action: none;
 }
+body.toc-open .toc-edge { left: var(--toc-w); cursor: col-resize; }
+body.toc-resizing, body.toc-resizing * { cursor: col-resize !important; user-select: none; }
+body.toc-resizing .sidebar { transition: none; }
 .toc-edge span { writing-mode: vertical-rl; font-size: 12px; font-weight: 700; letter-spacing: .3em; }
 .toc-edge:hover { color: var(--accent); background: var(--accent-soft); }
 .main-wrap { padding-left: 22px; }
+body.toc-open .main-wrap { padding-left: calc(var(--toc-w) + 22px); }
 .brand { display: block; padding: 14px 16px 8px; font-weight: 800; font-size: 15px; color: var(--ink); text-decoration: none; }
 .side-progress { margin: 0 16px 8px; }
 .side-progress-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
@@ -169,7 +174,8 @@ body.toc-peek .sidebar { transform: translateX(0); }
   .sidebar { width: min(340px, 90vw); }
   .toc-edge { display: none; }
   .main-wrap { padding-left: 0; }
-  body.toc-peek .sidebar { transform: translateX(-102%); }
+  body.toc-open .sidebar { transform: translateX(-102%); }
+  body.toc-open .main-wrap { padding-left: 0; }
   body.menu-open .sidebar { transform: translateX(0); }
   .main-head { display: flex; align-items: center; height: 48px; padding: 0 12px; background: #fff; border-bottom: 1px solid var(--line); }
   .menu-btn { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--accent); font-weight: 700; cursor: pointer; }

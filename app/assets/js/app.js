@@ -36,7 +36,7 @@ const App = {
         if (location.hash === hit.getAttribute("href")) { ev.preventDefault(); this.render(); }
         setTimeout(() => { this.flash = null; document.querySelector(".card.hit")?.classList.remove("hit"); }, 2500);
       }
-      if (ev.target.closest(".toc-link, .brand")) { this.closeMenu(); document.body.classList.remove("toc-peek"); }
+      if (ev.target.closest(".toc-link, .brand")) { this.closeMenu(); }
       if (!ev.target.closest("#search")) this.toggleSearch(false);
     });
     document.body.addEventListener("change", (ev) => {
@@ -217,18 +217,41 @@ const App = {
     document.getElementById("search-results").innerHTML = Views.searchResults(q);
   },
 
-  /* PCの目次: 画面の左はしにカーソルを合わせると出てきて、離れると左へ引っこむ */
+  /* PCの目次: 左はしの「目次」の帯を押すと開閉する。開いている間は帯をつかんで左右に動かすと幅が変わる */
   bindTocHover() {
     const edge = document.getElementById("toc-edge");
-    const side = document.getElementById("sidebar");
-    let timer = null;
-    const show = () => { clearTimeout(timer); document.body.classList.add("toc-peek"); };
-    const hide = () => { clearTimeout(timer); timer = setTimeout(() => document.body.classList.remove("toc-peek"), 250); };
-    edge.addEventListener("mouseenter", show);
-    edge.addEventListener("click", show);
-    side.addEventListener("mouseenter", show);
-    side.addEventListener("mouseleave", hide);
-    edge.addEventListener("mouseleave", hide);
+    let drag = null;
+    edge.addEventListener("pointerdown", (ev) => {
+      if (ev.button !== 0) return;
+      drag = { x: ev.clientX, moved: false };
+      edge.setPointerCapture(ev.pointerId);
+    });
+    edge.addEventListener("pointermove", (ev) => {
+      if (!drag || !document.body.classList.contains("toc-open")) return;
+      if (!drag.moved && Math.abs(ev.clientX - drag.x) < 4) return;
+      drag.moved = true;
+      document.body.classList.add("toc-resizing");
+      const w = Math.max(220, Math.min(ev.clientX, Math.round(window.innerWidth * 0.5)));
+      document.body.style.setProperty("--toc-w", w + "px");
+      this.fit();
+    });
+    const end = () => {
+      if (!drag) return;
+      const moved = drag.moved;
+      drag = null;
+      document.body.classList.remove("toc-resizing");
+      if (!moved) this.toggleToc();
+    };
+    edge.addEventListener("pointerup", end);
+    edge.addEventListener("pointercancel", () => { drag = null; document.body.classList.remove("toc-resizing"); });
+  },
+
+  toggleToc() {
+    const open = document.body.classList.toggle("toc-open");
+    const edge = document.getElementById("toc-edge");
+    edge.setAttribute("aria-expanded", String(open));
+    edge.setAttribute("aria-label", open ? "目次を閉じる(つかんで動かすと幅が変わります)" : "目次を開く");
+    setTimeout(() => this.fit(), 200);
   },
 
   toggleMenu() {
