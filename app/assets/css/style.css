@@ -139,7 +139,7 @@ body.toc-open .main-wrap { padding-left: calc(var(--toc-w) + 22px); }
 .f dt { font-size: .7em; font-weight: 700; color: var(--muted); padding-top: .35em; line-height: 1.3; white-space: nowrap; }
 .f dd { margin: 0; font-size: .9em; color: #4b5563; }
 .f-what dt, .f-exam dt { color: var(--accent); }
-.f-what dd { color: var(--ink); font-size: .95em; }
+.f-what dd { color: var(--ink); font-size: .95em; background: var(--accent-soft); border-radius: 6px; padding: .2em .5em; }
 .f-what .em { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
 .f-exam dd { color: var(--ink); background: var(--accent-soft); border-radius: 6px; padding: .2em .5em; }
 
