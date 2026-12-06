@@ -1,10 +1,9 @@
-/* アプリ本体: 左目次＋右の1画面。チェックはポイント単位で localStorage に保存。
-   URL は #/note/<ノートID>/<ページ番号>/<ページ内のポイント番号>。 */
+/* アプリ本体: 左目次と右の1画面。チェックはポイント単位で localStorage に保存。
+   URL は #/note/<ノートID>/<ページ番号>。1画面にそのページの全ポイントを出す。 */
 const App = {
   checked: new Set(),
   note: null,
   sectionIdx: 0,
-  pointIdx: 0,
   totalPoints: 0,
   memoryOnly: false,
 
@@ -62,46 +61,71 @@ const App = {
       if (note) {
         const secs = Views.sectionsOf(note);
         const rawS = Number(parts[2]);
-        const sIdx = Number.isInteger(rawS) ? Math.max(0, Math.min(secs.length - 1, rawS)) : 0;
-        const rawP = Number(parts[3]);
-        const n = secs[sIdx].points.length;
-        const pIdx = Number.isInteger(rawP) ? (rawP < 0 ? n - 1 : Math.min(n - 1, rawP)) : 0;
-        return { note, sIdx, pIdx };
+        const sIdx = Number.isInteger(rawS) ? (rawS < 0 ? secs.length - 1 : Math.min(secs.length - 1, rawS)) : 0;
+        return { note, sIdx };
       }
     }
-    return { note: NOTES[0], sIdx: 0, pIdx: 0 };
+    return { note: NOTES[0], sIdx: 0 };
   },
 
   render() {
-    const { note, sIdx, pIdx } = this.parse();
+    const { note, sIdx } = this.parse();
     this.note = note;
     this.sectionIdx = sIdx;
-    this.pointIdx = pIdx;
-    const canonical = `#/note/${note.id}/${sIdx}/${pIdx}`;
+    const canonical = `#/note/${note.id}/${sIdx}`;
     if (location.hash !== canonical) history.replaceState(null, "", canonical);
 
-    document.getElementById("view").innerHTML = Views.page(note, sIdx, pIdx);
+    document.getElementById("view").innerHTML = Views.page(note, sIdx);
     this.updateTotals();
     this.markActive();
     const sec = Views.sectionsOf(note)[sIdx];
     document.title = `${sec.title} | AWS SAA 合格ノート`;
+    document.querySelector("main").scrollTop = 0;
     this.fit();
   },
 
-  /* 1画面に収める: はみ出す間は文字の大きさを少しずつ下げる（縦横スクロールさせない） */
+  /* 1画面に収める: カードの列数(3/2/1)ごとに、はみ出さない最大の文字倍率を探し、
+     いちばん大きく読める列数を選ぶ(縦横スクロールさせない)。幅900px以下はスマホ扱いで縦スクロールを許す。 */
   fit() {
     const screen = document.getElementById("screen");
+    const cards = document.getElementById("cards");
     const main = document.querySelector("main");
-    if (!screen || !main) return;
+    if (!screen || !cards || !main) return;
+    const narrow = window.matchMedia("(max-width: 900px)").matches;
     const fits = () => screen.scrollHeight <= main.clientHeight && screen.scrollWidth <= main.clientWidth;
-    let scale = 1;
-    screen.style.setProperty("--s", scale);
-    while (!fits() && scale > 0.6) {
-      scale = Math.round((scale - 0.04) * 100) / 100;
+    const tryCols = (cols) => {
+      cards.style.setProperty("--cols", cols);
+      let scale = 1;
       screen.style.setProperty("--s", scale);
+      while (!fits() && scale > 0.55) {
+        scale = Math.round((scale - 0.03) * 100) / 100;
+        screen.style.setProperty("--s", scale);
+      }
+      return fits() ? scale : 0;
+    };
+    if (narrow) {
+      cards.style.setProperty("--cols", 1);
+      screen.style.setProperty("--s", 1);
+      main.classList.add("overflow");
+      return;
     }
-    // 最小まで下げても収まらない極端に小さい画面だけ、読めなくなるのを避けてスクロールを許す
-    main.classList.toggle("overflow", !fits());
+    const n = cards.children.length;
+    const width = main.clientWidth;
+    const candidates = [1, 2, 3].filter((c) => c <= n && width / c >= 340);
+    let best = { cols: candidates[candidates.length - 1] || 1, scale: 0 };
+    for (const c of candidates) {
+      const sc = tryCols(c);
+      if (sc > best.scale + 0.001) best = { cols: c, scale: sc };
+    }
+    if (best.scale > 0) {
+      tryCols(best.cols);
+      main.classList.remove("overflow");
+    } else {
+      // 最小まで下げても収まらない小さい画面だけ、読めなくなるのを避けて縦スクロールを許す
+      cards.style.setProperty("--cols", best.cols);
+      screen.style.setProperty("--s", 0.8);
+      main.classList.add("overflow");
+    }
   },
 
   updateTotals() {
@@ -126,12 +150,6 @@ const App = {
   syncPoint(key, on) {
     const wrap = document.querySelector(`[data-point-wrap="${key}"]`);
     if (wrap) wrap.classList.toggle("checked", on);
-    const tab = document.querySelector(".tab.on");
-    if (tab) {
-      tab.classList.toggle("ck", on);
-      const mark = tab.querySelector(".tab-mark");
-      if (mark) mark.textContent = on ? "✓" : String(this.pointIdx + 1);
-    }
   },
 
   markActive() {
@@ -147,19 +165,11 @@ const App = {
     }
   },
 
-  /* ←→: ページ内のポイントを進み、端まで来たら前後のページへ */
+  /* ←→: 前後のページへ */
   step(dir) {
-    const secs = Views.sectionsOf(this.note);
-    const n = secs[this.sectionIdx].points.length;
-    let next;
-    if (this.pointIdx + dir >= 0 && this.pointIdx + dir < n) {
-      next = `#/note/${this.note.id}/${this.sectionIdx}/${this.pointIdx + dir}`;
-    } else {
-      const target = Views.neighbor(this.note.id, this.sectionIdx, dir);
-      if (!target) return;
-      next = `#/note/${target.noteId}/${target.sIdx}/${dir > 0 ? 0 : -1}`;
-    }
-    location.hash = next;
+    const target = Views.neighbor(this.note.id, this.sectionIdx, dir);
+    if (!target) return;
+    location.hash = `#/note/${target.noteId}/${target.sIdx}`;
   },
 
   onAction(el) {

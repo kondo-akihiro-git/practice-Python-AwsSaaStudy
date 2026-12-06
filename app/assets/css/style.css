@@ -1,4 +1,4 @@
-/* 色は「文字の黒・灰」と「アクセントの青」1色だけにする */
+/* 色は文字の黒と灰、アクセントの青1色だけにする */
 :root {
   --bg: #f6f7f9;
   --card: #ffffff;
@@ -27,7 +27,7 @@ button { font: inherit; }
 .bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .bar > span { display: block; height: 100%; background: var(--accent); transition: width .2s ease; }
 
-/* 本文の強調: 重要語＝青の太字、特に大事＝太字＋下線、サービス名などの用語＝太字 */
+/* 本文の強調: 重要語は青の太字、特に大事は太字と下線、サービス名などの用語は太字 */
 .em { color: var(--accent); font-weight: 700; }
 mark { background: none; color: inherit; font-weight: 800; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .ul { text-decoration: underline; text-underline-offset: .2em; }
@@ -63,50 +63,67 @@ main.overflow { overflow: auto; }
 .toc-link.active { background: var(--accent-soft); }
 .toc-link.active .toc-title { color: var(--accent); font-weight: 700; }
 
-/* ---------- 右の1画面（--s で全体の文字サイズを縮めて画面に収める） ---------- */
+/* ---------- 右の1画面: ページ内の全ポイントをカードで並べる ----------
+   --s で全体の文字倍率、--cols でカードの列数を変え、画面に収める(App.fit) */
 .screen {
   --s: 1;
   font-size: calc(16px * var(--s));
-  max-width: 1120px; margin: 0 auto;
-  padding: 1.1em 2em 1em;
-  display: flex; flex-direction: column; gap: .8em;
+  line-height: 1.6;
+  max-width: 1800px; margin: 0 auto;
+  padding: .9em 1.4em 1em;
+  display: flex; flex-direction: column; gap: .7em;
 }
-.kicker { color: var(--muted); font-size: .8em; }
-.page-title { font-size: 1.45em; font-weight: 800; }
-.goal { margin-top: .3em; font-size: .9em; color: var(--ink); }
+.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.2em; }
+.page-head-main { min-width: 0; }
+.kicker { color: var(--muted); font-size: .78em; }
+.page-title { font-size: 1.35em; font-weight: 800; }
+.goal { margin-top: .2em; font-size: .88em; }
 .goal b { display: inline-block; margin-right: .6em; padding: 0 .5em; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); font-size: .85em; }
+.page-nav { display: flex; gap: .5em; flex: 0 0 auto; }
 
-.tabs { display: flex; gap: .4em; }
-.tab {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 2.2em; height: 2.2em; padding: 0 .6em; border: 1px solid var(--line); border-radius: 999px;
-  background: #fff; color: var(--muted); text-decoration: none; font-weight: 700; font-size: .85em;
+.cards { --cols: 2; column-count: var(--cols); column-gap: .9em; }
+.card {
+  break-inside: avoid; margin: 0 0 .9em; background: var(--card);
+  border: 1px solid var(--line); border-radius: 10px; padding: .7em .9em .8em;
 }
-.tab:hover { border-color: var(--accent); color: var(--accent); }
-.tab.ck { color: var(--accent); }
-.tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-.tab-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.card.checked { border-color: var(--accent); }
+.card-head { display: flex; align-items: flex-start; gap: .5em; }
+.card-no {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6em; height: 1.6em; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 800; font-size: .85em; margin-top: .1em;
+}
+.card.checked .card-no { background: var(--accent); }
+.card-title { flex: 1 1 auto; font-size: 1.02em; font-weight: 800; line-height: 1.45; }
 
-.point { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1em 1.2em 1.1em; }
-.point.checked { border-color: var(--accent); }
-.point-title { font-size: 1.2em; font-weight: 800; display: flex; align-items: baseline; gap: .6em; }
-.point-no { flex: 0 0 auto; font-size: .7em; color: var(--muted); font-weight: 700; }
-.blocks { margin-top: .8em; display: grid; grid-template-columns: 1fr 1fr; gap: .9em 1.6em; }
-.blk h3 { font-size: .78em; font-weight: 700; color: var(--muted); margin-bottom: .15em; }
-.blk p { font-size: 1em; }
-.blk-exam { grid-column: 1 / -1; background: var(--accent-soft); border-radius: 8px; padding: .6em .9em; }
-.blk-exam h3 { color: var(--accent); }
+/* 5項目: 左に小さな見出し、右に本文。覚えること(要点と試験)は濃く、背景と補足(なぜ・たとえ・具体的には)は灰色 */
+.fields { margin: .45em 0 0; display: grid; grid-template-columns: 4.6em minmax(0, 1fr); row-gap: .3em; }
+.f { display: contents; }
+.f dt { font-size: .7em; font-weight: 700; color: var(--muted); padding-top: .35em; line-height: 1.3; }
+.f dd { margin: 0; font-size: .9em; color: #4b5563; }
+.f-what dt, .f-exam dt { color: var(--accent); }
+.f-what dd { color: var(--ink); font-size: .95em; }
+.f-what .em { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.f-exam dd { color: var(--ink); background: var(--accent-soft); border-radius: 6px; padding: .2em .5em; }
 
-.foot { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.check-label { display: inline-flex; align-items: center; gap: .3em; cursor: pointer; font-weight: 700; font-size: .78em; color: var(--muted); white-space: nowrap; flex: 0 0 auto; }
+.check-label input { width: 1.2em; height: 1.2em; accent-color: var(--accent); cursor: pointer; margin: 0; }
+.check-label:has(input:checked) { color: var(--accent); }
+
+/* 構成図: 箱と矢印を左から右へ */
+.dg { margin: .55em 0 .1em; padding: .5em; background: var(--bg); border-radius: 8px; overflow: hidden; }
+.dg-row { display: flex; align-items: center; justify-content: center; gap: .3em; flex-wrap: wrap; }
+.dg-col { display: flex; flex-direction: column; gap: .3em; align-items: stretch; }
+.dg-node { display: block; padding: .15em .5em; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; font-size: .78em; font-weight: 700; text-align: center; white-space: nowrap; }
+.dg-arrow { color: var(--accent); font-weight: 800; font-size: .9em; }
+.dg-box { position: relative; border: 1.5px dashed var(--muted); border-radius: 8px; padding: 1.05em .4em .35em; }
+.dg-box-label { position: absolute; top: .1em; left: .5em; font-size: .66em; font-weight: 700; color: var(--muted); }
+
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 2.5em; padding: 0 1.4em;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.3em; padding: 0 1.1em;
   border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff;
-  font-weight: 700; font-size: .9em; text-decoration: none; cursor: pointer; white-space: nowrap;
+  font-weight: 700; font-size: .85em; text-decoration: none; cursor: pointer; white-space: nowrap;
 }
 .btn.secondary { background: #fff; color: var(--accent); }
-.check-label { display: inline-flex; align-items: center; gap: .5em; cursor: pointer; font-weight: 700; font-size: .9em; }
-.check-label input { width: 1.25em; height: 1.25em; accent-color: var(--accent); cursor: pointer; }
-.check-label:has(input:checked) { color: var(--accent); }
 .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
 
@@ -121,5 +138,5 @@ main.overflow { overflow: auto; }
   .main-head { display: flex; align-items: center; height: 48px; padding: 0 12px; background: #fff; border-bottom: 1px solid var(--line); }
   .menu-btn { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--accent); font-weight: 700; cursor: pointer; }
   .screen { padding: .9em 1em; }
-  .blocks { grid-template-columns: 1fr; gap: .6em; }
+  .page-head { flex-direction: column; }
 }
