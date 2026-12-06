@@ -131,6 +131,7 @@ const Views = (() => {
           ${sec.goal ? `<p class="goal"><b>ゴール</b>${inline(sec.goal)}</p>` : ""}
         </div>
         <nav class="page-nav" aria-label="ページ移動">
+          <button class="btn secondary toc-toggle" type="button" data-action="toc" aria-controls="sidebar">${App.tocHidden ? "目次を表示" : "目次を隠す"}</button>
           <button class="btn secondary" type="button" data-action="prev">← 前のページ</button>
           <button class="btn" type="button" data-action="next">次のページ →</button>
         </nav>

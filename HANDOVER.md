@@ -13,7 +13,7 @@
 4. 未完了作業（TODO.md の継続作業）を確認する
 
 ## 現在の状況
-Phase 14 まで完了。1列目次と、1ページの全ポイントを1画面に並べるノートUIで全408ポイント(99ページ)を収録し、VERSION 2.7.0。
+Phase 14 まで完了。1列目次と、1ページの全ポイントを1画面に並べるノートUIで全408ポイント(99ページ)を収録し、VERSION 2.8.0。
 GitHub は private の `practice-Python-AwsSaaStudy`（master）。
 
 ## 構成

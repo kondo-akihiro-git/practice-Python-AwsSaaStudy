@@ -6,6 +6,8 @@ const App = {
   sectionIdx: 0,
   totalPoints: 0,
   memoryOnly: false,
+  tocHidden: false,
+  UI_KEY: "awsSaaStudy.ui",
 
   pointKey(noteId, idx) { return `${noteId}#${idx}`; },
   noteDone(n) { return n.points.reduce((c, _p, i) => c + (this.checked.has(this.pointKey(n.id, i)) ? 1 : 0), 0); },
@@ -21,6 +23,8 @@ const App = {
     Store.open();
     this.memoryOnly = Store.isMemoryOnly();
     this.checked = Store.checked();
+    try { this.tocHidden = JSON.parse(localStorage.getItem(this.UI_KEY) || "{}").tocHidden === true; } catch (_e) { this.tocHidden = false; }
+    document.body.classList.toggle("toc-hidden", this.tocHidden);
     this.totalPoints = NOTES.reduce((n, note) => n + note.points.length, 0);
 
     document.getElementById("tree").innerHTML = Views.tree();
@@ -175,8 +179,19 @@ const App = {
   onAction(el) {
     const a = el.dataset.action;
     if (a === "menu") return this.toggleMenu();
+    if (a === "toc") return this.toggleToc();
     if (a === "next") return this.step(1);
     if (a === "prev") return this.step(-1);
+  },
+
+  /* PCで目次を隠す/表示する。選んだ状態は次に開いたときも保つ */
+  toggleToc() {
+    this.tocHidden = !this.tocHidden;
+    document.body.classList.toggle("toc-hidden", this.tocHidden);
+    try { localStorage.setItem(this.UI_KEY, JSON.stringify({ tocHidden: this.tocHidden })); } catch (_e) { /* 保存できなくても切り替えは効く */ }
+    const btn = document.querySelector('[data-action="toc"]');
+    if (btn) btn.textContent = this.tocHidden ? "目次を表示" : "目次を隠す";
+    this.fit();
   },
 
   toggleMenu() {

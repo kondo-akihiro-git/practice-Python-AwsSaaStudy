@@ -80,6 +80,9 @@ main.overflow { overflow: auto; }
 .goal { margin-top: .2em; font-size: .88em; }
 .goal b { display: inline-block; margin-right: .6em; padding: 0 .5em; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); font-size: .85em; }
 .page-nav { display: flex; gap: .5em; flex: 0 0 auto; }
+/* PCで目次を隠したときは、本文を画面いっぱいに広げる */
+body.toc-hidden .app { grid-template-columns: minmax(0, 1fr); }
+body.toc-hidden .sidebar { display: none; }
 
 .cards { --cols: 2; column-count: var(--cols); column-gap: .9em; }
 .card {
@@ -139,4 +142,6 @@ main.overflow { overflow: auto; }
   .menu-btn { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--accent); font-weight: 700; cursor: pointer; }
   .screen { padding: .9em 1em; }
   .page-head { flex-direction: column; }
+  .toc-toggle { display: none; }
+  body.toc-hidden .sidebar { display: flex; }
 }

@@ -127,6 +127,17 @@ class ContentIntegrity(unittest.TestCase):
             for line in re.findall(r'^\s+(?:why|what|how|example|exam|title|goal): "(.*)",$', text, re.M):
                 self.assertNotRegex(line, r"[^\x00-\x7f]:|:[^\x00-\x7f]", line)
 
+    def test_emphasis_is_limited_to_exam_keywords(self):
+        """強調は試験に出やすい語だけ: 1ポイント3個まで、主語のサービス名や長い文は強調しない。"""
+        import re
+        src = (ROOT / "app/assets/js/notes.js").read_text(encoding="utf-8")
+        for block in re.findall(r"      \{\n(.*?)\n      \},", src, re.S):
+            spans = re.findall(r"\*\*([^*]+)\*\*", block)
+            self.assertLessEqual(len(spans), 3, block[:80])
+            for sp in spans:
+                self.assertLessEqual(len(sp), 45, sp)
+            self.assertNotRegex(block, r'what: "\*\*[^*]+\*\*は', block[:80])
+
     def test_architecture_points_have_diagrams(self):
         """構成図のノートは、全ポイントに図(diagram)を持つ。"""
         src = (ROOT / "app/assets/js/notes.js").read_text(encoding="utf-8")
