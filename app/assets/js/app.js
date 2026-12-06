@@ -6,8 +6,6 @@ const App = {
   sectionIdx: 0,
   totalPoints: 0,
   memoryOnly: false,
-  tocHidden: false,
-  UI_KEY: "awsSaaStudy.ui",
 
   pointKey(noteId, idx) { return `${noteId}#${idx}`; },
   noteDone(n) { return n.points.reduce((c, _p, i) => c + (this.checked.has(this.pointKey(n.id, i)) ? 1 : 0), 0); },
@@ -23,8 +21,6 @@ const App = {
     Store.open();
     this.memoryOnly = Store.isMemoryOnly();
     this.checked = Store.checked();
-    try { this.tocHidden = JSON.parse(localStorage.getItem(this.UI_KEY) || "{}").tocHidden === true; } catch (_e) { this.tocHidden = false; }
-    document.body.classList.toggle("toc-hidden", this.tocHidden);
     this.totalPoints = NOTES.reduce((n, note) => n + note.points.length, 0);
 
     document.getElementById("tree").innerHTML = Views.tree();
@@ -33,7 +29,15 @@ const App = {
     document.body.addEventListener("click", (ev) => {
       const action = ev.target.closest("[data-action]");
       if (action) { ev.preventDefault(); return this.onAction(action); }
-      if (ev.target.closest(".toc-link, .brand")) this.closeMenu();
+      const hit = ev.target.closest("[data-flash]");
+      if (hit) {
+        this.flash = hit.dataset.flash;
+        this.toggleSearch(false);
+        if (location.hash === hit.getAttribute("href")) { ev.preventDefault(); this.render(); }
+        setTimeout(() => { this.flash = null; document.querySelector(".card.hit")?.classList.remove("hit"); }, 2500);
+      }
+      if (ev.target.closest(".toc-link, .brand")) { this.closeMenu(); document.body.classList.remove("toc-peek"); }
+      if (!ev.target.closest("#search")) this.toggleSearch(false);
     });
     document.body.addEventListener("change", (ev) => {
       const cb = ev.target.closest("[data-check]");
@@ -45,13 +49,19 @@ const App = {
     });
     document.addEventListener("keydown", (e) => {
       if (!this.note) return;
-      if (e.key === "Escape") return this.closeMenu();
+      if (e.key === "Escape") { this.toggleSearch(false); return this.closeMenu(); }
       // チェックを付けた直後でも ←→ で進めるよう、チェックボックスは除外しない
       if (e.target instanceof Element && e.target.closest('input:not([type="checkbox"]), textarea, select')) return;
       if (e.key === "ArrowRight") this.step(1);
       if (e.key === "ArrowLeft") this.step(-1);
     });
     document.getElementById("scrim").addEventListener("click", () => this.closeMenu());
+    document.body.addEventListener("submit", (ev) => {
+      if (!ev.target.closest("[data-search-form]")) return;
+      ev.preventDefault();
+      this.runSearch();
+    });
+    this.bindTocHover();
     window.addEventListener("hashchange", () => this.render());
     window.addEventListener("resize", () => this.fit());
     this.render();
@@ -179,19 +189,46 @@ const App = {
   onAction(el) {
     const a = el.dataset.action;
     if (a === "menu") return this.toggleMenu();
-    if (a === "toc") return this.toggleToc();
+    if (a === "search") return this.toggleSearch();
     if (a === "next") return this.step(1);
     if (a === "prev") return this.step(-1);
   },
 
-  /* PCで目次を隠す/表示する。選んだ状態は次に開いたときも保つ */
-  toggleToc() {
-    this.tocHidden = !this.tocHidden;
-    document.body.classList.toggle("toc-hidden", this.tocHidden);
-    try { localStorage.setItem(this.UI_KEY, JSON.stringify({ tocHidden: this.tocHidden })); } catch (_e) { /* 保存できなくても切り替えは効く */ }
-    const btn = document.querySelector('[data-action="toc"]');
-    if (btn) btn.textContent = this.tocHidden ? "目次を表示" : "目次を隠す";
-    this.fit();
+  /* 検索: 虫めがねのボタンで入力欄を出し、入力して検索を実行し、結果からページへ移る */
+  toggleSearch(force) {
+    const panel = document.getElementById("search-panel");
+    const btn = document.querySelector('[data-action="search"]');
+    if (!panel) return;
+    const open = typeof force === "boolean" ? force : panel.hidden;
+    panel.hidden = !open;
+    btn?.setAttribute("aria-expanded", String(open));
+    if (open) {
+      const input = document.getElementById("search-input");
+      input.value = this.lastQuery || "";
+      if (this.lastQuery) document.getElementById("search-results").innerHTML = Views.searchResults(this.lastQuery);
+      input.focus();
+      input.select();
+    }
+  },
+
+  runSearch() {
+    const q = document.getElementById("search-input").value.trim();
+    this.lastQuery = q;
+    document.getElementById("search-results").innerHTML = Views.searchResults(q);
+  },
+
+  /* PCの目次: 画面の左はしにカーソルを合わせると出てきて、離れると左へ引っこむ */
+  bindTocHover() {
+    const edge = document.getElementById("toc-edge");
+    const side = document.getElementById("sidebar");
+    let timer = null;
+    const show = () => { clearTimeout(timer); document.body.classList.add("toc-peek"); };
+    const hide = () => { clearTimeout(timer); timer = setTimeout(() => document.body.classList.remove("toc-peek"), 250); };
+    edge.addEventListener("mouseenter", show);
+    edge.addEventListener("click", show);
+    side.addEventListener("mouseenter", show);
+    side.addEventListener("mouseleave", hide);
+    edge.addEventListener("mouseleave", hide);
   },
 
   toggleMenu() {

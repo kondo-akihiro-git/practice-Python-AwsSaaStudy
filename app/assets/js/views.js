@@ -22,7 +22,7 @@ const Views = (() => {
     ["what", "要点"],
     ["example", "身近なたとえ"],
     ["how", "具体的には"],
-    ["exam", "試験での見分け方"],
+    ["exam", "試験での答え方"],
   ];
 
   const sectionsOf = (note) => SECTIONS[note.id] || [{ title: note.title, goal: "", points: note.points.map((_p, i) => i) }];
@@ -112,7 +112,7 @@ const Views = (() => {
       const key = pointKey(note.id, idx);
       const ck = App.checked.has(key);
       const fields = BLOCKS.map(([f, label]) => `<div class="f f-${f}"><dt>${label}</dt><dd>${inline(p[f])}</dd></div>`).join("");
-      return `<article class="card${ck ? " checked" : ""}" data-point-wrap="${esc(key)}">
+      return `<article class="card${ck ? " checked" : ""}${App.flash === key ? " hit" : ""}" data-point-wrap="${esc(key)}">
         <header class="card-head">
           <span class="card-no">${k + 1}</span>
           <h2 class="card-title">${esc(p.title)}</h2>
@@ -130,17 +130,65 @@ const Views = (() => {
           <h1 class="page-title">${esc(sec.title)}</h1>
           ${sec.goal ? `<p class="goal"><b>ゴール</b>${inline(sec.goal)}</p>` : ""}
         </div>
-        <nav class="page-nav" aria-label="ページ移動">
-          <button class="btn secondary toc-toggle" type="button" data-action="toc" aria-controls="sidebar">${App.tocHidden ? "目次を表示" : "目次を隠す"}</button>
-          <button class="btn secondary" type="button" data-action="prev">← 前のページ</button>
-          <button class="btn" type="button" data-action="next">次のページ →</button>
-        </nav>
+        <div class="search" id="search">
+          <button class="icon-btn" type="button" data-action="search" aria-label="キーワードで検索" aria-expanded="false" aria-controls="search-panel" title="キーワードで検索">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </button>
+          <div class="search-panel" id="search-panel" hidden>
+            <form class="search-form" data-search-form>
+              <input type="search" id="search-input" placeholder="キーワード(例 NAT Gateway)" aria-label="検索するキーワード" autocomplete="off">
+              <button class="btn" type="submit">検索</button>
+            </form>
+            <div class="search-results" id="search-results" aria-live="polite"></div>
+          </div>
+        </div>
       </header>
       <div class="cards" id="cards">${cards}</div>
     </div>`;
   };
 
+  // ---------- キーワード検索 ----------
+  const plain = (t) => String(t || "").replace(/\*\*|==|__|`/g, "");
+  const search = (query) => {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const hits = [];
+    for (const pg of flatPages()) {
+      pg.sec.points.forEach((idx) => {
+        const p = pg.note.points[idx];
+        const text = [pg.sec.title, pg.sec.goal, p.title, ...BLOCKS.map(([f]) => p[f])].map(plain).join(" ");
+        const low = text.toLowerCase();
+        if (!words.every((w) => low.includes(w))) return;
+        const body = BLOCKS.map(([f]) => plain(p[f])).join(" ");
+        const at = Math.max(0, body.toLowerCase().indexOf(words[0]));
+        const snip = (at > 20 ? "…" : "") + body.slice(Math.max(0, at - 20), at + 60) + "…";
+        hits.push({ pg, idx, title: p.title, snip, inTitle: words.every((w) => plain(p.title).toLowerCase().includes(w)) });
+      });
+    }
+    hits.sort((a, b) => Number(b.inTitle) - Number(a.inTitle));
+    return hits;
+  };
+  const mark = (text, words) => {
+    let h = esc(text);
+    for (const w of words) {
+      const re = new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+      h = h.replace(re, (m) => `<b class="hit-word">${m}</b>`);
+    }
+    return h;
+  };
+  const searchResults = (query) => {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = search(query);
+    if (!words.length) return `<p class="search-note">キーワードを入れて検索してください。</p>`;
+    if (!hits.length) return `<p class="search-note">「${esc(query)}」を含むポイントは見つかりませんでした。</p>`;
+    const list = hits.slice(0, 60).map((h) => `<li><a class="search-hit" href="#/note/${h.pg.noteId}/${h.pg.sIdx}" data-flash="${esc(pointKey(h.pg.noteId, h.idx))}">
+        <span class="search-page">ページ${h.pg.no} ${esc(h.pg.sec.title)}</span>
+        <span class="search-title">${mark(h.title, words)}</span>
+        <span class="search-snip">${mark(h.snip, words)}</span></a></li>`).join("");
+    return `<p class="search-note">${hits.length}件${hits.length > 60 ? "(先頭の60件を表示)" : ""}</p><ol class="search-list">${list}</ol>`;
+  };
+
   const notFound = () => `<div class="empty"><h1>ページが見つかりません</h1><a class="btn" href="#/note/0/0">最初から読む</a></div>`;
 
-  return { tree, page, notFound, pointKey, noteDone, sectionDone, sectionsOf, flatPages, findPage, neighbor, GROUPS };
+  return { tree, page, notFound, searchResults, pointKey, noteDone, sectionDone, sectionsOf, flatPages, findPage, neighbor, GROUPS };
 })();

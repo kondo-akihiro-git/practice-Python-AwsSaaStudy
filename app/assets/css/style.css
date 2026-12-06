@@ -34,7 +34,7 @@ mark { background: none; color: inherit; font-weight: 800; text-decoration: unde
 code { font-family: inherit; font-weight: 700; background: #f1f2f4; border-radius: 4px; padding: 0 .25em; }
 
 /* ---------- 骨格 ---------- */
-.app { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: 100dvh; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr); height: 100dvh; }
 .main-wrap { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .main-head { display: none; }
 main { flex: 1 1 auto; min-height: 0; overflow: hidden; }
@@ -42,7 +42,21 @@ main.overflow { overflow: auto; }
 .view { height: 100%; }
 
 /* ---------- 左目次（1列・入れ子なし・1行表示） ---------- */
-.sidebar { min-height: 0; display: flex; flex-direction: column; background: #fff; border-right: 1px solid var(--line); }
+/* PCの目次は左に引っこめておき、左はしの「目次」にカーソルを合わせると出てくる */
+.sidebar {
+  position: fixed; z-index: 40; inset: 0 auto 0 0; width: 340px; min-height: 0;
+  display: flex; flex-direction: column; background: #fff; border-right: 1px solid var(--line);
+  transform: translateX(-102%); transition: transform .18s ease; box-shadow: 0 0 30px rgba(0, 0, 0, .18);
+}
+body.toc-peek .sidebar { transform: translateX(0); }
+.toc-edge {
+  position: fixed; z-index: 35; left: 0; top: 0; bottom: 0; width: 22px; padding: 0; border: 0;
+  border-right: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.toc-edge span { writing-mode: vertical-rl; font-size: 12px; font-weight: 700; letter-spacing: .3em; }
+.toc-edge:hover { color: var(--accent); background: var(--accent-soft); }
+.main-wrap { padding-left: 22px; }
 .brand { display: block; padding: 14px 16px 8px; font-weight: 800; font-size: 15px; color: var(--ink); text-decoration: none; }
 .side-progress { margin: 0 16px 8px; }
 .side-progress-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
@@ -79,10 +93,26 @@ main.overflow { overflow: auto; }
 .page-title { font-size: 1.35em; font-weight: 800; }
 .goal { margin-top: .2em; font-size: .88em; }
 .goal b { display: inline-block; margin-right: .6em; padding: 0 .5em; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); font-size: .85em; }
-.page-nav { display: flex; gap: .5em; flex: 0 0 auto; }
-/* PCで目次を隠したときは、本文を画面いっぱいに広げる */
-body.toc-hidden .app { grid-template-columns: minmax(0, 1fr); }
-body.toc-hidden .sidebar { display: none; }
+/* 検索: 虫めがねのボタン → 入力欄 → 結果の一覧 */
+.search { position: relative; flex: 0 0 auto; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.4em; height: 2.4em; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+.icon-btn:hover, .icon-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.search-panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; width: min(560px, 90vw); background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .15); padding: 10px; font-size: 14px; }
+.search-panel[hidden] { display: none; }
+.search-form { display: flex; gap: 6px; }
+.search-form input { flex: 1 1 auto; min-width: 0; font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.search-form input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.search-results { max-height: min(60vh, 520px); overflow-y: auto; margin-top: 6px; }
+.search-note { color: var(--muted); font-size: 12px; padding: 4px 2px; }
+.search-list { list-style: none; margin: 0; padding: 0; }
+.search-hit { display: block; padding: 6px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.search-hit:hover { background: var(--accent-soft); }
+.search-page { display: block; font-size: 11px; color: var(--muted); }
+.search-title { display: block; font-weight: 700; }
+.search-snip { display: block; font-size: 12px; color: #4b5563; }
+.hit-word { color: var(--accent); }
+.card.hit { outline: 3px solid var(--accent); outline-offset: 2px; }
+
 
 .cards { --cols: 2; column-count: var(--cols); column-gap: .9em; }
 .card {
@@ -99,9 +129,9 @@ body.toc-hidden .sidebar { display: none; }
 .card-title { flex: 1 1 auto; font-size: 1.02em; font-weight: 800; line-height: 1.45; }
 
 /* 5項目: 左に小さな見出し、右に本文。覚えること(要点と試験)は濃く、背景と補足(なぜ・たとえ・具体的には)は灰色 */
-.fields { margin: .45em 0 0; display: grid; grid-template-columns: 4.6em minmax(0, 1fr); row-gap: .3em; }
+.fields { margin: .45em 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: .7em; row-gap: .3em; }
 .f { display: contents; }
-.f dt { font-size: .7em; font-weight: 700; color: var(--muted); padding-top: .35em; line-height: 1.3; }
+.f dt { font-size: .7em; font-weight: 700; color: var(--muted); padding-top: .35em; line-height: 1.3; white-space: nowrap; }
 .f dd { margin: 0; font-size: .9em; color: #4b5563; }
 .f-what dt, .f-exam dt { color: var(--accent); }
 .f-what dd { color: var(--ink); font-size: .95em; }
@@ -136,12 +166,14 @@ body.toc-hidden .sidebar { display: none; }
 /* ---------- 小さい画面: 目次は引き出し、本文は1列 ---------- */
 @media (max-width: 900px) {
   .app { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { position: fixed; z-index: 40; inset: 0 auto 0 0; width: min(340px, 90vw); transform: translateX(-102%); transition: transform .18s ease; box-shadow: 0 0 30px rgba(0, 0, 0, .2); }
+  .sidebar { width: min(340px, 90vw); }
+  .toc-edge { display: none; }
+  .main-wrap { padding-left: 0; }
+  body.toc-peek .sidebar { transform: translateX(-102%); }
   body.menu-open .sidebar { transform: translateX(0); }
   .main-head { display: flex; align-items: center; height: 48px; padding: 0 12px; background: #fff; border-bottom: 1px solid var(--line); }
   .menu-btn { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--accent); font-weight: 700; cursor: pointer; }
   .screen { padding: .9em 1em; }
   .page-head { flex-direction: column; }
-  .toc-toggle { display: none; }
-  body.toc-hidden .sidebar { display: flex; }
+
 }
