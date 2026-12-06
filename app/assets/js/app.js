@@ -217,40 +217,44 @@ const App = {
     document.getElementById("search-results").innerHTML = Views.searchResults(q);
   },
 
-  /* PCの目次: 左はしの「目次」の帯を押すと開閉する。開いている間は帯をつかんで左右に動かすと幅が変わる */
+  /* PCの目次: 左はしの「目次」の帯を押すと開く。開いている間は右はしをつかんで動かすと幅が変わり、左はしまで動かすと閉じる */
   bindTocHover() {
-    const edge = document.getElementById("toc-edge");
+    document.getElementById("toc-edge").addEventListener("click", () => this.toggleToc(true));
+    const grip = document.getElementById("toc-resize");
     let drag = null;
-    edge.addEventListener("pointerdown", (ev) => {
+    grip.addEventListener("pointerdown", (ev) => {
       if (ev.button !== 0) return;
-      drag = { x: ev.clientX, moved: false };
-      edge.setPointerCapture(ev.pointerId);
-    });
-    edge.addEventListener("pointermove", (ev) => {
-      if (!drag || !document.body.classList.contains("toc-open")) return;
-      if (!drag.moved && Math.abs(ev.clientX - drag.x) < 4) return;
-      drag.moved = true;
+      ev.preventDefault();
+      drag = { w: document.getElementById("sidebar").offsetWidth };
+      grip.setPointerCapture(ev.pointerId);
       document.body.classList.add("toc-resizing");
-      const w = Math.max(220, Math.min(ev.clientX, Math.round(window.innerWidth * 0.5)));
+    });
+    grip.addEventListener("pointermove", (ev) => {
+      if (!drag) return;
+      const w = Math.max(0, Math.min(ev.clientX, Math.round(window.innerWidth * 0.5)));
       document.body.style.setProperty("--toc-w", w + "px");
       this.fit();
     });
-    const end = () => {
+    const end = (ev) => {
       if (!drag) return;
-      const moved = drag.moved;
+      const keep = drag.w;
       drag = null;
       document.body.classList.remove("toc-resizing");
-      if (!moved) this.toggleToc();
+      if (ev.clientX < 120) {
+        document.body.style.setProperty("--toc-w", Math.max(220, keep) + "px");
+        this.toggleToc(false);
+      } else if (ev.clientX < 220) {
+        document.body.style.setProperty("--toc-w", "220px");
+        this.fit();
+      }
     };
-    edge.addEventListener("pointerup", end);
-    edge.addEventListener("pointercancel", () => { drag = null; document.body.classList.remove("toc-resizing"); });
+    grip.addEventListener("pointerup", end);
+    grip.addEventListener("pointercancel", end);
   },
 
-  toggleToc() {
-    const open = document.body.classList.toggle("toc-open");
-    const edge = document.getElementById("toc-edge");
-    edge.setAttribute("aria-expanded", String(open));
-    edge.setAttribute("aria-label", open ? "目次を閉じる(つかんで動かすと幅が変わります)" : "目次を開く");
+  toggleToc(force) {
+    const open = document.body.classList.toggle("toc-open", force);
+    document.getElementById("toc-edge").setAttribute("aria-expanded", String(open));
     setTimeout(() => this.fit(), 200);
   },
 
