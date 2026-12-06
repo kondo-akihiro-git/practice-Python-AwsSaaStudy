@@ -1,4 +1,4 @@
-# コンテンツ網羅レポート (2026-12-02)
+# コンテンツ網羅レポート (2026-12-06)
 
 | 種別 | 件数 | draft | researched | reviewed | verified | needs_revision |
 |---|---|---|---|---|---|---|
@@ -26,4 +26,4 @@
 
 ## 公式 in-scope サービスのうちサービス辞典に名称が見つからないもの（目安・要手動確認）
 
-- なし
+- Analytics: Amazon QuickSight

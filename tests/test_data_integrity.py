@@ -64,7 +64,7 @@ class ContentIntegrity(unittest.TestCase):
         # 各ポイントに「なぜ大事か・要点・具体的には・たとえ・試験」の5項目がある
         import re
         blocks = re.split(r'id: "', notes_src)[1:]
-        self.assertEqual(len(blocks), 15, "ノートは15冊")
+        self.assertEqual(len(blocks), 17, "ノートは17冊(基礎と4分野の15冊、サービスと構成図)")
         for block in blocks:
             for key in ("why:", "what:", "how:", "example:", "exam:"):
                 self.assertIn(key, block)
@@ -80,10 +80,10 @@ class ContentIntegrity(unittest.TestCase):
         sections_src = (ROOT / "app/assets/js/sections.js").read_text(encoding="utf-8")
         note_blocks = re.split(r'id: "', notes_src)[1:]
         note_counts = {b.split('"')[0]: b.count("why:") for b in note_blocks}
-        self.assertEqual(len(note_counts), 15)
+        self.assertEqual(len(note_counts), 17)
 
         sec_blocks = re.findall(r'^  "([^"]+)": \[(.*?)^  \],', sections_src, re.S | re.M)
-        self.assertEqual(len(sec_blocks), 15, "全ノートにページ割りが必要")
+        self.assertEqual(len(sec_blocks), 17, "全ノートにページ割りが必要")
         total_pages = 0
         for note_id, body in sec_blocks:
             pages = re.findall(r'points: \[([0-9, ]+)\]', body)
@@ -92,7 +92,7 @@ class ContentIntegrity(unittest.TestCase):
             for page in pages:
                 seen.extend(int(x) for x in page.split(",") if x.strip())
             self.assertEqual(sorted(seen), list(range(note_counts[note_id])), f"ノート {note_id} のページ割りが全ポイントを覆っていません")
-        self.assertEqual(total_pages, 76, "開くページ数は76")
+        self.assertEqual(total_pages, 99, "開くページ数は99")
 
     def test_titles_are_clear_one_liners(self):
         """見出しは「何をするか」が分かる文にする: コロンを使わず、目次のページ名は1行に収まる長さにする。"""
@@ -104,7 +104,7 @@ class ContentIntegrity(unittest.TestCase):
             return sum(0.55 if ord(c) < 0x2E80 else 1 for c in s)
 
         pages = re.findall(r'\{ title: "([^"]+)", goal: "([^"]+)", points:', sections_src)
-        self.assertEqual(len(pages), 76, "全ページに title と goal が必要")
+        self.assertEqual(len(pages), 99, "全ページに title と goal が必要")
         for title, goal in pages:
             self.assertNotRegex(title, "[:：]", title)
             self.assertLessEqual(width(title), 18, f"目次で1行に収まらない: {title}")
@@ -114,6 +114,24 @@ class ContentIntegrity(unittest.TestCase):
         for t in point_titles:
             self.assertNotRegex(t, "[:：]", t)
             self.assertLessEqual(width(t), 40, f"ポイント見出しが長すぎる: {t}")
+
+    def test_text_uses_no_listing_dots_or_fullwidth_brackets(self):
+        """並べるための「・」とコロンを本文に使わず、括弧は半角にする(読みやすさのため)。"""
+        import re
+        for name in ("notes.js", "sections.js"):
+            src = (ROOT / "app/assets/js" / name).read_text(encoding="utf-8")
+            body = src.split("*/", 1)[1]
+            for ch in ("・", "（", "）", "："):
+                self.assertNotIn(ch, body, f"{name} に {ch} があります")
+            text = re.sub(r"`[^`]*`", "", body)
+            for line in re.findall(r'^\s+(?:why|what|how|example|exam|title|goal): "(.*)",$', text, re.M):
+                self.assertNotRegex(line, r"[^\x00-\x7f]:|:[^\x00-\x7f]", line)
+
+    def test_architecture_points_have_diagrams(self):
+        """構成図のノートは、全ポイントに図(diagram)を持つ。"""
+        src = (ROOT / "app/assets/js/notes.js").read_text(encoding="utf-8")
+        block = src.split('id: "A"', 1)[1]
+        self.assertEqual(block.count("diagram:"), block.count("why:"))
 
     def test_question_sources_are_official_aws(self):
         items, _ = vc.load_all()

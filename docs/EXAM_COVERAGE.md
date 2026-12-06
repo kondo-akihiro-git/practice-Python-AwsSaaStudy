@@ -1,6 +1,6 @@
 # 試験範囲対応表 (SAA-C03 v1.1)
 
-- 生成日: 2026-12-02（`scripts/build_report.py` で自動生成。手で編集しない）
+- 生成日: 2026-12-06（`scripts/build_report.py` で自動生成。手で編集しない）
 - 公式試験ガイド: https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Exam-Guide.pdf（確認日 2026-12-01）
 - 対応はタスク単位で機械的に集計。Knowledge/Skills 各項目の教材との照合は下表の『キーワード照合』が目安で、**網羅の証明ではない**。
 
